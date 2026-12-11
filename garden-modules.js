@@ -294,50 +294,100 @@ window.GardenWeekly = {
 };
 
 
+window.GardenCloud = (() => {
+  const URL = 'https://mfwbdygwalmrsgcalfqi.supabase.co';
+  const KEY = 'sb_publishable_oV6UvMyvId4_sae53eJhuQ_wI0LSWgQ';
+  const SESS_KEY = 'fiyonk-sb-session-v1';
+
+  function getSession() {
+    try {
+      const raw = localStorage.getItem(SESS_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch { return null; }
+  }
+  function setSession(s) {
+    try {
+      if (s && s.access_token) localStorage.setItem(SESS_KEY, JSON.stringify(s));
+      else localStorage.removeItem(SESS_KEY);
+    } catch {}
+  }
+  async function req(path, opts = {}) {
+    const sess = getSession();
+    const token = opts.auth === false ? KEY : (sess?.access_token || KEY);
+    const headers = {
+      apikey: KEY,
+      Authorization: 'Bearer ' + token,
+      'Content-Type': 'application/json',
+      ...(opts.headers || {})
+    };
+    let res = await fetch(URL + path, { ...opts, headers });
+    if (res.status === 401 && sess?.refresh_token && !opts._retried && opts.auth !== false) {
+      const ref = await fetch(URL + '/auth/v1/token?grant_type=refresh_token', {
+        method: 'POST',
+        headers: { apikey: KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ refresh_token: sess.refresh_token })
+      });
+      if (ref.ok) {
+        const next = await ref.json();
+        setSession(next);
+        return req(path, { ...opts, _retried: true });
+      }
+      setSession(null);
+    }
+    return res;
+  }
+  return { url: URL, key: KEY, getSession, setSession, req };
+})();
+
 window.GardenAccounts = (() => {
-  const ACCT_KEY = 'fiyonk-accounts-v1';
-  const CUR_KEY = 'fiyonk-current-account';
+  const LIST_KEY = 'fiyonk-accounts-v1';
+  const CUR_KEY = 'fiyonk-current-account-v1';
   const STATE_PRE = 'fiyonk-state-';
+  let syncTimer = null;
 
   function readList() {
     try {
-      const raw = localStorage.getItem(ACCT_KEY);
+      const raw = localStorage.getItem(LIST_KEY);
       const arr = raw ? JSON.parse(raw) : [];
       return Array.isArray(arr) ? arr : [];
     } catch { return []; }
   }
-  function writeList(arr) {
-    try { localStorage.setItem(ACCT_KEY, JSON.stringify(arr)); } catch {}
+  function writeList(list) {
+    try { localStorage.setItem(LIST_KEY, JSON.stringify(list)); } catch {}
   }
-  function normUser(u) {
-    return String(u || '').trim().replace(/^@+/, '').toLowerCase();
+  function upsertLocalAccount(acct) {
+    const list = readList().filter(a => a.id !== acct.id && a.username !== acct.username);
+    list.push(acct);
+    writeList(list);
+  }
+  function normUser(raw) {
+    return String(raw || '').trim().toLowerCase().replace(/^@+/, '');
   }
   function parseContact(raw) {
-    const s = String(raw || '').trim();
-    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s)) {
-      return { ok: true, type: 'email', norm: s.toLowerCase(), display: s.toLowerCase() };
-    }
-    const digits = s.replace(/[\s().-]/g, '');
-    if (/^\+?\d{7,15}$/.test(digits)) {
-      return { ok: true, type: 'phone', norm: digits, display: s };
-    }
+    const v = String(raw || '').trim();
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return { ok: true, type: 'email', norm: v.toLowerCase(), display: v };
+    const digits = v.replace(/[\s()+-]/g, '');
+    if (/^\d{7,15}$/.test(digits)) return { ok: true, type: 'phone', norm: digits, display: v };
     return { ok: false };
   }
-  async function hashPass(pass) {
-    const str = 'fiyonk:' + String(pass || '');
-    try {
-      if (typeof crypto !== 'undefined' && crypto.subtle && typeof TextEncoder !== 'undefined') {
-        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
-        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-      }
-    } catch {}
-    let h = 2166136261;
-    for (let i = 0; i < str.length; i++) {
-      h ^= str.charCodeAt(i);
-      h = Math.imul(h, 16777619);
-    }
-    return 'fb_' + (h >>> 0).toString(16);
+  function authEmailFor(c) {
+    return c.type === 'email' ? c.norm : ('p_' + c.norm + '@fiyonk.app');
   }
+
+  async function syncStateNow(id, stateObj) {
+    if (!id || !stateObj || !window.GardenCloud) return false;
+    const sess = GardenCloud.getSession();
+    if (!sess?.access_token || sess.user?.id !== id) return false;
+    try {
+      const res = await GardenCloud.req('/rest/v1/garden_states?on_conflict=user_id', {
+        method: 'POST',
+        headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+        body: JSON.stringify({ user_id: id, state: stateObj, updated_at: new Date().toISOString() })
+      });
+      return res.ok;
+    } catch { return false; }
+  }
+
   return {
     normUser,
     parseContact,
@@ -364,7 +414,10 @@ window.GardenAccounts = (() => {
     saveState(id, stateObj) {
       if (!id || !stateObj) return;
       try { localStorage.setItem(STATE_PRE + id, JSON.stringify(stateObj)); } catch {}
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(() => { syncStateNow(id, stateObj); }, 1200);
     },
+    syncStateNow,
     loadState(id) {
       if (!id) return null;
       try {
@@ -372,56 +425,138 @@ window.GardenAccounts = (() => {
         return raw ? JSON.parse(raw) : null;
       } catch { return null; }
     },
-    isUsernameAvailable(raw) {
+    async pullState(id) {
+      if (!id || !window.GardenCloud) return this.loadState(id);
+      try {
+        const res = await GardenCloud.req('/rest/v1/garden_states?user_id=eq.' + encodeURIComponent(id) + '&select=state');
+        if (res.ok) {
+          const rows = await res.json();
+          if (rows?.[0]?.state) {
+            try { localStorage.setItem(STATE_PRE + id, JSON.stringify(rows[0].state)); } catch {}
+            return rows[0].state;
+          }
+        }
+      } catch {}
+      return this.loadState(id);
+    },
+    async isUsernameAvailable(raw) {
       const u = normUser(raw);
       if (!/^[a-z0-9._-]{3,24}$/.test(u)) return false;
+      try {
+        const res = await GardenCloud.req('/rest/v1/rpc/is_username_available', {
+          method: 'POST', auth: false, body: JSON.stringify({ u })
+        });
+        if (res.ok) {
+          const val = await res.json();
+          if (typeof val === 'boolean') return val;
+        }
+      } catch {}
       return !readList().some(a => a.username === u);
     },
     async register({ username, contact, password, initialState }) {
       const u = normUser(username);
       if (!/^[a-z0-9._-]{3,24}$/.test(u)) return { ok: false, error: 'badUser' };
-      const list = readList();
-      if (list.some(a => a.username === u)) return { ok: false, error: 'dupUser' };
       const c = parseContact(contact);
       if (!c.ok) return { ok: false, error: 'badContact' };
-      if (list.some(a => a.contactNorm === c.norm)) return { ok: false, error: 'dupContact' };
-      if (!password || String(password).length < 4) return { ok: false, error: 'badPass' };
-      const id = 'acct_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
-      const passHash = await hashPass(password);
-      const acct = { id, username: u, contact: c.display, contactNorm: c.norm, contactType: c.type, passHash, createdAt: new Date().toISOString() };
-      list.push(acct);
-      writeList(list);
-      if (initialState) this.saveState(id, initialState);
-      try { localStorage.setItem(CUR_KEY, id); } catch {}
-      return { ok: true, account: { id, username: u, contact: c.display, contactType: c.type } };
+      if (!password || String(password).length < 6) return { ok: false, error: 'badPass' };
+
+      try {
+        const avail = await this.isUsernameAvailable(u);
+        if (!avail) return { ok: false, error: 'dupUser' };
+
+        const authEmail = authEmailFor(c);
+        const sRes = await GardenCloud.req('/auth/v1/signup', {
+          method: 'POST', auth: false,
+          body: JSON.stringify({ email: authEmail, password: String(password), data: { username: u } })
+        });
+        const sData = await sRes.json().catch(() => ({}));
+        if (!sRes.ok) {
+          const msg = String(sData.msg || sData.error_description || sData.message || '').toLowerCase();
+          if (msg.includes('already') || msg.includes('exists') || msg.includes('registered')) return { ok: false, error: 'dupContact' };
+          return { ok: false, error: 'network' };
+        }
+        if (!sData.access_token || !sData.user?.id) {
+          return { ok: false, error: 'confirmEmail' };
+        }
+        GardenCloud.setSession(sData);
+        const id = sData.user.id;
+        const pRes = await GardenCloud.req('/rest/v1/profiles', {
+          method: 'POST',
+          headers: { Prefer: 'return=minimal' },
+          body: JSON.stringify({ id, username: u, contact: c.display, contact_type: c.type, auth_email: authEmail })
+        });
+        if (!pRes.ok) {
+          const pTxt = await pRes.text().catch(() => '');
+          if (pTxt.includes('23505') || pTxt.toLowerCase().includes('unique')) return { ok: false, error: 'dupUser' };
+        }
+        const acct = { id, username: u, contact: c.display, contactType: c.type, createdAt: new Date().toISOString() };
+        upsertLocalAccount(acct);
+        if (initialState) {
+          try { localStorage.setItem(STATE_PRE + id, JSON.stringify(initialState)); } catch {}
+          await syncStateNow(id, initialState);
+        }
+        try { localStorage.setItem(CUR_KEY, id); } catch {}
+        return { ok: true, account: acct };
+      } catch {
+        return { ok: false, error: 'network' };
+      }
     },
     async login({ identifier, password }) {
       const raw = String(identifier || '').trim();
-      const u = normUser(raw);
-      const c = parseContact(raw);
-      const list = readList();
-      const found = list.find(a => a.username === u || (c.ok && a.contactNorm === c.norm));
-      if (!found) return { ok: false, error: 'notFound' };
-      const passHash = await hashPass(password);
-      if (found.passHash !== passHash) return { ok: false, error: 'wrongPass' };
-      try { localStorage.setItem(CUR_KEY, found.id); } catch {}
-      return {
-        ok: true,
-        account: { id: found.id, username: found.username, contact: found.contact, contactType: found.contactType },
-        state: this.loadState(found.id)
-      };
+      if (!raw || !password) return { ok: false, error: 'notFound' };
+      try {
+        let authEmail = '';
+        const lRes = await GardenCloud.req('/rest/v1/rpc/lookup_login_email', {
+          method: 'POST', auth: false, body: JSON.stringify({ identifier: raw })
+        });
+        if (lRes.ok) {
+          const foundEmail = await lRes.json();
+          if (typeof foundEmail === 'string' && foundEmail) authEmail = foundEmail;
+        }
+        if (!authEmail) {
+          const c = parseContact(raw);
+          if (c.ok) authEmail = authEmailFor(c);
+          else return { ok: false, error: 'notFound' };
+        }
+        const tRes = await GardenCloud.req('/auth/v1/token?grant_type=password', {
+          method: 'POST', auth: false,
+          body: JSON.stringify({ email: authEmail, password: String(password) })
+        });
+        const tData = await tRes.json().catch(() => ({}));
+        if (!tRes.ok || !tData.access_token || !tData.user?.id) {
+          const msg = String(tData.error_description || tData.msg || '').toLowerCase();
+          if (msg.includes('confirm')) return { ok: false, error: 'confirmEmail' };
+          return { ok: false, error: 'wrongPass' };
+        }
+        GardenCloud.setSession(tData);
+        const id = tData.user.id;
+        let acct = { id, username: normUser(tData.user.user_metadata?.username || raw), contact: tData.user.email || raw, contactType: 'email', createdAt: new Date().toISOString() };
+        const prRes = await GardenCloud.req('/rest/v1/profiles?id=eq.' + encodeURIComponent(id) + '&select=username,contact,contact_type,created_at');
+        if (prRes.ok) {
+          const rows = await prRes.json();
+          if (rows?.[0]) {
+            acct = { id, username: rows[0].username, contact: rows[0].contact, contactType: rows[0].contact_type, createdAt: rows[0].created_at };
+          }
+        }
+        upsertLocalAccount(acct);
+        try { localStorage.setItem(CUR_KEY, id); } catch {}
+        const state = await this.pullState(id);
+        return { ok: true, account: acct, state };
+      } catch {
+        return { ok: false, error: 'network' };
+      }
     },
     logout() {
       try { localStorage.removeItem(CUR_KEY); } catch {}
+      if (window.GardenCloud) GardenCloud.setSession(null);
     }
   };
 })();
 
-
 window.GardenFeedback = (() => {
   const KEY = 'fiyonk-feedback-v1';
   const REPO_ISSUES = 'https://github.com/zeygy/bow/issues/new';
-  const ENDPOINT = '';
+  const ENDPOINT = 'supabase';
 
   function list() {
     try {
@@ -447,13 +582,26 @@ window.GardenFeedback = (() => {
     return `${REPO_ISSUES}?title=${encodeURIComponent(fullTitle)}&body=${encodeURIComponent(body)}`;
   }
   async function sendDirect({ category, title, message, meta }) {
-    if (!ENDPOINT) return { ok: false, reason: 'no_endpoint' };
-    const res = await fetch(ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ category, title, message, meta })
-    });
-    return { ok: res.ok };
+    if (!window.GardenCloud) return { ok: false, reason: 'no_endpoint' };
+    const cur = window.GardenAccounts?.current();
+    const sess = GardenCloud.getSession();
+    try {
+      const res = await GardenCloud.req('/rest/v1/feedback', {
+        method: 'POST',
+        headers: { Prefer: 'return=minimal' },
+        body: JSON.stringify({
+          user_id: sess?.user?.id || null,
+          username: cur?.username || null,
+          category,
+          title: String(title || '').trim(),
+          body: String(message || '').trim(),
+          meta: String(meta || '')
+        })
+      });
+      return { ok: res.ok };
+    } catch {
+      return { ok: false, reason: 'network' };
+    }
   }
   return {
     endpoint: ENDPOINT,
@@ -702,7 +850,9 @@ window.GardenI18n = {
     acctErrDupUser: 'This username is already taken. Please choose another.',
     acctErrBadContact: 'Enter a valid email address or phone number (7–15 digits).',
     acctErrDupContact: 'An account with this email or phone already exists.',
-    acctErrBadPass: 'Password must be at least 4 characters.',
+    acctErrBadPass: 'Password must be at least 6 characters.',
+    acctErrConfirmEmail: 'Check your email to confirm, or disable Confirm Email in Supabase.',
+    acctErrNetwork: 'Could not reach server. Check your internet connection.',
     acctErrNotFound: 'No account found for that username, email, or phone.',
     acctErrWrongPass: 'Incorrect password.',
     feedbackBtn: '💌 Feedback',
@@ -961,7 +1111,9 @@ window.GardenI18n = {
     acctErrDupUser: 'Bu kullanıcı adı zaten alınmış, farklı bir tane seç.',
     acctErrBadContact: 'Geçerli bir e-posta veya telefon numarası (7–15 rakam) gir.',
     acctErrDupContact: 'Bu e-posta veya telefonla zaten bir hesap var.',
-    acctErrBadPass: 'Şifre en az 4 karakter olmalı.',
+    acctErrBadPass: 'Şifre en az 6 karakter olmalı.',
+    acctErrConfirmEmail: 'E-postanı onayla veya Supabase’de e-posta onayını kapat.',
+    acctErrNetwork: 'Sunucuya ulaşılamadı. İnternet bağlantını kontrol et.',
     acctErrNotFound: 'Bu kullanıcı adı, e-posta veya telefonla hesap bulunamadı.',
     acctErrWrongPass: 'Şifre hatalı.',
     feedbackBtn: '💌 İstek / Şikayet',

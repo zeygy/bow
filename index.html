@@ -584,7 +584,7 @@ async function importFile(event){
   incoming.mobile=1
   await restorePhotos(incoming)
   const aid=window.GardenAccounts?.currentId()
-  if(aid)GardenAccounts.saveState(aid,incoming)
+  if(aid){GardenAccounts.saveState(aid,incoming);await GardenAccounts.syncStateNow(aid,incoming)}
   await deviceGarden.write(incoming)
   try{localStorage.removeItem(journalKey)}catch{}
   location.reload()
@@ -2165,7 +2165,7 @@ function acctErrorText(code){
  const t=T()
  return ({
   badUser:t.acctErrBadUser,dupUser:t.acctErrDupUser,badContact:t.acctErrBadContact,
-  dupContact:t.acctErrDupContact,badPass:t.acctErrBadPass,notFound:t.acctErrNotFound,wrongPass:t.acctErrWrongPass
+  dupContact:t.acctErrDupContact,badPass:t.acctErrBadPass,notFound:t.acctErrNotFound,wrongPass:t.acctErrWrongPass,confirmEmail:t.acctErrConfirmEmail,network:t.acctErrNetwork
  })[code]||code
 }
 function refreshAccountUI(){
@@ -2239,14 +2239,20 @@ if($('welcomeAcctBtn'))$('welcomeAcctBtn').onclick=()=>{if($('welcome').open)$('
 if($('tabSignUp'))$('tabSignUp').onclick=()=>openAccountModal('signup')
 if($('tabSignIn'))$('tabSignIn').onclick=()=>openAccountModal('signin')
 if($('acctCloseBtn'))$('acctCloseBtn').onclick=()=>{$('accountDlg').close();if(!configured)$('welcome').showModal()}
+let acctCheckTimer=null
 if($('acctUser'))$('acctUser').oninput=()=>{
  const val=$('acctUser').value.trim(),h=$('acctUserHint')
+ clearTimeout(acctCheckTimer)
  if(!val||!window.GardenAccounts){h.textContent='';h.className='';return}
  const u=GardenAccounts.normUser(val)
  if(!/^[a-z0-9._-]{3,24}$/.test(u)){h.textContent=acctErrorText('badUser');h.className='bad';return}
- const ok=GardenAccounts.isUsernameAvailable(u)
- h.textContent=ok?(T().acctUserOk||'✓ Uygun'):(T().acctUserTaken||'✕ Alınmış')
- h.className=ok?'ok':'bad'
+ h.textContent='…';h.className=''
+ acctCheckTimer=setTimeout(async()=>{
+  const ok=await GardenAccounts.isUsernameAvailable(u)
+  if(GardenAccounts.normUser($('acctUser').value.trim())!==u)return
+  h.textContent=ok?(T().acctUserOk||'✓ Uygun'):(T().acctUserTaken||'✕ Alınmış')
+  h.className=ok?'ok':'bad'
+ },260)
 }
 if($('acctSignUpForm'))$('acctSignUpForm').onsubmit=async e=>{
  e.preventDefault()
@@ -2254,7 +2260,9 @@ if($('acctSignUpForm'))$('acctSignUpForm').onsubmit=async e=>{
  const migrate=configured&&$('acctMigrate').checked
  const freshState={schema:4,mobile:1,baseDays:[],progress:{},tools:{cards:[],earned:[],color:0,record:0,focusMinutes:0},planner:{plans:[],questions:[],dates:[],calm:false,play:{thoughts:[],bows:[],buds:{},lang,theme:themeName,font:fontName,pet:play.pet||'cat'}}}
  const init=migrate?snapshot():freshState
+ $('acctCreateBtn').disabled=true;$('acctMsg').textContent='…'
  const res=await GardenAccounts.register({username:$('acctUser').value,contact:$('acctContact').value,password:$('acctPass').value,initialState:init})
+ $('acctCreateBtn').disabled=false
  if(!res.ok){$('acctMsg').textContent=acctErrorText(res.error);return}
  if(migrate){
   refreshAccountUI();$('accountDlg').close();message('🎀 @'+res.account.username)
@@ -2268,7 +2276,9 @@ if($('acctSignInForm'))$('acctSignInForm').onsubmit=async e=>{
  e.preventDefault()
  if(!window.GardenAccounts)return
  if(configured){try{GardenAccounts.saveState(GardenAccounts.currentId(),snapshot())}catch{}}
+ $('acctLoginBtn').disabled=true;$('acctMsg').textContent='…'
  const res=await GardenAccounts.login({identifier:$('acctLoginId').value,password:$('acctLoginPass').value})
+ $('acctLoginBtn').disabled=false
  if(!res.ok){$('acctMsg').textContent=acctErrorText(res.error);return}
  const nextState=(res.state&&checkState(res.state))?res.state:{schema:4,mobile:1,baseDays:[],progress:{},tools:{cards:[],earned:[],color:0,record:0,focusMinutes:0},planner:{plans:[],questions:[],dates:[],calm:false,play:{thoughts:[],bows:[],buds:{},lang,theme:themeName,font:fontName,pet:play.pet||'cat'}}}
  GardenAccounts.saveState(res.account.id,nextState)
