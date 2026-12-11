@@ -301,7 +301,7 @@ textarea{min-height:98px;resize:vertical}
 <button id="retrySave">Kaydı yeniden dene</button>
 <p id="syncInfo"></p>
 <button id="export" class="primary">Yedeği indir</button>
-<label>Yedekten yükle<input id="import" accept=".json,application/json" type="file"></label>
+<label>Yedekten yükle<input id="import" accept=".json,application/json" type="file"></label><p id="backupMsg" class="small" role="status" style="color:var(--berry);font-weight:600;min-height:18px"></p>
 <p class="small">Yedek, görevleri, kartları, puanları ve planlarını içerir. Geri yükleme mevcut kayıtların yerini alır.</p>
 <button hidden id="resolve">Cihaz kaydı</button>
 <button type="button" id="backupBack" class="wide">Bahçeye dön</button>
@@ -568,17 +568,19 @@ async function importCamp(){
 async function importFile(event){
  const file=event.target.files[0];event.target.value=''
  if(!file||importing)return
- const notify=t=>{if($('welcome').open)$('welcomeMsg').textContent=t;else message(t)}
- if(writing||dirty){notify('Önce bekleyen kaydı tamamla.');return}
+ const notify=t=>{if($('welcome').open)$('welcomeMsg').textContent=t;if($('backupMsg'))$('backupMsg').textContent=t;message(t)}
  importing=true
+ notify(lang==='en'?'Restoring backup…':'Yedek yükleniyor…')
  try{
+  for(let w=0;writing&&w<20;w++)await new Promise(r=>setTimeout(r,100))
+  dirty=false
   if(file.size>180000000)throw Error('Yedek 180 MB sınırını aşıyor.')
   const incoming=JSON.parse(await file.text())
   if(incoming.tools&&!Array.isArray(incoming.tools.earned))incoming.tools.earned=[]
   if(incoming.schema!==4||!valid({...incoming,baseDays:[]}))throw Error('Geçerli bir Fiyonk yedeği seç.')
   if(!Array.isArray(incoming.baseDays))incoming.baseDays=await importCamp()
   if(!checkState(incoming))throw Error('Yedekteki takvim geçersiz.')
-  if(configured&&!confirm('Cihazdaki bahçe bu yedekle değiştirilsin mi?'))return
+  if(configured&&!confirm('Cihazdaki bahçe bu yedekle değiştirilsin mi?')){notify(lang==='en'?'Restore cancelled.':'Yedek yükleme iptal edildi.');return}
   incoming.mobile=1
   await restorePhotos(incoming)
   const aid=window.GardenAccounts?.currentId()
