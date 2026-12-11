@@ -417,6 +417,55 @@ window.GardenAccounts = (() => {
   };
 })();
 
+
+window.GardenFeedback = (() => {
+  const KEY = 'fiyonk-feedback-v1';
+  const REPO_ISSUES = 'https://github.com/zeygy/bow/issues/new';
+  const ENDPOINT = '';
+
+  function list() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch { return []; }
+  }
+  function saveLocal(entry) {
+    const arr = list();
+    arr.unshift({ ...entry, at: new Date().toISOString() });
+    try { localStorage.setItem(KEY, JSON.stringify(arr.slice(0, 20))); } catch {}
+    return arr;
+  }
+  function formatBody({ category, message, meta }) {
+    const tag = category === 'bug' ? '[Hata / Bug]' : category === 'idea' ? '[Yeni Fikir / Idea]' : '[İstek & Şikayet]';
+    return `${tag}\n\n${String(message || '').trim()}\n\n---\n${meta || ''}`;
+  }
+  function buildIssueUrl({ category, title, message, meta }) {
+    const prefix = category === 'bug' ? '[Hata] ' : category === 'idea' ? '[Fikir] ' : '[İstek] ';
+    const fullTitle = prefix + String(title || '').trim();
+    const body = formatBody({ category, message, meta });
+    return `${REPO_ISSUES}?title=${encodeURIComponent(fullTitle)}&body=${encodeURIComponent(body)}`;
+  }
+  async function sendDirect({ category, title, message, meta }) {
+    if (!ENDPOINT) return { ok: false, reason: 'no_endpoint' };
+    const res = await fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ category, title, message, meta })
+    });
+    return { ok: res.ok };
+  }
+  return {
+    endpoint: ENDPOINT,
+    repoUrl: REPO_ISSUES,
+    list,
+    saveLocal,
+    formatBody,
+    buildIssueUrl,
+    sendDirect
+  };
+})();
+
 window.GardenI18n = {
   en: {
     appTitle: 'Bow Garden',
@@ -655,7 +704,27 @@ window.GardenI18n = {
     acctErrDupContact: 'An account with this email or phone already exists.',
     acctErrBadPass: 'Password must be at least 4 characters.',
     acctErrNotFound: 'No account found for that username, email, or phone.',
-    acctErrWrongPass: 'Incorrect password.'
+    acctErrWrongPass: 'Incorrect password.',
+    feedbackBtn: '💌 Feedback',
+    feedbackManageBtn: '💌 Request & Bug Box',
+    feedbackTitle: '💌 Request, Idea & Bug Box',
+    feedbackDesc: 'Spotted a bug, missing translation, or have a new feature idea? Send it straight to the creator!',
+    feedbackCatBug: '🐞 Bug / Missing',
+    feedbackCatIdea: '💡 New Idea',
+    feedbackCatWish: '💌 Request / Note',
+    feedbackTitleLbl: 'Short summary',
+    feedbackTitlePh: 'e.g. Add a weekly streak widget',
+    feedbackBodyLbl: 'Details',
+    feedbackBodyPh: 'Write what happened or what you’d love to see…',
+    feedbackSendGh: 'Send to Zeynep (GitHub)',
+    feedbackSendDirect: 'Send directly',
+    feedbackCopy: 'Copy text',
+    feedbackCopied: 'Copied! You can paste and send it anywhere 💌',
+    feedbackSentGh: 'Opened feedback form! Thank you 💗',
+    feedbackSentDirect: 'Sent! Thank you so much 💗',
+    feedbackErrEmpty: 'Please write a short title and message first.',
+    feedbackHistoryTitle: 'Your recent submissions',
+    feedbackCloseBtn: 'Close'
   },
   tr: {
     appTitle: 'Fiyonk Bahçesi',
@@ -894,6 +963,26 @@ window.GardenI18n = {
     acctErrDupContact: 'Bu e-posta veya telefonla zaten bir hesap var.',
     acctErrBadPass: 'Şifre en az 4 karakter olmalı.',
     acctErrNotFound: 'Bu kullanıcı adı, e-posta veya telefonla hesap bulunamadı.',
-    acctErrWrongPass: 'Şifre hatalı.'
+    acctErrWrongPass: 'Şifre hatalı.',
+    feedbackBtn: '💌 İstek / Şikayet',
+    feedbackManageBtn: '💌 İstek & Şikayet Kutusu',
+    feedbackTitle: '💌 İstek, Fikir & Şikayet Kutusu',
+    feedbackDesc: 'Gördüğün bir hata, eksik veya aklına gelen harika bir yeni özellik fikri varsa buradan doğrudan iletebilirsin!',
+    feedbackCatBug: '🐞 Hata / Eksik',
+    feedbackCatIdea: '💡 Yeni Fikir',
+    feedbackCatWish: '💌 İstek / Şikayet',
+    feedbackTitleLbl: 'Kısa başlık',
+    feedbackTitlePh: 'örn. Haftalık seri rozeti eklensin',
+    feedbackBodyLbl: 'Açıklama',
+    feedbackBodyPh: 'Nasıl bir hata gördün veya ne eklenmesini istersin?',
+    feedbackSendGh: 'Zeynep’e İlet (GitHub)',
+    feedbackSendDirect: 'Doğrudan gönder',
+    feedbackCopy: 'Metni kopyala',
+    feedbackCopied: 'Kopyalandı! İstediğin yerden yapıştırıp iletebilirsin 💌',
+    feedbackSentGh: 'İletim sayfası açıldı, teşekkürler 💗',
+    feedbackSentDirect: 'Gönderildi, çok teşekkürler 💗',
+    feedbackErrEmpty: 'Lütfen önce kısa bir başlık ve açıklama yaz.',
+    feedbackHistoryTitle: 'Son gönderdiklerin',
+    feedbackCloseBtn: 'Kapat'
   }
 };

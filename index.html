@@ -231,7 +231,27 @@ textarea{min-height:98px;resize:vertical}
 <p class="small" id="acctSavedNote"></p>
 <button type="button" id="acctCloseBtn" class="link" style="width:100%;margin-top:6px">Bahçeye dön</button>
 </dialog>
-<main id="paper"><h1>Fiyonk Bahçesi</h1><section>🌷 Takvimin açılıyor…</section></main><main id="app"><h1>Fiyonk Bahçesi</h1><div id="syncLine"><button id="sync">Kayıt kontrol ediliyor</button><button id="acctBtn" type="button">👤 Giriş / Hesap aç</button><button id="langBtn" type="button" aria-label="Language / Dil">🌐 TR</button></div><div class="tabs" aria-label="Bölümler">
+<dialog id="feedbackDlg" aria-labelledby="fbDlgTitle">
+<h2 id="fbDlgTitle">💌 İstek, Fikir &amp; Şikayet Kutusu</h2>
+<p class="small" id="fbDlgDesc" style="text-align:center"></p>
+<div class="fbCatRow" id="fbCatRow">
+ <button type="button" data-fbcat="bug" aria-pressed="true">🐞 Hata / Eksik</button>
+ <button type="button" data-fbcat="idea" aria-pressed="false">💡 Yeni Fikir</button>
+ <button type="button" data-fbcat="wish" aria-pressed="false">💌 İstek / Şikayet</button>
+</div>
+<form id="fbForm">
+ <label id="fbTitleLbl">Kısa başlık<input type="text" id="fbTitle" required maxlength="120" placeholder="örn. Haftalık seri rozeti eklensin"></label>
+ <label id="fbBodyLbl">Açıklama<textarea id="fbBody" required maxlength="1800" placeholder="Nasıl bir hata gördün veya ne eklenmesini istersin?"></textarea></label>
+ <div class="fbActions">
+  <button type="submit" id="fbSendBtn" class="primary">Zeynep’e İlet (GitHub)</button>
+  <button type="button" id="fbCopyBtn" class="wide">Metni kopyala</button>
+ </div>
+</form>
+<p id="fbMsg" role="status"></p>
+<div id="fbHistory" hidden></div>
+<button type="button" id="fbCloseBtn" class="link" style="width:100%;margin-top:6px">Kapat</button>
+</dialog>
+<main id="paper"><h1>Fiyonk Bahçesi</h1><section>🌷 Takvimin açılıyor…</section></main><main id="app"><h1>Fiyonk Bahçesi</h1><div id="syncLine"><button id="sync">Kayıt kontrol ediliyor</button><button id="acctBtn" type="button">👤 Giriş / Hesap aç</button><button id="feedbackBtn" type="button">💌 İstek / Şikayet</button><button id="langBtn" type="button" aria-label="Language / Dil">🌐 TR</button></div><div class="tabs" aria-label="Bölümler">
 <button data-page="home">Bahçe</button><button data-page="plan">Takvim</button><button data-page="archive">Arşiv</button><button data-page="time">Süre</button><button data-page="cards">Kartlar</button><button data-page="levels">Seviye</button>
 </div>
 <div class="rank"><span id="rank"></span><span id="points"></span></div><div class="xp"><div id="fill"></div></div>
@@ -277,7 +297,7 @@ textarea{min-height:98px;resize:vertical}
 <input type="search" id="searchQ" aria-label="Arşivde ara" placeholder="Ders, kitap veya konu ara">
 <select id="filterQ" aria-label="Soru filtresi"><option>Tümü</option><option>Tekrar zamanı</option><option>Yanlış</option><option>Boş</option><option>Çözüldü</option></select>
 <div id="questions"></div></section></div>
-<div id="backup" hidden><section><h2>Kayıt ve yedek</h2><p>İlerlemen bu iPhone’a kaydedilir. Başka cihaza taşımak için fotoğrafları içeren yedeği Dosyalar’a kaydet.</p><div id="backupAcctInfo" class="acctProfileCard" hidden></div><button type="button" id="backupAcctBtn" class="wide">👤 Hesap yönetimi</button>
+<div id="backup" hidden><section><h2>Kayıt ve yedek</h2><p>İlerlemen bu iPhone’a kaydedilir. Başka cihaza taşımak için fotoğrafları içeren yedeği Dosyalar’a kaydet.</p><div id="backupAcctInfo" class="acctProfileCard" hidden></div><button type="button" id="backupAcctBtn" class="wide">👤 Hesap yönetimi</button><button type="button" id="backupFeedbackBtn" class="wide" style="margin-top:8px">💌 İstek & Şikayet Kutusu</button>
 <button id="retrySave">Kaydı yeniden dene</button>
 <p id="syncInfo"></p>
 <button id="export" class="primary">Yedeği indir</button>
@@ -1573,6 +1593,64 @@ function applyLang(){
  if($('energyLabel'))$('energyLabel').textContent=t.energyPrompt
  const eMap={high:t.energyHigh,medium:t.energyMed,low:t.energyLow};document.querySelectorAll('[data-energy]').forEach(b=>{if(eMap[b.dataset.energy])b.textContent=eMap[b.dataset.energy]})
  if($('welcomeBackText'))$('welcomeBackText').textContent=t.welcomeBackMsg;if(typeof renderPomoDots==='function')renderPomoDots();if(typeof renderSoundscape==='function')renderSoundscape();if(typeof refreshAccountUI==='function')refreshAccountUI()
+
+let fbCat='bug'
+function renderFbHistory(){
+ const box=$('fbHistory');if(!box||!window.GardenFeedback)return
+ const items=GardenFeedback.list()
+ box.hidden=!items.length
+ if(!items.length)return
+ box.replaceChildren(elem('small',T().feedbackHistoryTitle||'Son gönderdiklerin'))
+ for(const it of items.slice(0,5)){
+  const row=elem('div',(it.category==='bug'?'🐞 ':it.category==='idea'?'💡 ':'💌 ')+it.title,'fbHistoryItem')
+  box.append(row)
+ }
+}
+function openFeedbackModal(){
+ const dlg=$('feedbackDlg');if(!dlg)return
+ $('fbMsg').textContent=''
+ refreshAccountUI()
+ renderFbHistory()
+ if(!dlg.open)dlg.showModal()
+}
+if($('feedbackBtn'))$('feedbackBtn').onclick=openFeedbackModal
+if($('backupFeedbackBtn'))$('backupFeedbackBtn').onclick=openFeedbackModal
+if($('fbCloseBtn'))$('fbCloseBtn').onclick=()=>$('feedbackDlg').close()
+document.querySelectorAll('[data-fbcat]').forEach(b=>b.onclick=()=>{
+ fbCat=b.dataset.fbcat
+ document.querySelectorAll('[data-fbcat]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
+})
+function fbMeta(){
+ const u=window.GardenAccounts?.current()?.username
+ return 'v0.10.0 · lang='+lang+' · theme='+themeName+(u?' · @'+u:'')
+}
+if($('fbCopyBtn'))$('fbCopyBtn').onclick=async()=>{
+ if(!window.GardenFeedback)return
+ const title=$('fbTitle').value.trim(),body=$('fbBody').value.trim()
+ if(!title||!body){$('fbMsg').textContent=T().feedbackErrEmpty||'Başlık ve açıklama yaz.';return}
+ const text=title+'\n\n'+GardenFeedback.formatBody({category:fbCat,message:body,meta:fbMeta()})
+ try{await navigator.clipboard.writeText(text);$('fbMsg').textContent=T().feedbackCopied||'Kopyalandı!'}
+ catch{$('fbMsg').textContent=text}
+}
+if($('fbForm'))$('fbForm').onsubmit=async e=>{
+ e.preventDefault()
+ if(!window.GardenFeedback)return
+ const title=$('fbTitle').value.trim(),body=$('fbBody').value.trim()
+ if(!title||!body){$('fbMsg').textContent=T().feedbackErrEmpty||'Başlık ve açıklama yaz.';return}
+ const meta=fbMeta()
+ GardenFeedback.saveLocal({category:fbCat,title,message:body})
+ renderFbHistory()
+ if(GardenFeedback.endpoint){
+  try{
+   const r=await GardenFeedback.sendDirect({category:fbCat,title,message:body,meta})
+   if(r.ok){$('fbTitle').value='';$('fbBody').value='';$('fbMsg').textContent=T().feedbackSentDirect||'Gönderildi 💗';return}
+  }catch{}
+ }
+ const url=GardenFeedback.buildIssueUrl({category:fbCat,title,message:body,meta})
+ window.open(url,'_blank','noopener')
+ $('fbTitle').value='';$('fbBody').value=''
+ $('fbMsg').textContent=T().feedbackSentGh||'İletim sayfası açıldı 💗'
+}
  const h2s=[['#backup h2',t.backupTitle],['#backup p',t.backupDesc],['#plan section:first-child h2',t.calTitle],['#plan section:last-child h2',t.myPlansTitle],['#archive h2',t.archiveTitle],['#timerHeading',t.timerTitle],['#watchHeading',t.watchTitle],['#soundscapeHeading',t.soundscapeTitle],['#weeklyHeading',t.weeklyTitle],['#soundscapeHint',t.soundscapeHint],['#ambStop',t.soundscapeStop],['#warm5Btn',t.warmUp5m],['#decideBtn',t.decideBtn],['#careBreak',t.break5m],['#cards h2',t.cardsTitle],['#statsHeading',t.statsTitle],['#customizeHeading',t.customizeTitle],['#workshopHeading',t.workshopTitle],['#customBowsHeading',t.customBowsTitle],['#bouquetsHeading',t.bouquetsTitle],['#earnHeading',t.earnTitle],['#photoBook summary',t.photoPlanSummary],['#scanBook',t.scanBookBtn],['#planCancel',t.planCancel],['#custom button',t.setBtn]]
  if($('earnRow1')?.firstChild)$('earnRow1').firstChild.textContent=t.earn1;if($('earnRow2')?.firstChild)$('earnRow2').firstChild.textContent=t.earn2;if($('earnRow3')?.firstChild)$('earnRow3').firstChild.textContent=t.earn3;if($('earnNoteText'))$('earnNoteText').textContent=t.earnNote
  h2s.push(['#timerHint',t.timerHint],['#watchHint',t.watchHint],['#home details:nth-of-type(1) p.small',t.tasksHint],['#home details:nth-of-type(2) p.small',t.collectionHint],['#backup p.small',t.backupNote])
@@ -2031,6 +2109,18 @@ function refreshAccountUI(){
  if($('acctLogoutBtn'))$('acctLogoutBtn').textContent=t.acctLogoutBtn||''
  if($('acctCloseBtn'))$('acctCloseBtn').textContent=t.acctCloseBtn||''
  if($('acctSavedNote'))$('acctSavedNote').textContent=t.acctSavedNote||''
+ if($('feedbackBtn'))$('feedbackBtn').textContent=t.feedbackBtn||'💌 İstek / Şikayet'
+ if($('backupFeedbackBtn'))$('backupFeedbackBtn').textContent=t.feedbackManageBtn||'💌 İstek & Şikayet Kutusu'
+ if($('fbDlgTitle'))$('fbDlgTitle').textContent=t.feedbackTitle||'💌 İstek, Fikir & Şikayet Kutusu'
+ if($('fbDlgDesc'))$('fbDlgDesc').textContent=t.feedbackDesc||''
+ const catMap={bug:t.feedbackCatBug,idea:t.feedbackCatIdea,wish:t.feedbackCatWish}
+ document.querySelectorAll('[data-fbcat]').forEach(b=>{if(catMap[b.dataset.fbcat])b.textContent=catMap[b.dataset.fbcat]})
+ setLbl('fbTitleLbl',t.feedbackTitleLbl);setLbl('fbBodyLbl',t.feedbackBodyLbl)
+ if($('fbTitle'))$('fbTitle').placeholder=t.feedbackTitlePh||''
+ if($('fbBody'))$('fbBody').placeholder=t.feedbackBodyPh||''
+ if($('fbSendBtn'))$('fbSendBtn').textContent=window.GardenFeedback?.endpoint?(t.feedbackSendDirect||'Doğrudan gönder'):(t.feedbackSendGh||'Zeynep’e İlet (GitHub)')
+ if($('fbCopyBtn'))$('fbCopyBtn').textContent=t.feedbackCopy||'Metni kopyala'
+ if($('fbCloseBtn'))$('fbCloseBtn').textContent=t.feedbackCloseBtn||'Kapat'
 }
 function openAccountModal(defaultMode='signup'){
  const dlg=$('accountDlg');if(!dlg||!window.GardenAccounts)return
