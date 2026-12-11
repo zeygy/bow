@@ -1,0 +1,899 @@
+window.GardenAudio = (() => {
+  let ctx = null;
+  function context() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return null;
+    if (!ctx) ctx = new AudioCtx();
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    return ctx;
+  }
+  return {
+    unlock() {
+      try { context(); } catch {}
+    },
+    chime(enabled = true) {
+      if (!enabled) return;
+      try {
+        const c = context();
+        if (!c) return;
+        const now = c.currentTime;
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.14);
+          gain.gain.setValueAtTime(0.0001, now + i * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.11, now + i * 0.14 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.14 + 0.55);
+          osc.connect(gain);
+          gain.connect(c.destination);
+          osc.start(now + i * 0.14);
+          osc.stop(now + i * 0.14 + 0.6);
+        });
+      } catch {}
+    }
+  };
+})();
+
+window.GardenTheme = {
+  themes: {
+    rose: { tr: 'Pembe Bahçe', en: 'Rose Garden', swatch: '#c43c78' },
+    sage: { tr: 'Adaçayı Ormanı', en: 'Sage Forest', swatch: '#2e6b52' },
+    ocean: { tr: 'Okyanus Esintisi', en: 'Ocean Breeze', swatch: '#255d8a' },
+    sand: { tr: 'Sıcak Kum', en: 'Warm Sand', swatch: '#8c5230' }
+  },
+  sky(won, themeName = 'rose') {
+    if (won) return { top: '#ffcedc', mid: '#ffe2ed', bottom: '#fff6ce', stars: true, moon: false, fireflies: true };
+    const hour = Number(new Date().toLocaleTimeString('en-GB', { timeZone: 'Europe/Istanbul', hour: '2-digit', hour12: false }));
+    if (hour >= 21 || hour < 6) return { top: '#3f3466', mid: '#7d6396', bottom: '#e7b8cf', stars: true, moon: true, fireflies: true };
+    if (hour >= 17) return { top: '#c48cb8', mid: '#f4b7c9', bottom: '#ffe7be', stars: true, moon: false, fireflies: true };
+    if (themeName === 'sage') return { top: '#bde3d0', mid: '#e2f5ea', bottom: '#fff9df', stars: false, moon: false, fireflies: false };
+    if (themeName === 'ocean') return { top: '#a9d5f7', mid: '#dff0fc', bottom: '#fff9e6', stars: false, moon: false, fireflies: false };
+    if (themeName === 'sand') return { top: '#f5d2b0', mid: '#fcedd8', bottom: '#fff8eb', stars: false, moon: false, fireflies: false };
+    if (hour >= 11) return { top: '#bfe0ff', mid: '#e8effc', bottom: '#fff6d8', stars: false, moon: false, fireflies: false };
+    return { top: '#d8d0ff', mid: '#ffe2ed', bottom: '#fff6ce', stars: true, moon: false, fireflies: false };
+  }
+};
+
+window.GardenSRS = {
+  intervals: [1, 3, 7, 14, 30],
+  nextDays(streak) {
+    const idx = Math.max(0, Math.min(this.intervals.length - 1, streak));
+    return this.intervals[idx];
+  }
+};
+
+window.GardenStats = {
+  compute({ days, all, tools, plans, entries, rows, complete, today, offset }) {
+    let tasksDone = 0;
+    const activeDates = new Set();
+    days.forEach((d, i) => {
+      const done = all[i]?.done || [];
+      const count = done.filter((j) => j > 0).length;
+      if (count > 0 || done.includes(0)) activeDates.add(d.date);
+      tasksDone += count;
+    });
+    let streak = 0;
+    let cursor = activeDates.has(today) ? today : offset(today, -1);
+    while (activeDates.has(cursor) && streak < 3660) {
+      streak++;
+      cursor = offset(cursor, -1);
+    }
+    const books = plans.filter((p) => p.book).map((p) => {
+      const list = entries(p);
+      let done = 0;
+      list.forEach((item) => {
+        const j = rows(item.date).findIndex((r) => r.id === item.id);
+        if (j >= 0 && complete(item.date, j, item)) done++;
+      });
+      const pct = list.length ? Math.round((done * 100) / list.length) : 0;
+      return { name: p.name, done, total: list.length, pct };
+    });
+    return { streak, tasksDone, focusMinutes: Math.round(tools.focusMinutes || 0), books };
+  }
+};
+
+window.GardenLevels = {
+  ranks: [
+    [1, 'Tohum', 'Seedling'],
+    [3, 'Filiz', 'Sprout'],
+    [5, 'Tomurcuk', 'Bud'],
+    [8, 'Çiçek', 'Blossom'],
+    [12, 'Buket', 'Bouquet'],
+    [17, 'Bahçe Ustası', 'Garden Master']
+  ],
+  title(level, lang = 'tr') {
+    let label = this.ranks[0][lang === 'en' ? 2 : 1];
+    for (const [min, tr, en] of this.ranks) {
+      if (level >= min) label = lang === 'en' ? en : tr;
+    }
+    return label;
+  }
+};
+
+window.GardenPets = {
+  list: [
+    { id: 'cat', icon: '🐈', tr: 'Kedi', en: 'Cat' },
+    { id: 'bunny', icon: '🐇', tr: 'Tavşan', en: 'Bunny' },
+    { id: 'fox', icon: '🦊', tr: 'Tilki', en: 'Fox' },
+    { id: 'panda', icon: '🐼', tr: 'Panda', en: 'Panda' }
+  ],
+  props: [
+    { id: 'tea', icon: '🍵', tr: 'Sıcak çay', en: 'Warm tea', cost: 0 },
+    { id: 'milk', icon: '🍓', tr: 'Çilekli süt', en: 'Berry milk', cost: 30 },
+    { id: 'cap', icon: '🧢', tr: 'Uyku şapkası', en: 'Cozy cap', cost: 50 },
+    { id: 'glasses', icon: '👓', tr: 'Odak gözlüğü', en: 'Study glasses', cost: 80 },
+    { id: 'books', icon: '📚', tr: 'Mini kitaplık', en: 'Book stack', cost: 150 }
+  ]
+};
+
+window.GardenCat = {
+  lines: {
+    tr: [
+      'Bugün küçük bir adım bile bahçeni büyütür 🌷',
+      'Yanındayım! 2 dakikalık bir başlangıç yeter 🎀',
+      'Su içmeyi ve omuzlarını gevşetmeyi unutma 💧',
+      'Her yanlış soru seni hedefe bir adım daha yaklaştırır ✨',
+      'Minderde yerin hazır, kendi hızında devam et 🌱'
+    ],
+    en: [
+      'Even one tiny step grows your garden today 🌷',
+      'I’m right here! A 2-minute start is plenty 🎀',
+      'Remember to sip water and relax your shoulders 💧',
+      'Every missed question brings you one step closer ✨',
+      'Take your time—keep going at your own pace 🌱'
+    ]
+  },
+  pick(i, lang = 'tr', pet = 'cat') {
+    const list = this.lines[lang === 'en' ? 'en' : 'tr'];
+    const p = GardenPets.list.find((x) => x.id === pet) || GardenPets.list[0];
+    return p.icon + ' ' + list[i % list.length];
+  }
+};
+
+window.GardenMicro = {
+  steps(taskName = '', lang = 'tr') {
+    const routine = /dans|esneme|calisthenics|stretch|dance/i.test(taskName);
+    if (lang === 'en') {
+      return routine
+        ? ['Put on comfy clothes / clear a spot', 'Do just the first 30 seconds', 'Finish at your own pace']
+        : ['Open the book or workspace', 'Try just the first 2 questions / lines', 'Keep going for 5–10 minutes'];
+    }
+    return routine
+      ? ['Rahat bir alan aç ve hazırlan', 'Sadece ilk 30 saniyeyi dene', 'Kendi hızında tamamla']
+      : ['Kitabı veya çalışma alanını aç', 'Sadece ilk 2 soruya / satıra bak', '5–10 dakika devam et'];
+  }
+};
+
+window.GardenDopamine = {
+  defaults: {
+    tr: ['1 şarkıda dans et 🎵', 'Bir bardak su veya çay al 🍵', 'Pencereden 2 dk nefes al 🌿', 'Omuzlarını ve boynunu esnet 🙆'],
+    en: ['Dance to 1 song 🎵', 'Grab water or warm tea 🍵', 'Take a 2-min fresh air breath 🌿', 'Stretch your shoulders & neck 🙆']
+  }
+};
+
+window.GardenEnergy = {
+  pick(level, remaining, hasFirstStep) {
+    if (level === 'low') return hasFirstStep ? 0 : (remaining.find((r) => r.kind !== 'Kitap') || remaining[0])?.j ?? -1;
+    if (level === 'medium') return (remaining.find((r) => r.question || r.kind !== 'Kitap') || remaining[0])?.j ?? -1;
+    return (remaining.find((r) => r.kind === 'Kitap') || remaining[0])?.j ?? -1;
+  }
+};
+
+
+window.GardenSoundscape = (() => {
+  let ctx = null, srcNode = null, gainNode = null, lfoNode = null, current = '', vol = 0.35;
+  function ensureCtx() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return null;
+    if (!ctx) ctx = new AudioCtx();
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    return ctx;
+  }
+  function stopNodes() {
+    try { srcNode?.stop(); } catch {}
+    try { lfoNode?.stop(); } catch {}
+    try { srcNode?.disconnect(); } catch {}
+    try { gainNode?.disconnect(); } catch {}
+    srcNode = null; gainNode = null; lfoNode = null; current = '';
+  }
+  function start(id) {
+    stopNodes();
+    const c = ensureCtx();
+    if (!c) return '';
+    const len = c.sampleRate * 3;
+    const buf = c.createBuffer(1, len, c.sampleRate);
+    const data = buf.getChannelData(0);
+    let last = 0;
+    for (let i = 0; i < len; i++) {
+      const white = Math.random() * 2 - 1;
+      if (id === 'fire') {
+        last = (last + 0.04 * white) / 1.04;
+        const crackle = Math.random() < 0.0012 ? (Math.random() - 0.5) * 0.65 : 0;
+        data[i] = Math.max(-1, Math.min(1, last * 2.8 + crackle));
+      } else if (id === 'cafe') {
+        last = (last + 0.025 * white) / 1.025;
+        data[i] = Math.max(-1, Math.min(1, last * 3.1));
+      } else {
+        last = (last + 0.06 * white) / 1.06;
+        data[i] = Math.max(-1, Math.min(1, last * 2.2));
+      }
+    }
+    const src = c.createBufferSource();
+    src.buffer = buf;
+    src.loop = true;
+    const filter = c.createBiquadFilter();
+    if (id === 'rain') { filter.type = 'bandpass'; filter.frequency.value = 950; filter.Q.value = 0.45; }
+    else if (id === 'cafe') { filter.type = 'lowpass'; filter.frequency.value = 480; }
+    else if (id === 'fire') { filter.type = 'lowpass'; filter.frequency.value = 680; }
+    else { filter.type = 'bandpass'; filter.frequency.value = 540; filter.Q.value = 0.9; }
+    const master = c.createGain();
+    master.gain.value = vol;
+    if (id === 'forest' || id === 'rain') {
+      const lfo = c.createOscillator();
+      const lfoGain = c.createGain();
+      lfo.frequency.value = id === 'forest' ? 0.14 : 0.22;
+      lfoGain.gain.value = vol * 0.25;
+      lfo.connect(lfoGain);
+      lfoGain.connect(master.gain);
+      lfo.start();
+      lfoNode = lfo;
+    }
+    src.connect(filter);
+    filter.connect(master);
+    master.connect(c.destination);
+    src.start();
+    srcNode = src;
+    gainNode = master;
+    current = id;
+    return id;
+  }
+  return {
+    list: [
+      { id: 'rain', icon: '🌧️', tr: 'Yağmur', en: 'Rain' },
+      { id: 'cafe', icon: '☕', tr: 'Kafe', en: 'Café' },
+      { id: 'fire', icon: '🔥', tr: 'Şömine', en: 'Fireplace' },
+      { id: 'forest', icon: '🍃', tr: 'Orman', en: 'Forest' }
+    ],
+    toggle(id) {
+      if (current === id) { stopNodes(); return ''; }
+      return start(id);
+    },
+    stop() { stopNodes(); },
+    setVolume(v) {
+      vol = Math.max(0.05, Math.min(0.9, Number(v) || 0.35));
+      if (gainNode && ctx) gainNode.gain.setTargetAtTime(vol, ctx.currentTime, 0.05);
+    },
+    active() { return current; },
+    volume() { return vol; }
+  };
+})();
+
+window.GardenWeekly = {
+  compute({ days, all, tools, cards, questions, today, offset }) {
+    const weekDates = new Set();
+    for (let i = 0; i < 7; i++) weekDates.add(offset(today, -i));
+    let weekTasksDone = 0;
+    let activeWeekDays = 0;
+    days.forEach((d, idx) => {
+      if (!weekDates.has(d.date)) return;
+      const count = (all[idx]?.done || []).filter((j) => j > 0).length;
+      if (count > 0) activeWeekDays++;
+      weekTasksDone += count;
+    });
+    const dueCards = (cards || []).filter((c) => !c.nextDue || c.nextDue <= today).length;
+    const dueQuestions = (questions || []).filter((q) => !q.solved && (!q.due || q.due <= today)).length;
+    return {
+      weekTasksDone,
+      activeWeekDays,
+      dueCards,
+      dueQuestions,
+      focusMinutes: Math.round(tools?.focusMinutes || 0)
+    };
+  }
+};
+
+
+window.GardenAccounts = (() => {
+  const ACCT_KEY = 'fiyonk-accounts-v1';
+  const CUR_KEY = 'fiyonk-current-account';
+  const STATE_PRE = 'fiyonk-state-';
+
+  function readList() {
+    try {
+      const raw = localStorage.getItem(ACCT_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch { return []; }
+  }
+  function writeList(arr) {
+    try { localStorage.setItem(ACCT_KEY, JSON.stringify(arr)); } catch {}
+  }
+  function normUser(u) {
+    return String(u || '').trim().replace(/^@+/, '').toLowerCase();
+  }
+  function parseContact(raw) {
+    const s = String(raw || '').trim();
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s)) {
+      return { ok: true, type: 'email', norm: s.toLowerCase(), display: s.toLowerCase() };
+    }
+    const digits = s.replace(/[\s().-]/g, '');
+    if (/^\+?\d{7,15}$/.test(digits)) {
+      return { ok: true, type: 'phone', norm: digits, display: s };
+    }
+    return { ok: false };
+  }
+  async function hashPass(pass) {
+    const str = 'fiyonk:' + String(pass || '');
+    try {
+      if (typeof crypto !== 'undefined' && crypto.subtle && typeof TextEncoder !== 'undefined') {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+    } catch {}
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return 'fb_' + (h >>> 0).toString(16);
+  }
+  return {
+    normUser,
+    parseContact,
+    mask(contact, type) {
+      if (!contact) return '';
+      if (type === 'email') {
+        const [u, d] = contact.split('@');
+        return (u.slice(0, 2) || '*') + '***@' + (d || '');
+      }
+      const clean = String(contact).replace(/\s+/g, '');
+      return clean.length > 4 ? '***' + clean.slice(-4) : clean;
+    },
+    list() {
+      return readList().map(({ id, username, contact, contactType, createdAt }) => ({ id, username, contact, contactType, createdAt }));
+    },
+    currentId() {
+      try { return localStorage.getItem(CUR_KEY) || ''; } catch { return ''; }
+    },
+    current() {
+      const id = this.currentId();
+      if (!id) return null;
+      return this.list().find(a => a.id === id) || null;
+    },
+    saveState(id, stateObj) {
+      if (!id || !stateObj) return;
+      try { localStorage.setItem(STATE_PRE + id, JSON.stringify(stateObj)); } catch {}
+    },
+    loadState(id) {
+      if (!id) return null;
+      try {
+        const raw = localStorage.getItem(STATE_PRE + id);
+        return raw ? JSON.parse(raw) : null;
+      } catch { return null; }
+    },
+    isUsernameAvailable(raw) {
+      const u = normUser(raw);
+      if (!/^[a-z0-9._-]{3,24}$/.test(u)) return false;
+      return !readList().some(a => a.username === u);
+    },
+    async register({ username, contact, password, initialState }) {
+      const u = normUser(username);
+      if (!/^[a-z0-9._-]{3,24}$/.test(u)) return { ok: false, error: 'badUser' };
+      const list = readList();
+      if (list.some(a => a.username === u)) return { ok: false, error: 'dupUser' };
+      const c = parseContact(contact);
+      if (!c.ok) return { ok: false, error: 'badContact' };
+      if (list.some(a => a.contactNorm === c.norm)) return { ok: false, error: 'dupContact' };
+      if (!password || String(password).length < 4) return { ok: false, error: 'badPass' };
+      const id = 'acct_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+      const passHash = await hashPass(password);
+      const acct = { id, username: u, contact: c.display, contactNorm: c.norm, contactType: c.type, passHash, createdAt: new Date().toISOString() };
+      list.push(acct);
+      writeList(list);
+      if (initialState) this.saveState(id, initialState);
+      try { localStorage.setItem(CUR_KEY, id); } catch {}
+      return { ok: true, account: { id, username: u, contact: c.display, contactType: c.type } };
+    },
+    async login({ identifier, password }) {
+      const raw = String(identifier || '').trim();
+      const u = normUser(raw);
+      const c = parseContact(raw);
+      const list = readList();
+      const found = list.find(a => a.username === u || (c.ok && a.contactNorm === c.norm));
+      if (!found) return { ok: false, error: 'notFound' };
+      const passHash = await hashPass(password);
+      if (found.passHash !== passHash) return { ok: false, error: 'wrongPass' };
+      try { localStorage.setItem(CUR_KEY, found.id); } catch {}
+      return {
+        ok: true,
+        account: { id: found.id, username: found.username, contact: found.contact, contactType: found.contactType },
+        state: this.loadState(found.id)
+      };
+    },
+    logout() {
+      try { localStorage.removeItem(CUR_KEY); } catch {}
+    }
+  };
+})();
+
+window.GardenI18n = {
+  en: {
+    appTitle: 'Bow Garden',
+    tabs: { home: 'Garden', plan: 'Calendar', archive: 'Archive', time: 'Timer', cards: 'Cards', levels: 'Levels' },
+    welcomeTitle: 'Bow Garden',
+    welcomeDesc: 'Start by adding your first book, or restore your garden from a backup.',
+    fresh: 'Create my garden',
+    welcomeLoad: 'Load my backup',
+    langLabel: '🌐 EN',
+    saved: '✓ Saved',
+    saving: 'Saving…',
+    savePending: 'Save pending · Retry',
+    backupTitle: 'Save & Backup',
+    backupDesc: 'Your progress is saved locally. Export a backup with photos to move to another device.',
+    retrySave: 'Retry save',
+    exportBtn: 'Download backup',
+    importLabel: 'Restore from backup',
+    backupBack: 'Back to Garden',
+    calTitle: 'My Calendar',
+    todayBtn: 'Today',
+    views: { day: 'Day', week: 'Week', month: 'Month' },
+    addBook: '＋ Book',
+    addRoutine: '＋ Routine',
+    myPlansTitle: 'My books & routines',
+    archiveTitle: 'Question Archive',
+    addMistake: '＋ Add question',
+    scanQPhoto: 'Read text from photo',
+    qSave: 'Save',
+    clearQPhoto: 'Remove photo',
+    dismissQ: 'Cancel',
+    searchPlaceholder: 'Search subject, book or topic',
+    timerTitle: '⏳ Focus Timer',
+    watchTitle: '⏱ Stopwatch',
+    zero: 'Reset',
+    lap: 'Lap',
+    clearWatch: 'Clear',
+    cardsTitle: 'Flashcards',
+    newCard: '＋ Add card',
+    study: 'Shuffle & study',
+    again: 'Hard cards',
+    exit: 'End session',
+    miss: 'Repeat',
+    know: 'Got it ✓',
+    statsTitle: 'Focus & Progress Summary',
+    workshopTitle: 'Bow Workshop',
+    customBowsTitle: 'My Custom Bow',
+    bouquetsTitle: 'Weekly Bouquets',
+    earnTitle: 'Earn XP',
+    customizeTitle: 'Theme & Companion',
+    gameMenuSummary: '🎀 Play in garden',
+    calm: 'Calm focus',
+    calmOff: 'Show all',
+    lowEnergyOn: '🔋 Just 1 Thing: On',
+    lowEnergyOff: '🔋 Just 1 Thing',
+    motionOff: 'Reduce motion',
+    motionOn: 'Enable motion',
+    deal: '🎴 Which one first?',
+    fog: '🌦️ Feeling foggy',
+    bookmark: '🌱 Leave a sprout',
+    bubbleOpen: '🫧 Quick thought',
+    songOpen: '🎵 One-song sprint',
+    swap: 'Pick another task ↻',
+    reset: 'Reset timer',
+    focusNote: 'Thought bubble',
+    timeTools: 'Timer tools',
+    winTitle: 'Today’s bow is yours!',
+    backBtn: 'Back to my garden',
+    oneUndo: 'Task completed · Undo ↩',
+    petMore: '5 more minutes',
+    petRest: 'Enough for today',
+    streakLbl: 'Day streak',
+    focusLbl: 'Focus time',
+    tasksLbl: 'Tasks done',
+    levelLeft: 'XP left',
+    allBows: 'Every bow unlocked!',
+    firstStep: 'First step',
+    freeDay: 'Open day',
+    freeHint: 'Add a book or routine from Calendar.',
+    dayDone: 'DAY COMPLETE',
+    dayDoneTitle: 'All done for today!',
+    dayDoneHint: 'Your garden is in full bloom.',
+    miniLabel: 'MINI START  ·  +1 ♥',
+    nextLabel: 'NEXT TASK  ·  +1 ♥',
+    firstStepTitle: 'Today’s first step',
+    finishFirst: 'Did the first step  +1 ♥',
+    finishTask: 'Finished task  +1 ♥',
+    bowYours: 'Bow unlocked',
+    giftReady: 'Gift ready!',
+    heartsLeft: 'hearts left',
+    openGift: '🎁 Open surprise',
+    seeReward: 'See reward ',
+    giftLocked: '🎁  Opens at 3 hearts',
+    tasksSummary: 'Today’s tasks',
+    collectionSummary: 'My bow collection',
+    myPlanTag: 'My plan',
+    dayOf: 'Day ',
+    emptyDay: 'Free day',
+    noPlans: 'Start by adding your first book or routine.',
+    noQuestions: 'No questions archived yet.',
+    bookPlanTitle: 'Book plan',
+    routinePlanTitle: 'Movement & routine',
+    formName: 'Title',
+    titleBookPh: 'e.g. Calculus Workbook',
+    titleRoutinePh: 'e.g. Evening stretch',
+    chaptersPh: 'Linear equations 5\nQuadratics 15',
+    subjectPh: 'e.g. Biology',
+    frontPh: 'Write your question',
+    answerPh: 'Write your answer',
+    photoPlanSummary: 'Topic plan from photo',
+    scanBookBtn: 'Read photos',
+    unitLabel: 'Unit',
+    fromNoLabel: 'First number',
+    toNoLabel: 'Last number',
+    fromDateLabel: 'Start date',
+    toDateLabel: 'End date',
+    studyDaysLabel: 'Study days',
+    planSubmitAdd: 'Add to calendar',
+    planSubmitSave: 'Save changes',
+    planCancel: 'Cancel',
+    weekdays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+    editBtn: 'Edit',
+    deleteBtn: 'Delete',
+    daysDist: 'days · View schedule',
+    timerPause: 'Ⅱ  Pause',
+    timerResume: '▶  Resume',
+    timerNew: '▶  Start new round',
+    timerDoneStatus: 'Time is up. Take a gentle break or start a new round.',
+    watchStart: 'Start stopwatch',
+    watchPause: 'Pause',
+    watchResume: 'Resume',
+    minsLabel: 'Minutes',
+    secsLabel: 'Seconds',
+    setBtn: 'Set',
+    allSubjects: 'All subjects',
+    noCardsHint: 'Add your first card. Question on front, answer on back.',
+    filterAll: 'All',
+    filterDue: 'Due for review',
+    filterWrong: 'Wrong',
+    filterBlank: 'Blank',
+    filterSolved: 'Solved',
+    solvedTag: '✓ Solved',
+    showSolution: 'Show solution',
+    markSolved: 'Solved',
+    reopenQ: 'Reopen',
+    makeCard: 'Make card',
+    triedAgain: 'Tried again',
+    petFocus: 'is focusing with you.',
+    petQuiet: 'is resting on the cushion.',
+    petBreak: 'stretched. Break time.',
+    petToggleOn: 'Wake friend',
+    petToggleOff: 'Quiet friend',
+    studioHint: 'Preview fabrics freely. The first 3 main tasks each week unlock a design choice.',
+    equipBow: 'Equip bow',
+    equippedBow: 'Equipped',
+    bouquetJournal: 'Bouquet journal',
+    bouquetEmpty: 'On Sunday, this week’s bouquet becomes a dated sticker here.',
+    weekOf: 'Week of ',
+    vaseHasFlowers: 'Every completed task adds a flower to your vase.',
+    vaseEmpty: 'Finish your first main task to add a flower to your vase.',
+    earn1: '♥ First step or a task ',
+    earn2: '🎁 First daily gift opened ',
+    earn3: '🌷 First time you know a card ',
+    earnNote: 'Every 50 XP is a level. Unchecking a task removes its XP; unlocked colors stay yours.',
+    bowGroups: ['Fabric color', 'Pattern', 'Charm'],
+    bowValues: {
+      'Pudra pembesi': 'Powder Pink', 'Leylak': 'Lilac', 'Gül kurusu': 'Dusty Rose',
+      'Puantiye': 'Polka Dot', 'Çizgili': 'Striped', 'Sade': 'Solid',
+      '🍒 Kiraz': '🍒 Cherry', '⭐ Yıldız': '⭐ Star', '🌷 Lale': '🌷 Tulip'
+    },
+    bowSaveBtns: ['Save color', 'Save pattern', 'Finish bow'],
+    timerHint: 'Shared with the Garden timer. Reset first to change duration.',
+    watchHint: 'The stopwatch keeps running across tasks and days until you pause it.',
+    tasksHint: 'Fraction shows today’s share of remaining work. Switching days pauses the timer.',
+    collectionHint: 'Select any day to revisit it. Collected bows stay yours even if you take a break.',
+    backupNote: 'Backup includes tasks, cards, points, and plans. Restoring replaces current device data.',
+    careWater: '💧 Drank water',
+    careStretch: '🙆 Stretched',
+    carryOver: 'Move unfinished to today 🌱',
+        fonts: { rounded: '🫧 Soft Rounded', classic: '📖 Classic Journal', clean: '✨ Clean Focus' },
+    splitTask: '✂️ Break into tiny steps',
+    splitClose: 'Hide tiny steps',
+    dopamineMenu: '✨ Dopamine menu',
+    dopamineTitle: '✨ Healthy Break & Dopamine Menu',
+    dopaminePh: 'Add a 5-min healthy reward…',
+    dopamineAdd: 'Add',
+    dopaminePick: 'Pick a break reward 🎲',
+    energyPrompt: 'Battery today:',
+    energyHigh: '⚡ High',
+    energyMed: '🌤️ Medium',
+    energyLow: '🪫 Low',
+    finishAtPre: 'Start now → finishes at ',
+    finishRunningPre: 'Finishes around ',
+    welcomeBackMsg: 'Welcome back 🌱 One 2-minute step is plenty—you’re never starting from zero.',
+    decideBtn: '🎲 Pick 1 for me',
+    decidePicked: '🎲 Let’s try this one: ',
+    warmUp5m: '⚡ 5m Warm-up',
+    break5m: '☕ 5m Break',
+    pomoToday: 'Today’s focus rounds:',
+    soundscapeTitle: '🎧 Ambient Focus Sounds',
+    soundscapeStop: 'Stop',
+    soundscapeHint: 'Works 100% offline. Mixes gentle background audio while you study.',
+    weeklyTitle: '📊 Weekly Pulse & Due Reviews',
+    weeklyTasks: 'Done (7d)',
+    weeklyDays: 'Active days',
+    weeklyDueCards: 'Due cards',
+    weeklyDueQ: 'Due archive',
+    reviewCardsBtn: 'Study due cards →',
+    reviewQBtn: 'Review due questions →',
+    addToToday: '📅 Add to today',
+    clearThoughts: 'Clear all',
+    acctGuest: '👤 Sign in / Create account',
+    acctManageBtn: '👤 Manage account',
+    acctTitle: '👤 Garden Account',
+    acctSignUpTab: 'Create account',
+    acctSignInTab: 'Sign in',
+    acctUserLabel: 'Unique username',
+    acctUserPh: 'e.g. zeynep_study',
+    acctContactLabel: 'Email or phone number',
+    acctContactPh: 'name@example.com or +905xx...',
+    acctPassLabel: 'Password (min 4 chars)',
+    acctPassPh: '••••',
+    acctMigrateLbl: 'Keep my current garden progress in this account',
+    acctCreateBtn: 'Create account & continue',
+    acctLoginIdLabel: 'Username, email, or phone',
+    acctLoginIdPh: 'zeynep_study / email / phone',
+    acctLoginBtn: 'Sign in & resume',
+    acctLogoutBtn: 'Sign out / Switch account',
+    acctCloseBtn: 'Back to garden',
+    acctSavedNote: 'Accounts are saved locally on this device. Use Download backup to move your garden to another device.',
+    acctSignedInAs: 'Signed in as ',
+    acctUserOk: '✓ Username available',
+    acctUserTaken: '✕ Username already taken',
+    acctErrBadUser: 'Username must be 3–24 characters (letters, numbers, . _ -).',
+    acctErrDupUser: 'This username is already taken. Please choose another.',
+    acctErrBadContact: 'Enter a valid email address or phone number (7–15 digits).',
+    acctErrDupContact: 'An account with this email or phone already exists.',
+    acctErrBadPass: 'Password must be at least 4 characters.',
+    acctErrNotFound: 'No account found for that username, email, or phone.',
+    acctErrWrongPass: 'Incorrect password.'
+  },
+  tr: {
+    appTitle: 'Fiyonk Bahçesi',
+    tabs: { home: 'Bahçe', plan: 'Takvim', archive: 'Arşiv', time: 'Süre', cards: 'Kartlar', levels: 'Seviye' },
+    welcomeTitle: 'Fiyonk Bahçesi',
+    welcomeDesc: 'İlk kitabını ekleyerek başlayabilir veya bahçeni bir yedekten taşıyabilirsin.',
+    fresh: 'Bahçemi kur',
+    welcomeLoad: 'Yedeğimi yükle',
+    langLabel: '🌐 TR',
+    saved: '✓ Kaydedildi',
+    saving: 'Kaydediliyor…',
+    savePending: 'Kayıt bekliyor · Yeniden dene',
+    backupTitle: 'Kayıt ve yedek',
+    backupDesc: 'İlerlemen bu cihaza kaydedilir. Başka cihaza taşımak için fotoğrafları içeren yedeği indir.',
+    retrySave: 'Kaydı yeniden dene',
+    exportBtn: 'Yedeği indir',
+    importLabel: 'Yedekten yükle',
+    backupBack: 'Bahçeye dön',
+    calTitle: 'Takvimim',
+    todayBtn: 'Bugün',
+    views: { day: 'Gün', week: 'Hafta', month: 'Ay' },
+    addBook: '＋ Kitap',
+    addRoutine: '＋ Rutin',
+    myPlansTitle: 'Kitaplarım ve rutinlerim',
+    archiveTitle: 'Soru arşivim',
+    addMistake: '＋ Soru ekle',
+    scanQPhoto: 'Fotoğraftan metni al',
+    qSave: 'Kaydet',
+    clearQPhoto: 'Fotoğrafı kaldır',
+    dismissQ: 'Vazgeç',
+    searchPlaceholder: 'Ders, kitap veya konu ara',
+    timerTitle: '⏳ Zamanlayıcı',
+    watchTitle: '⏱ Kronometre',
+    zero: 'Başa al',
+    lap: 'Tur kaydet',
+    clearWatch: 'Sıfırla',
+    cardsTitle: 'Kart destem',
+    newCard: '＋ Kart ekle',
+    study: 'Karıştır ve çalış',
+    again: 'Zorlandıklarım',
+    exit: 'Turu bitir',
+    miss: 'Tekrar et',
+    know: 'Bildim ✓',
+    statsTitle: 'Odak ve ilerleme özeti',
+    workshopTitle: 'Fiyonk atölyesi',
+    customBowsTitle: 'Kendi fiyongum',
+    bouquetsTitle: 'Haftalık buketlerim',
+    earnTitle: 'Puan kazan',
+    customizeTitle: 'Tema ve Yol Arkadaşım',
+    gameMenuSummary: '🎀 Bahçede oyna',
+    calm: 'Sade odak',
+    calmOff: 'Tümünü göster',
+    lowEnergyOn: '🔋 Sadece 1 Şey: Açık',
+    lowEnergyOff: '🔋 Sadece 1 Şey',
+    motionOff: 'Hareketi kapat',
+    motionOn: 'Hareketi aç',
+    deal: '🎴 Hangisi önce?',
+    fog: '🌦️ Bugün biraz sisliyim',
+    bookmark: '🌱 Burada bırak',
+    bubbleOpen: '🫧 Aklıma geldi',
+    songOpen: '🎵 Bir şarkılık görev',
+    swap: 'Başka görev seç ↻',
+    reset: 'Sayacı sıfırla',
+    focusNote: 'Balon notu',
+    timeTools: 'Süre araçları',
+    winTitle: 'Günün fiyongu senin!',
+    backBtn: 'Bahçeme dön',
+    oneUndo: 'Görev tamamlandı · Geri al ↩',
+    petMore: '5 dakika daha',
+    petRest: 'Bugünlük yeter',
+    streakLbl: 'Aktif seri',
+    focusLbl: 'Odak süresi',
+    tasksLbl: 'Tamamlanan görev',
+    levelLeft: 'XP kaldı',
+    allBows: 'Bütün fiyonklar senin!',
+    firstStep: 'İlk adım',
+    freeDay: 'Bugün boş bir gün',
+    freeHint: 'Takvimden kitap veya rutin ekleyebilirsin.',
+    dayDone: 'GÜN TAMAMLANDI',
+    dayDoneTitle: 'Bugünlük bu kadar!',
+    dayDoneHint: 'Bahçen çiçek açtı.',
+    miniLabel: 'MİNİ BAŞLANGIÇ  ·  +1 ♥',
+    nextLabel: 'SIRADAKİ GÖREV  ·  +1 ♥',
+    firstStepTitle: 'Bugünün ilk adımı',
+    finishFirst: 'İlk adımı attım  +1 ♥',
+    finishTask: 'Görevi bitirdim  +1 ♥',
+    bowYours: 'Fiyonk senin',
+    giftReady: 'Paket hazır!',
+    heartsLeft: 'kalp kaldı',
+    openGift: '🎁 Sürprizi aç',
+    seeReward: 'Ödülümü gör ',
+    giftLocked: '🎁  3 kalpte açılır',
+    tasksSummary: 'Günün görevleri',
+    collectionSummary: 'Fiyonk koleksiyonum',
+    myPlanTag: 'Kendi planım',
+    dayOf: 'Gün ',
+    emptyDay: 'Boş gün',
+    noPlans: 'İlk kitabını veya rutinini ekleyerek başla.',
+    noQuestions: 'Burada henüz soru yok.',
+    bookPlanTitle: 'Kitap planı',
+    routinePlanTitle: 'Hareket ve rutin',
+    formName: 'Adı',
+    titleBookPh: 'Örn. AYT Matematik',
+    titleRoutinePh: 'Örn. Akşam esnemesi',
+    chaptersPh: 'Doğruda açı 5\nÜçgende açı 15',
+    subjectPh: 'Örn. Biyoloji',
+    frontPh: 'Sorunu yaz',
+    answerPh: 'Cevabını yaz',
+    photoPlanSummary: 'Fotoğraftan konu planı',
+    scanBookBtn: 'Fotoğrafları oku',
+    unitLabel: 'Birim',
+    fromNoLabel: 'İlk numara',
+    toNoLabel: 'Son numara',
+    fromDateLabel: 'Başlangıç',
+    toDateLabel: 'Son gün',
+    studyDaysLabel: 'Çalışma günleri',
+    planSubmitAdd: 'Takvime ekle',
+    planSubmitSave: 'Değişiklikleri kaydet',
+    planCancel: 'Vazgeç',
+    weekdays: ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'],
+    editBtn: 'Düzenle',
+    deleteBtn: 'Sil',
+    daysDist: 'gün · Dağılımı gör',
+    timerPause: 'Ⅱ  Duraklat',
+    timerResume: '▶  Devam et',
+    timerNew: '▶  Yeni tur başlat',
+    timerDoneStatus: 'Süre bitti. Mola verebilir veya yeni tur başlatabilirsin.',
+    watchStart: 'Kronometreyi başlat',
+    watchPause: 'Duraklat',
+    watchResume: 'Devam et',
+    minsLabel: 'Dakika',
+    secsLabel: 'Saniye',
+    setBtn: 'Kur',
+    allSubjects: 'Tüm dersler',
+    noCardsHint: 'İlk kartını ekle. Öne soruyu, arkaya cevabı yaz.',
+    filterAll: 'Tümü',
+    filterDue: 'Tekrar zamanı',
+    filterWrong: 'Yanlış',
+    filterBlank: 'Boş',
+    filterSolved: 'Çözüldü',
+    solvedTag: '✓ Çözüldü',
+    showSolution: 'Çözümü göster',
+    markSolved: 'Çözdüm',
+    reopenQ: 'Tekrar aç',
+    makeCard: 'Kart yap',
+    triedAgain: 'Tekrar denedim',
+    petFocus: 'de seninle odaklanıyor.',
+    petQuiet: 'minderinde uyuyor.',
+    petBreak: 'gerindi. Mola zamanı.',
+    petToggleOn: 'Arkadaşı canlandır',
+    petToggleOff: 'Arkadaşı sessize al',
+    studioHint: 'Kumaşları deneyebilirsin. Haftanın ilk üç ana görevi birer tasarım seçimi açar.',
+    equipBow: 'Tak',
+    equippedBow: 'Takılı',
+    bouquetJournal: 'Buket günlüğüm',
+    bouquetEmpty: 'Pazar günü haftanın buketi burada tarihli bir çıkartma olur.',
+    weekOf: '',
+    vaseHasFlowers: 'Her tamamlanan görev vazona bir çiçek ekler.',
+    vaseEmpty: 'İlk ana görevinle vazona bir çiçek ekle.',
+    earn1: '♥ İlk adım veya bir görev ',
+    earn2: '🎁 İlk kez açtığın günlük paket ',
+    earn3: '🌷 Bir kartı ilk kez bildiğinde ',
+    earnNote: 'Her 50 XP bir seviye. İşaretini geri aldığında görev puanı geri alınır. Açtığın renkler sende kalır.',
+    bowGroups: ['Kumaş rengi', 'Desen', 'Süs'],
+    bowValues: {
+      'Pudra pembesi': 'Pudra pembesi', 'Leylak': 'Leylak', 'Gül kurusu': 'Gül kurusu',
+      'Puantiye': 'Puantiye', 'Çizgili': 'Çizgili', 'Sade': 'Sade',
+      '🍒 Kiraz': '🍒 Kiraz', '⭐ Yıldız': '⭐ Yıldız', '🌷 Lale': '🌷 Lale'
+    },
+    bowSaveBtns: ['Rengi kaydet', 'Deseni kaydet', 'Fiyongu tamamla'],
+    timerHint: 'Bahçedeki sayaçla ortaktır. Süreyi değiştirmek için önce başa al.',
+    watchHint: 'Kronometre, görev ve gün değiştirsen de sen durdurana kadar çalışır.',
+    tasksHint: 'Kesir, kalan işin bugünkü parçası. Gün değiştirince sayaç duraklar.',
+    collectionHint: 'Bir günü seçerek geri dönebilirsin. Ara verirsen topladığın fiyonklar sende kalır.',
+    backupNote: 'Yedek, görevleri, kartları, puanları ve planlarını içerir. Geri yükleme mevcut kayıtların yerini alır.',
+    careWater: '💧 Su içtim',
+    careStretch: '🙆 Esnedim',
+    carryOver: 'Kalanları bugüne taşı 🌱',
+        fonts: { rounded: '🫧 Yumuşak Yuvarlak', classic: '📖 Klasik Defter', clean: '✨ Sade Odak' },
+    splitTask: '✂️ Küçük adımlara böl',
+    splitClose: 'Adımları gizle',
+    dopamineMenu: '✨ Dopamin menüsü',
+    dopamineTitle: '✨ Sağlıklı Mola & Dopamin Menüsü',
+    dopaminePh: '5 dakikalık bir ödül ekle…',
+    dopamineAdd: 'Ekle',
+    dopaminePick: 'Rastgele ödül seç 🎲',
+    energyPrompt: 'Bugün pilim:',
+    energyHigh: '⚡ Yüksek',
+    energyMed: '🌤️ Orta',
+    energyLow: '🪫 Düşük',
+    finishAtPre: 'Şimdi başlarsan ',
+    finishRunningPre: 'Tahmini bitiş: ',
+    welcomeBackMsg: 'Tekrar hoş geldin 🌱 Kaldığın yerden 2 dakikalık bir adımla devam etmek yeter—sıfırdan başlamıyorsun.',
+    decideBtn: '🎲 Karar veremiyorum, seç!',
+    decidePicked: '🎲 Seçtim! Hadi buna bakalım: ',
+    warmUp5m: '⚡ 5 dk Isınma',
+    break5m: '☕ 5 dk Mola',
+    pomoToday: 'Bugünkü odak turları:',
+    soundscapeTitle: '🎧 Odak Sesleri (Çevrimdışı)',
+    soundscapeStop: 'Durdur',
+    soundscapeHint: 'İnternet olmadan çalışır. Çalışırken yumuşak bir arka plan sesi açar.',
+    weeklyTitle: '📊 Haftalık Özet & Bekleyen Tekrarlar',
+    weeklyTasks: 'Son 7 gün',
+    weeklyDays: 'Aktif gün',
+    weeklyDueCards: 'Tekrar kartı',
+    weeklyDueQ: 'Bekleyen soru',
+    reviewCardsBtn: 'Kartları çalış →',
+    reviewQBtn: 'Sorulara bak →',
+    addToToday: '📅 Bugüne ekle',
+    clearThoughts: 'Tümünü temizle',
+    acctGuest: '👤 Giriş / Hesap aç',
+    acctManageBtn: '👤 Hesap yönetimi',
+    acctTitle: '👤 Bahçe Hesabı',
+    acctSignUpTab: 'Hesap oluştur',
+    acctSignInTab: 'Giriş yap',
+    acctUserLabel: 'Benzersiz kullanıcı adı',
+    acctUserPh: 'örn. zeynep_calisiyor',
+    acctContactLabel: 'E-posta veya telefon numarası',
+    acctContactPh: 'ornek@mail.com veya 05xx...',
+    acctPassLabel: 'Şifre (en az 4 karakter)',
+    acctPassPh: '••••',
+    acctMigrateLbl: 'Mevcut bahçe ilerlememi bu hesaba aktar',
+    acctCreateBtn: 'Hesabı oluştur ve devam et',
+    acctLoginIdLabel: 'Kullanıcı adı, e-posta veya telefon',
+    acctLoginIdPh: 'kullanıcı adı / e-posta / telefon',
+    acctLoginBtn: 'Giriş yap ve devam et',
+    acctLogoutBtn: 'Çıkış yap / Hesap değiştir',
+    acctCloseBtn: 'Bahçeye dön',
+    acctSavedNote: 'Hesaplar bu cihazda güvenle saklanır. Başka cihaza geçerken Yedek indir ile bahçeni taşıyabilirsin.',
+    acctSignedInAs: 'Aktif hesap: ',
+    acctUserOk: '✓ Kullanıcı adı uygun',
+    acctUserTaken: '✕ Bu kullanıcı adı alınmış',
+    acctErrBadUser: 'Kullanıcı adı 3–24 karakter olmalı (harf, rakam, . _ -).',
+    acctErrDupUser: 'Bu kullanıcı adı zaten alınmış, farklı bir tane seç.',
+    acctErrBadContact: 'Geçerli bir e-posta veya telefon numarası (7–15 rakam) gir.',
+    acctErrDupContact: 'Bu e-posta veya telefonla zaten bir hesap var.',
+    acctErrBadPass: 'Şifre en az 4 karakter olmalı.',
+    acctErrNotFound: 'Bu kullanıcı adı, e-posta veya telefonla hesap bulunamadı.',
+    acctErrWrongPass: 'Şifre hatalı.'
+  }
+};
