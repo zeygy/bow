@@ -721,7 +721,7 @@ function data(){
  }
  return all[index]
 }
-function tasks(){return [['İlk adım',days[index].first],...rows(days[index].date).map(r=>[r.name,r.detail])]}
+function tasks(){return [[T().firstStep||'İlk adım',days[index].first],...rows(days[index].date).map(r=>[r.name,r.detail])]}
 function message(s){
  clearTimeout(toast)
  $('pop').textContent=s
@@ -1083,7 +1083,7 @@ function browse(){
   }
   action(T().editBtn||'Düzenle',()=>editor(c))
   action(T().deleteBtn||'Sil',()=>{
-   if(!confirm('Bu kart silinsin mi?'))return
+   if(!confirm(lang==='en'?'Delete this card?':'Bu kart silinsin mi?'))return
    tools.cards=tools.cards.filter(x=>x!==c)
    persist();browse()
   })
@@ -1381,7 +1381,7 @@ function displayQuestions(){
    if(!$('front').value.trim())$('front').value=q.topic
    $('answer').value=q.solution
   }),button(T().editBtn||'Düzenle',()=>showQ(q)),button(T().deleteBtn||'Sil',()=>{
-   if(confirm('Bu soru arşivden silinsin mi?')){
+   if(confirm(lang==='en'?'Delete this question from archive?':'Bu soru arşivden silinsin mi?')){
     if(editingQ===q)$('dismissQ').click()
     modify(()=>planner.questions=planner.questions.filter(x=>x!==q))
    }
@@ -1679,7 +1679,7 @@ if($('fbForm'))$('fbForm').onsubmit=async e=>{
  $('planSubmit').textContent=editingPlan?t.planSubmitSave:t.planSubmitAdd
  calm();motion();soundToggle();lowEnergyToggle()
 }
-$('langBtn').onclick=()=>{lang=lang==='tr'?'en':'tr';play.lang=lang;try{localStorage.setItem('fiyonk-lang',lang)}catch{};applyLang();statusText(dirty?T().savePending:T().saved,dirty);render();displayCalendar();displayPlans();displayQuestions();browse();changed()}
+$('langBtn').onclick=()=>{lang=lang==='tr'?'en':'tr';play.lang=lang;try{localStorage.setItem('fiyonk-lang',lang)}catch{};applyLang();statusText(dirty?T().savePending:T().saved,dirty);render();displayCalendar();displayPlans();displayQuestions();displayCards();studio();browse();if(typeof renderWeekly==='function')renderWeekly();changed()}
 if(play.sound===undefined)play.sound=true
 function soundToggle(){$('soundToggle').textContent=play.sound?(lang==='en'?'🔔 Sound alert: On':'🔔 Sesli uyarı: Açık'):(lang==='en'?'🔕 Sound alert: Off':'🔕 Sesli uyarı: Kapalı');$('soundToggle').setAttribute('aria-pressed',String(!!play.sound))}
 soundToggle()
@@ -1711,7 +1711,7 @@ $('deal').onclick=()=>{
  openPlay('cards')
  const options=remainingTasks()
  for(let i=options.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[options[i],options[j]]=[options[j],options[i]]}
- gameBox.append(elem('strong',options.length?'Hangisiyle başlayalım?':'Bugün açık görev kalmadı.'))
+ gameBox.append(elem('strong',options.length?(lang==='en'?'Which one first?':'Hangisiyle başlayalım?'):(lang==='en'?'No open tasks today.':'Bugün açık görev kalmadı.')))
  for(const t of options.slice(0,2))gameBox.append(button(t.name+' · '+small(t),()=>selectPlayTask(t.j)))
  if(!options.length){gameBox.append(button('Kapat',closePlay));return}
  gameBox.append(button('Ben seçeyim',()=>{
@@ -1730,7 +1730,7 @@ function fogStep(){
  if(fogLevel<2)gameBox.append(button('Biraz daha küçült',()=>{fogLevel++;fogStep()}))
  gameBox.append(button('Kapat',closePlay))
 }
-$('fog').onclick=()=>{const t=remainingTasks()[0];if(!t)return message('Bugün açık görev kalmadı.');selectPlayTask(t.j);fogLevel=0;fogStep()}
+$('fog').onclick=()=>{const t=remainingTasks()[0];if(!t)return message(lang==='en'?'No open tasks today.':'Bugün açık görev kalmadı.');selectPlayTask(t.j);fogLevel=0;fogStep()}
 function thoughts(){
  openPlay('bubble')
  const field=elem('input')
