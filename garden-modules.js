@@ -614,6 +614,138 @@ window.GardenFeedback = (() => {
   };
 })();
 
+
+window.GardenSocial = (() => {
+  async function updatePresence({ xp, pet, bow, focusUntil } = {}) {
+    if (!window.GardenCloud) return false;
+    const sess = GardenCloud.getSession();
+    if (!sess?.access_token || !sess.user?.id) return false;
+    const payload = { updated_at: new Date().toISOString() };
+    if (typeof xp === 'number') payload.xp = xp;
+    if (pet) payload.pet = pet;
+    if (bow) payload.bow = bow;
+    if (focusUntil !== undefined) payload.focus_until = focusUntil;
+    try {
+      const res = await GardenCloud.req('/rest/v1/profiles?id=eq.' + encodeURIComponent(sess.user.id), {
+        method: 'PATCH',
+        headers: { Prefer: 'return=minimal' },
+        body: JSON.stringify(payload)
+      });
+      return res.ok;
+    } catch { return false; }
+  }
+
+  async function addFriend(rawUsername) {
+    if (!window.GardenCloud) return { ok: false, error: 'noAuth' };
+    const sess = GardenCloud.getSession();
+    if (!sess?.access_token || !sess.user?.id) return { ok: false, error: 'noAuth' };
+    const u = String(rawUsername || '').trim().toLowerCase().replace(/^@+/, '');
+    if (!/^[a-z0-9._-]{3,24}$/.test(u)) return { ok: false, error: 'badUser' };
+    try {
+      const fRes = await GardenCloud.req('/rest/v1/rpc/find_user_by_username', {
+        method: 'POST',
+        body: JSON.stringify({ u })
+      });
+      if (!fRes.ok) return { ok: false, error: 'network' };
+      const rows = await fRes.json();
+      const target = rows?.[0];
+      if (!target?.id) return { ok: false, error: 'notFound' };
+      if (target.id === sess.user.id) return { ok: false, error: 'self' };
+
+      const res = await GardenCloud.req('/rest/v1/friendships', {
+        method: 'POST',
+        headers: { Prefer: 'return=minimal' },
+        body: JSON.stringify({ user_id: sess.user.id, friend_id: target.id, status: 'pending' })
+      });
+      if (!res.ok) {
+        const txt = await res.text().catch(() => '');
+        if (txt.includes('23505') || txt.toLowerCase().includes('unique')) return { ok: false, error: 'dup' };
+        return { ok: false, error: 'network' };
+      }
+      return { ok: true, username: target.username };
+    } catch {
+      return { ok: false, error: 'network' };
+    }
+  }
+
+  async function listFriends() {
+    if (!window.GardenCloud) return [];
+    const sess = GardenCloud.getSession();
+    if (!sess?.access_token) return [];
+    try {
+      const res = await GardenCloud.req('/rest/v1/rpc/get_friends_summary', {
+        method: 'POST',
+        body: JSON.stringify({})
+      });
+      if (!res.ok) return [];
+      const rows = await res.json();
+      return Array.isArray(rows) ? rows : [];
+    } catch { return []; }
+  }
+
+  async function respondRequest(friendshipId, accept) {
+    if (!window.GardenCloud || !friendshipId) return false;
+    try {
+      const res = await GardenCloud.req('/rest/v1/friendships?id=eq.' + encodeURIComponent(friendshipId), {
+        method: accept ? 'PATCH' : 'DELETE',
+        headers: { Prefer: 'return=minimal' },
+        body: accept ? JSON.stringify({ status: 'accepted' }) : undefined
+      });
+      return res.ok;
+    } catch { return false; }
+  }
+
+  async function sendGift(toUserId, gift, note = '') {
+    if (!window.GardenCloud || !toUserId) return false;
+    const sess = GardenCloud.getSession();
+    const cur = window.GardenAccounts?.current();
+    if (!sess?.access_token || !sess.user?.id) return false;
+    try {
+      const res = await GardenCloud.req('/rest/v1/garden_gifts', {
+        method: 'POST',
+        headers: { Prefer: 'return=minimal' },
+        body: JSON.stringify({
+          from_user_id: sess.user.id,
+          to_user_id: toUserId,
+          from_username: cur?.username || 'friend',
+          gift,
+          note: String(note || '').slice(0, 120)
+        })
+      });
+      return res.ok;
+    } catch { return false; }
+  }
+
+  async function listGifts() {
+    if (!window.GardenCloud) return [];
+    const sess = GardenCloud.getSession();
+    if (!sess?.access_token || !sess.user?.id) return [];
+    try {
+      const res = await GardenCloud.req(
+        '/rest/v1/garden_gifts?to_user_id=eq.' + encodeURIComponent(sess.user.id) + '&order=created_at.desc&limit=15'
+      );
+      if (!res.ok) return [];
+      const rows = await res.json();
+      return Array.isArray(rows) ? rows : [];
+    } catch { return []; }
+  }
+
+  async function markGiftsSeen() {
+    if (!window.GardenCloud) return false;
+    const sess = GardenCloud.getSession();
+    if (!sess?.access_token || !sess.user?.id) return false;
+    try {
+      const res = await GardenCloud.req(
+        '/rest/v1/garden_gifts?to_user_id=eq.' + encodeURIComponent(sess.user.id) + '&seen=eq.false',
+        { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ seen: true }) }
+      );
+      return res.ok;
+    } catch { return false; }
+  }
+
+  return { updatePresence, addFriend, listFriends, respondRequest, sendGift, listGifts, markGiftsSeen };
+})();
+
 window.GardenI18n = {
   en: {
     appTitle: 'Bow Garden',
@@ -853,6 +985,30 @@ window.GardenI18n = {
     acctErrBadPass: 'Password must be at least 6 characters.',
     acctErrConfirmEmail: 'Check your email to confirm, or disable Confirm Email in Supabase.',
     acctErrNetwork: 'Could not reach server. Check your internet connection.',
+    socialBtn: '👥 Social',
+    socialTitle: 'Social Garden',
+    socialDesc: 'Add study friends by @username, see who is focusing now, and send warm tea or flowers.',
+    socialNeedLogin: 'Sign in with an account first to add friends and send gifts.',
+    socialAddPh: '@username',
+    socialAddBtn: 'Add friend',
+    socialRefresh: 'Refresh',
+    socialRequests: 'Friend requests',
+    socialAccept: 'Accept',
+    socialDecline: 'Decline',
+    socialFriendsTitle: 'Study friends',
+    socialNoFriends: 'No friends added yet. Enter a @username above to connect!',
+    socialFocusing: 'Focusing now',
+    socialPendingOut: 'Request sent',
+    socialGiftTea: '☕ Send tea',
+    socialGiftFlower: '🌷 Send flower',
+    socialGiftSent: 'Gift sent!',
+    socialGiftsTitle: 'Recent gifts',
+    socialMarkSeen: 'Mark seen',
+    socialClose: 'Close',
+    socialErrNotFound: 'No user found with that username.',
+    socialErrSelf: 'You cannot add yourself.',
+    socialErrDup: 'You are already connected or have a pending request.',
+    socialReqSent: 'Friend request sent!',
     acctErrNotFound: 'No account found for that username, email, or phone.',
     acctErrWrongPass: 'Incorrect password.',
     feedbackBtn: '💌 Feedback',
@@ -1114,6 +1270,30 @@ window.GardenI18n = {
     acctErrBadPass: 'Şifre en az 6 karakter olmalı.',
     acctErrConfirmEmail: 'E-postanı onayla veya Supabase’de e-posta onayını kapat.',
     acctErrNetwork: 'Sunucuya ulaşılamadı. İnternet bağlantını kontrol et.',
+    socialBtn: '👥 Sosyal',
+    socialTitle: 'Sosyal Bahçe',
+    socialDesc: '@kullanıcıadı ile çalışma arkadaşları ekle, şu an kim odaklanıyor gör, çay veya çiçek ikram et.',
+    socialNeedLogin: 'Arkadaş eklemek ve ikram göndermek için önce hesabına giriş yap.',
+    socialAddPh: '@kullanıcıadı',
+    socialAddBtn: 'Arkadaş ekle',
+    socialRefresh: 'Yenile',
+    socialRequests: 'Gelen istekler',
+    socialAccept: 'Kabul et',
+    socialDecline: 'Reddet',
+    socialFriendsTitle: 'Çalışma arkadaşlarım',
+    socialNoFriends: 'Henüz arkadaşın yok. Yukarıya @kullanıcıadı yazarak ekleyebilirsin!',
+    socialFocusing: 'Şu an odaklanıyor',
+    socialPendingOut: 'İstek gönderildi',
+    socialGiftTea: '☕ Çay ikram et',
+    socialGiftFlower: '🌷 Çiçek bırak',
+    socialGiftSent: 'İkram gönderildi!',
+    socialGiftsTitle: 'Gelen ikramlar',
+    socialMarkSeen: 'Gördüm',
+    socialClose: 'Kapat',
+    socialErrNotFound: 'Bu kullanıcı adıyla kimse bulunamadı.',
+    socialErrSelf: 'Kendini arkadaş olarak ekleyemezsin.',
+    socialErrDup: 'Zaten arkadaşsınız veya bekleyen bir istek var.',
+    socialReqSent: 'Arkadaşlık isteği gönderildi!',
     acctErrNotFound: 'Bu kullanıcı adı, e-posta veya telefonla hesap bulunamadı.',
     acctErrWrongPass: 'Şifre hatalı.',
     feedbackBtn: '💌 İstek / Şikayet',

@@ -251,7 +251,40 @@ textarea{min-height:98px;resize:vertical}
 <div id="fbHistory" hidden></div>
 <button type="button" id="fbCloseBtn" class="link" style="width:100%;margin-top:6px">Kapat</button>
 </dialog>
-<main id="paper"><h1>Fiyonk Bahçesi</h1><section>🌷 Takvimin açılıyor…</section></main><main id="app"><h1>Fiyonk Bahçesi</h1><div id="syncLine"><button id="sync">Kayıt kontrol ediliyor</button><button id="acctBtn" type="button">👤 Giriş / Hesap aç</button><button id="feedbackBtn" type="button">💌 İstek / Şikayet</button><button id="langBtn" type="button" aria-label="Language / Dil">🌐 TR</button></div><div class="tabs" aria-label="Bölümler">
+<dialog id="socialDlg" aria-labelledby="socialDlgTitle">
+ <h2 id="socialDlgTitle">Sosyal Bahçe</h2>
+ <p id="socialDlgDesc" class="small"></p>
+ <div id="socialNeedLogin" hidden>
+  <p id="socialNeedLoginTxt" class="small"></p>
+  <button type="button" id="socialOpenAcctBtn" class="primary">👤 Giriş / Hesap aç</button>
+ </div>
+ <div id="socialBody" hidden>
+  <form id="socialAddForm" class="socialAddRow">
+   <input id="socialAddInput" type="text" maxlength="25" placeholder="@kullanıcıadı" required>
+   <button type="submit" id="socialAddBtn" class="primary">Arkadaş ekle</button>
+  </form>
+  <p id="socialMsg" role="status"></p>
+  <div id="socialReqWrap" hidden>
+   <h3 id="socialReqHeading" style="font-size:15px;margin:10px 0 6px">Gelen istekler</h3>
+   <div id="socialReqList"></div>
+  </div>
+  <div class="line" style="margin:10px 0 6px">
+   <h3 id="socialFriendsHeading" style="font-size:15px;margin:0">Çalışma arkadaşlarım</h3>
+   <button type="button" id="socialRefreshBtn" style="min-height:32px;padding:4px 10px;font-size:12px">🔄 Yenile</button>
+  </div>
+  <div id="socialFriendsList"></div>
+  <div id="socialGiftsWrap" hidden>
+   <div class="line" style="margin:12px 0 6px">
+    <h3 id="socialGiftsHeading" style="font-size:15px;margin:0">Gelen ikramlar</h3>
+    <button type="button" id="socialMarkSeenBtn" class="link" style="min-height:30px;padding:2px 8px;font-size:12px">✓ Gördüm</button>
+   </div>
+   <div id="socialGiftsList"></div>
+  </div>
+ </div>
+ <button type="button" id="socialCloseBtn" class="wide" style="margin-top:14px">Kapat</button>
+</dialog>
+
+<main id="paper"><h1>Fiyonk Bahçesi</h1><section>🌷 Takvimin açılıyor…</section></main><main id="app"><h1>Fiyonk Bahçesi</h1><div id="syncLine"><button id="sync">Kayıt kontrol ediliyor</button><button id="acctBtn" type="button">👤 Giriş / Hesap aç</button><button id="socialBtn" type="button">👥 Sosyal</button><button id="feedbackBtn" type="button">💌 İstek / Şikayet</button><button id="langBtn" type="button" aria-label="Language / Dil">🌐 TR</button></div><div class="tabs" aria-label="Bölümler">
 <button data-page="home">Bahçe</button><button data-page="plan">Takvim</button><button data-page="archive">Arşiv</button><button data-page="time">Süre</button><button data-page="cards">Kartlar</button><button data-page="levels">Seviye</button>
 </div>
 <div class="rank"><span id="rank"></span><span id="points"></span></div><div class="xp"><div id="fill"></div></div>
@@ -353,6 +386,7 @@ textarea{min-height:98px;resize:vertical}
 <section id="earnSection"><h2 id="earnHeading">Puan kazan</h2><p id="earnRow1">♥ İlk adım veya bir görev <b>+10 XP</b></p><p id="earnRow2">🎁 İlk kez açtığın günlük paket <b>+20 XP</b></p><p id="earnRow3">🌷 Bir kartı ilk kez bildiğinde <b>+5 XP</b></p>
 <p class="small" id="earnNoteText">Her 50 XP bir seviye. İşaretini geri aldığında görev puanı geri alınır. Açtığın renkler sende kalır.</p></section></div>
 <div id="home">
+<div id="giftBanner" hidden><span id="giftBannerText"></span><button type="button" id="giftBannerOpen">Aç</button></div>
 <div id="welcomeBack" hidden><span id="welcomeBackText"></span><button type="button" id="welcomeBackClose" aria-label="Kapat">✕</button></div>
 <nav><button id="prev" aria-label="Önceki gün">‹</button><select aria-label="Gün seç" id="date"></select><button id="next" aria-label="Sonraki gün">›</button></nav>
 <section id="focus"><div id="scene"><canvas id="garden" width="1200" height="525" role="img" aria-label="Çiçeklerin arasında kitap okuyan pembe fiyonklu kedi"></canvas><div class="line"><small id="day"></small><small id="score"></small></div><button id="resumeBud" class="plantTag" hidden></button><span id="flowerDone" role="status" hidden aria-label="Bir çiçek açtı">🌷</span><div id="progress"><div id="bar"></div></div>
@@ -889,6 +923,7 @@ $('start').onclick=()=>{
  }
  tick()
  save()
+ try{window.GardenSocial?.updatePresence({xp:points(),pet:play.pet||'cat',bow:play.bows[play.worn]||[palette[tools.color][2],'Sade'],focusUntil:d.end?new Date(d.end).toISOString():null})}catch{}
 }
 $('reset').onclick=()=>{
  const d=data()
@@ -896,6 +931,7 @@ $('reset').onclick=()=>{
  d.end=0
  tick()
  save()
+ try{window.GardenSocial?.updatePresence({focusUntil:null})}catch{}
 }
 $('gift').onclick=()=>{
  const d=data()
@@ -2195,6 +2231,7 @@ function refreshAccountUI(){
  if($('acctCloseBtn'))$('acctCloseBtn').textContent=t.acctCloseBtn||''
  if($('acctSavedNote'))$('acctSavedNote').textContent=t.acctSavedNote||''
  if($('feedbackBtn'))$('feedbackBtn').textContent=t.feedbackBtn||'💌 İstek / Şikayet'
+ if($('socialBtn')&&!$('socialBtn').dataset.badged)$('socialBtn').textContent=t.socialBtn||'👥 Sosyal'
  if($('backupFeedbackBtn'))$('backupFeedbackBtn').textContent=t.feedbackManageBtn||'💌 İstek & Şikayet Kutusu'
  if($('fbDlgTitle'))$('fbDlgTitle').textContent=t.feedbackTitle||'💌 İstek, Fikir & Şikayet Kutusu'
  if($('fbDlgDesc'))$('fbDlgDesc').textContent=t.feedbackDesc||''
@@ -2295,6 +2332,142 @@ if($('acctLogoutBtn'))$('acctLogoutBtn').onclick=()=>{
  openAccountModal('signin')
 }
 refreshAccountUI()
+
+
+const petIcons={cat:'🐈',bunny:'🐇',fox:'🦊',bear:'🐻',panda:'🐼'}
+function giftLabel(g){
+ if(g==='tea')return lang==='en'?'☕ sent you warm tea':'☕ sana sıcak çay ikram etti'
+ if(g==='flower')return lang==='en'?'🌷 left a flower in your garden':'🌷 bahçene bir çiçek bıraktı'
+ return '🎀'
+}
+async function refreshSocialData(){
+ const t=T(),cur=window.GardenAccounts?.current()
+ const signedIn=!!(cur&&window.GardenCloud?.getSession()?.access_token)
+ if($('socialNeedLogin'))$('socialNeedLogin').hidden=signedIn
+ if($('socialBody'))$('socialBody').hidden=!signedIn
+ if(!signedIn)return
+ const [friends,gifts]=await Promise.all([GardenSocial.listFriends(),GardenSocial.listGifts()])
+ const pendingIn=friends.filter(f=>f.status==='pending'&&f.direction==='in')
+ const accepted=friends.filter(f=>f.status==='accepted')
+ const pendingOut=friends.filter(f=>f.status==='pending'&&f.direction==='out')
+ const unseen=gifts.filter(g=>!g.seen)
+ const badgeCount=pendingIn.length+unseen.length
+ if($('socialBtn')){
+  $('socialBtn').dataset.badged=badgeCount?'1':''
+  $('socialBtn').textContent=(t.socialBtn||'👥 Sosyal')+(badgeCount?' ('+badgeCount+')':'')
+ }
+ if($('giftBanner')){
+  if(unseen.length){
+   $('giftBanner').hidden=false
+   $('giftBannerText').textContent='@'+unseen[0].from_username+' '+giftLabel(unseen[0].gift)
+   $('giftBannerOpen').textContent=lang==='en'?'Open':'Gör'
+  }else $('giftBanner').hidden=true
+ }
+ const reqWrap=$('socialReqWrap'),reqList=$('socialReqList')
+ if(reqWrap&&reqList){
+  reqWrap.hidden=!pendingIn.length
+  reqList.replaceChildren()
+  for(const r of pendingIn){
+   const row=elem('div',undefined,'friendCard')
+   row.append(elem('strong','@'+r.username))
+   const acts=elem('div',undefined,'friendActs')
+   acts.append(
+    button(t.socialAccept||'Kabul et',async()=>{await GardenSocial.respondRequest(r.friendship_id,true);refreshSocialData()},'primary'),
+    button(t.socialDecline||'Reddet',async()=>{await GardenSocial.respondRequest(r.friendship_id,false);refreshSocialData()})
+   )
+   row.append(acts);reqList.append(row)
+  }
+ }
+ const fList=$('socialFriendsList')
+ if(fList){
+  fList.replaceChildren()
+  if(!accepted.length&&!pendingOut.length){
+   fList.append(elem('p',t.socialNoFriends||'Henüz arkadaşın yok.','small'))
+  }
+  for(const f of accepted){
+   const card=elem('div',undefined,'friendCard')
+   const head=elem('div',undefined,'friendHead')
+   head.append(elem('strong',(petIcons[f.pet]||'🐈')+' @'+f.username))
+   if(f.is_focusing){
+    head.append(elem('span','🟢 '+(t.socialFocusing||'Şu an odaklanıyor'),'focusBadge'))
+   }
+   card.append(head,elem('small',(f.xp||0)+' XP'))
+   const acts=elem('div',undefined,'friendActs')
+   acts.append(
+    button(t.socialGiftTea||'☕ Çay ikram et',async()=>{
+     const ok=await GardenSocial.sendGift(f.friend_id,'tea')
+     $('socialMsg').textContent=ok?(t.socialGiftSent||'İkram gönderildi!'):(t.acctErrNetwork||'Hata')
+    }),
+    button(t.socialGiftFlower||'🌷 Çiçek bırak',async()=>{
+     const ok=await GardenSocial.sendGift(f.friend_id,'flower')
+     $('socialMsg').textContent=ok?(t.socialGiftSent||'İkram gönderildi!'):(t.acctErrNetwork||'Hata')
+    })
+   )
+   card.append(acts);fList.append(card)
+  }
+  for(const p of pendingOut){
+   const card=elem('div',undefined,'friendCard')
+   card.append(elem('strong','@'+p.username),elem('small',t.socialPendingOut||'İstek gönderildi'))
+   fList.append(card)
+  }
+ }
+ const gWrap=$('socialGiftsWrap'),gList=$('socialGiftsList')
+ if(gWrap&&gList){
+  gWrap.hidden=!gifts.length
+  gList.replaceChildren()
+  for(const g of gifts){
+   const item=elem('div','@'+g.from_username+' '+giftLabel(g.gift),'fbHistoryItem')
+   gList.append(item)
+  }
+ }
+}
+function openSocialModal(){
+ const dlg=$('socialDlg'),t=T();if(!dlg)return
+ $('socialDlgTitle').textContent=t.socialTitle||'Sosyal Bahçe'
+ $('socialDlgDesc').textContent=t.socialDesc||''
+ $('socialNeedLoginTxt').textContent=t.socialNeedLogin||''
+ $('socialOpenAcctBtn').textContent=t.acctSignInBtn||'👤 Giriş / Hesap aç'
+ $('socialAddInput').placeholder=t.socialAddPh||'@kullanıcıadı'
+ $('socialAddBtn').textContent=t.socialAddBtn||'Arkadaş ekle'
+ $('socialRefreshBtn').textContent='🔄 '+(t.socialRefresh||'Yenile')
+ $('socialReqHeading').textContent=t.socialRequests||'Gelen istekler'
+ $('socialFriendsHeading').textContent=t.socialFriendsTitle||'Çalışma arkadaşlarım'
+ $('socialGiftsHeading').textContent=t.socialGiftsTitle||'Gelen ikramlar'
+ $('socialMarkSeenBtn').textContent='✓ '+(t.socialMarkSeen||'Gördüm')
+ $('socialCloseBtn').textContent=t.socialClose||'Kapat'
+ $('socialMsg').textContent=''
+ refreshSocialData()
+ if(!dlg.open)dlg.showModal()
+}
+if($('socialBtn'))$('socialBtn').onclick=openSocialModal
+if($('giftBannerOpen'))$('giftBannerOpen').onclick=openSocialModal
+if($('socialCloseBtn'))$('socialCloseBtn').onclick=()=>$('socialDlg').close()
+if($('socialRefreshBtn'))$('socialRefreshBtn').onclick=refreshSocialData
+if($('socialOpenAcctBtn'))$('socialOpenAcctBtn').onclick=()=>{$('socialDlg').close();openAccountModal('signin')}
+if($('socialMarkSeenBtn'))$('socialMarkSeenBtn').onclick=async()=>{await GardenSocial.markGiftsSeen();refreshSocialData()}
+if($('socialAddForm'))$('socialAddForm').onsubmit=async e=>{
+ e.preventDefault()
+ const t=T(),inp=$('socialAddInput')
+ $('socialAddBtn').disabled=true;$('socialMsg').textContent='…'
+ const res=await GardenSocial.addFriend(inp.value)
+ $('socialAddBtn').disabled=false
+ if(!res.ok){
+  const map={notFound:t.socialErrNotFound,self:t.socialErrSelf,dup:t.socialErrDup,badUser:t.acctErrBadUser,network:t.acctErrNetwork}
+  $('socialMsg').textContent=map[res.error]||t.acctErrNetwork||'Hata'
+  return
+ }
+ inp.value=''
+ $('socialMsg').textContent=(t.socialReqSent||'İstek gönderildi!')+' (@'+res.username+')'
+ refreshSocialData()
+}
+setTimeout(()=>{
+ try{
+  if(window.GardenAccounts?.currentId()&&window.GardenCloud?.getSession()?.access_token){
+   GardenSocial.updatePresence({xp:points(),pet:play.pet||'cat',bow:play.bows[play.worn]||[palette[tools.color][2],'Sade']})
+   refreshSocialData()
+  }
+ }catch{}
+},800)
 
 $('scanQPhoto').onclick=async()=>{
  if(!pendingPhoto&&!qPhoto)return

@@ -281,3 +281,19 @@ dialog[open]{position:fixed;inset:0;margin:auto!important}
 .swatch{border-radius:6px;border:1px solid rgba(45,20,35,0.12)}
 .swatch-charm{display:inline-grid;place-items:center;width:20px;height:20px;background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:6px}
 #bouquets figure{background:linear-gradient(155deg,#ffffff,var(--soft))!important;border:1px solid var(--line)!important;border-radius:16px!important;box-shadow:0 3px 10px rgba(45,20,35,0.05)!important}
+
+/* === v0.13.0 Social Garden Styles === */
+#socialDlg{text-align:left}
+#socialDlg h2{text-align:center;margin-bottom:6px}
+.socialAddRow{display:flex;gap:8px;margin:10px 0 6px}
+.socialAddRow input{flex:1;min-width:0;min-height:42px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--deep);font:15px system-ui;box-sizing:border-box}
+.socialAddRow button{flex:none}
+#socialMsg{font-size:13px;font-weight:600;color:var(--berry);margin:6px 0;min-height:18px}
+.friendCard{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0}
+.friendHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.friendCard small{display:block;color:var(--muted);margin-top:2px}
+.friendActs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.friendActs button{flex:1 1 110px;min-height:36px;padding:5px 10px;font-size:12px}
+.focusBadge{display:inline-block;background:#e8f6ef;color:#1d5943;border:1px solid #cce7d9;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700}
+#giftBanner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff4f8;border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin:0 0 10px;font-size:13px;color:var(--berry);font-weight:600}
+#giftBanner button{min-height:32px;padding:4px 12px;font-size:12px;flex:none}
