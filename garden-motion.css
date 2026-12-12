@@ -1825,3 +1825,30 @@ dialog[open]{
 .ghProgFill{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7bc47f,#4ea86d);transition:width .35s ease}
 .ghPotCard.is-bloomed .ghProgFill{background:linear-gradient(90deg,#f5b942,#f26d91)}
 .ghWaterBtn{width:100%;margin-top:2px;font-size:.82rem;padding:7px 10px}
+
+/* v0.25.3 Centered full-width #miniControls & crisp mobile tab bar fit */
+#miniControls button{max-width:none!important;width:100%!important}
+@media(max-width:760px){
+  .appHeader .tabs{
+    left:8px!important;
+    right:8px!important;
+    gap:2px!important;
+    padding:4px 3px!important;
+  }
+  .appHeader .tabs button{
+    width:100%!important;
+    min-width:0!important;
+    padding:5px 1px!important;
+    font-size:clamp(8.8px, 2.55vw, 10.2px)!important;
+    letter-spacing:-0.03em!important;
+    white-space:nowrap!important;
+    overflow:hidden!important;
+    text-overflow:ellipsis!important;
+    gap:2px!important;
+  }
+  .appHeader .tabs button::before{
+    width:18px!important;
+    height:18px!important;
+    flex-shrink:0!important;
+  }
+}
