@@ -858,7 +858,23 @@ window.GardenCapsule = (() => {
     { id: 'prism_lantern', rarity: 'legendary', icon: '🏮', tr: 'Prizma Feneri', en: 'Prism Lantern' },
     { id: 'aurora_ribbon', rarity: 'mythic', icon: '✨', tr: 'Kutup Işığı Kurdelesi', en: 'Aurora Ribbon' },
     { id: 'celestial_rose', rarity: 'mythic', icon: '🌹', tr: 'Göksel Gül', en: 'Celestial Rose' },
-    { id: 'diamond_bow', rarity: 'mythic', icon: '💎', tr: 'Elmas Fiyonk', en: 'Diamond Bow' }
+    { id: 'diamond_bow', rarity: 'mythic', icon: '💎', tr: 'Elmas Fiyonk', en: 'Diamond Bow' },
+    { id: 'matcha_latte', rarity: 'common', icon: '🍵', tr: 'Matcha Latte', en: 'Matcha Latte' },
+    { id: 'strawberry_cake', rarity: 'common', icon: '🍰', tr: 'Çilekli Pasta', en: 'Berry Shortcake' },
+    { id: 'pastel_notebook', rarity: 'common', icon: '📓', tr: 'Pastel Defter', en: 'Pastel Notebook' },
+    { id: 'peach_macaron', rarity: 'common', icon: '🧁', tr: 'Şeftali Makaron', en: 'Peach Macaron' },
+    { id: 'music_box', rarity: 'rare', icon: '🎶', tr: 'Müzik Kutusu', en: 'Music Box' },
+    { id: 'plush_bunny', rarity: 'rare', icon: '🐰', tr: 'Pelüş Tavşan', en: 'Plush Bunny' },
+    { id: 'glass_hourglass', rarity: 'rare', icon: '⏳', tr: 'Kristal Kum Saati', en: 'Crystal Hourglass' },
+    { id: 'cat_mug', rarity: 'rare', icon: '🐾', tr: 'Pati Kupa', en: 'Paw Mug' },
+    { id: 'star_snowglobe', rarity: 'legendary', icon: '🔮', tr: 'Yıldız Kar Küresi', en: 'Star Snowglobe' },
+    { id: 'moon_harp', rarity: 'legendary', icon: '🎻', tr: 'Ay Arpı', en: 'Moon Harp' },
+    { id: 'cherry_parasol', rarity: 'legendary', icon: '⛱️', tr: 'Kiraz Şemsiyesi', en: 'Sakura Parasol' },
+    { id: 'magic_fountain_pen', rarity: 'legendary', icon: '🖋️', tr: 'Sihirli Dolma Kalem', en: 'Magic Fountain Pen' },
+    { id: 'shooting_star_crown', rarity: 'mythic', icon: '🌠', tr: 'Kayan Yıldız Tacı', en: 'Shooting Star Crown' },
+    { id: 'phoenix_feather', rarity: 'mythic', icon: '🪶', tr: 'Anka Tüyü', en: 'Phoenix Feather' },
+    { id: 'celestial_music_globe', rarity: 'mythic', icon: '🪐', tr: 'Gezegen Küresi', en: 'Celestial Orrery' },
+    { id: 'eternal_bloom', rarity: 'mythic', icon: '🪷', tr: 'Sonsuz Nilüfer', en: 'Eternal Lotus' }
   ];
   function roll(ownedMap) {
     const r = Math.random();
@@ -1129,7 +1145,7 @@ window.GardenI18n = {
     bowGroups: ['Fabric color', 'Pattern', 'Charm'],
     bowValues: {
       'Pudra pembesi': 'Powder Pink', 'Leylak': 'Lilac', 'Gül kurusu': 'Dusty Rose',
-      'Puantiye': 'Polka Dot', 'Çizgili': 'Striped', 'Sade': 'Solid',
+      'Puantiye': 'Polka Dot', 'Çizgili': 'Striped', 'Sade': 'Solid', 'Saten': 'Satin', 'Kadife': 'Velvet', 'Dantel': 'Lace', 'Simli': 'Glitter',
       '🍒 Kiraz': '🍒 Cherry', '⭐ Yıldız': '⭐ Star', '🌷 Lale': '🌷 Tulip'
     },
     bowSaveBtns: ['Save color', 'Save pattern', 'Finish bow'],
@@ -1662,18 +1678,20 @@ window.GardenGreenhouse = {
     { tr: 'Tohum', en: 'Seed', icon: '🫘' },
     { tr: 'Filiz', en: 'Sprout', icon: '🌱' },
     { tr: 'Tomurcuk', en: 'Bud', icon: '🌷' },
-    { tr: 'Açtı!', en: 'Bloomed!', icon: '✨' }
+    { tr: 'Tam Çiçek!', en: 'Full Bloom!', icon: '✨' }
   ],
   flowers: [
-    { id: 'blue_rose', icon: '💙', tr: 'Mavi Gül', en: 'Blue Rose' },
-    { id: 'gold_tulip', icon: '💛', tr: 'Altın Lale', en: 'Golden Tulip' },
-    { id: 'moon_orchid', icon: '🌙', tr: 'Ay Orkidesi', en: 'Moon Orchid' },
-    { id: 'crystal_sakura', icon: '🌸', tr: 'Kristal Sakura', en: 'Crystal Sakura' },
-    { id: 'star_lavender', icon: '🪻', tr: 'Yıldız Lavantası', en: 'Star Lavender' },
-    { id: 'emerald_peony', icon: '🌺', tr: 'Zümrüt Şakayık', en: 'Emerald Peony' }
+    { id: 'blue_rose', icon: '💙', tr: 'Mavi Gül', en: 'Blue Rose', pot: '#d4846a', rim: '#c06c52', petal: '#5fa3f5', petal2: '#a8d1ff', center: '#2f6bc4', kind: 'rose' },
+    { id: 'gold_tulip', icon: '💛', tr: 'Altın Lale', en: 'Golden Tulip', pot: '#e8d8c3', rim: '#d4be9f', petal: '#f7c548', petal2: '#ffe48c', center: '#d99018', kind: 'tulip' },
+    { id: 'moon_orchid', icon: '🌙', tr: 'Ay Orkidesi', en: 'Moon Orchid', pot: '#b8a4d4', rim: '#9c86bd', petal: '#e3d5ff', petal2: '#f6f0ff', center: '#ffd479', kind: 'orchid' },
+    { id: 'crystal_sakura', icon: '🌸', tr: 'Kristal Sakura', en: 'Crystal Sakura', pot: '#f0b6c7', rim: '#de96ac', petal: '#ff9ec0', petal2: '#ffd6e6', center: '#f25f91', kind: 'sakura' },
+    { id: 'star_lavender', icon: '🪻', tr: 'Yıldız Lavantası', en: 'Star Lavender', pot: '#9fc4a8', rim: '#7fa889', petal: '#9d79e0', petal2: '#cbb4ff', center: '#fff0a6', kind: 'lavender' },
+    { id: 'emerald_peony', icon: '🌺', tr: 'Zümrüt Şakayık', en: 'Emerald Peony', pot: '#d99b9b', rim: '#bf7c7c', petal: '#f26d91', petal2: '#ffb3c6', center: '#ffe270', kind: 'peony' },
+    { id: 'sun_sunflower', icon: '🌻', tr: 'Güneş Ayçiçeği', en: 'Sunburst Sunflower', pot: '#8cbce0', rim: '#6ca0c9', petal: '#ffc93c', petal2: '#ffe585', center: '#6b4226', kind: 'sunflower' },
+    { id: 'frost_lily', icon: '❄️', tr: 'Buz Zambağı', en: 'Frost Lily', pot: '#96b3d6', rim: '#7898bf', petal: '#dff6ff', petal2: '#ffffff', center: '#7ad7f0', kind: 'lily' }
   ],
   waterCredits(totalDone, used) {
-    return Math.max(0, 3 + (totalDone || 0) - (used || 0));
+    return Math.max(0, 4 + (totalDone || 0) - (used || 0));
   }
 };
 
