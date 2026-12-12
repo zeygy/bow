@@ -1796,3 +1796,18 @@ dialog[open]{
   object-fit:contain!important;
   border-radius:14px;
 }
+
+/* === v0.24.6 Clean Centered Live Preview Frame (No Empty Sidebars) === */
+.livePreviewStage{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+}
+#previewGarden{
+  max-width:640px!important;
+  margin:0 auto!important;
+  border-radius:18px!important;
+  border:1px solid var(--border-subtle)!important;
+  box-shadow:0 8px 24px -8px rgba(18,28,22,0.14)!important;
+}
