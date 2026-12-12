@@ -1777,3 +1777,22 @@ dialog[open]{
   #oneUndo{bottom:calc(86px + env(safe-area-inset-bottom,0px))!important}
   body:has(#oneUndo:not([hidden])) #pop{bottom:calc(140px + env(safe-area-inset-bottom,0px))!important}
 }
+
+/* === v0.24.4 Uncropped Live Garden Preview (100% Full Scene Visible) === */
+.livePreviewStage{
+  max-height:none!important;
+  display:flex!important;
+  justify-content:center!important;
+  align-items:center!important;
+  background:var(--soft)!important;
+}
+#previewGarden{
+  display:block!important;
+  width:100%!important;
+  max-width:580px!important;
+  height:auto!important;
+  max-height:none!important;
+  aspect-ratio:1200 / 525!important;
+  object-fit:contain!important;
+  border-radius:14px;
+}
