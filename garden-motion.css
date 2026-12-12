@@ -1408,3 +1408,314 @@ details[open]>summary{
   box-shadow:0 4px 14px rgba(176,84,235,0.16);
 }
 .capsuleCard.locked{opacity:0.62;filter:grayscale(0.35)}
+
+/* === v0.21.0 Grand Botanical Studio — Live Preview, Gacha, Studio Ring, Heatmap === */
+.livePreviewCard{
+  grid-column:1 / -1!important;
+  padding:16px 20px!important;
+  background:linear-gradient(155deg,var(--surface) 0%,var(--soft) 100%)!important;
+}
+@media(min-width:960px){
+  .livePreviewCard{position:sticky;top:16px;z-index:12;backdrop-filter:blur(14px)}
+}
+.livePreviewHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.livePreviewHead h2{margin:0!important;font-size:18px!important}
+.skyBadge{
+  font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--border-subtle);color:var(--berry);
+}
+.livePreviewStage{
+  border-radius:18px;overflow:hidden;border:1px solid var(--border-subtle);
+  box-shadow:0 8px 24px -8px rgba(18,28,22,0.12);max-height:220px;
+}
+#previewGarden{display:block;width:100%;height:auto;max-height:220px;object-fit:cover}
+.showcaseBar{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:10px}
+.showcaseLbl{font-size:12px;font-weight:700;color:var(--muted)}
+.showcaseHint{font-size:12px;color:var(--muted);opacity:.85}
+.showcaseChip{min-height:28px!important;padding:3px 10px!important;border-radius:999px!important;font-size:12px!important;font-weight:700!important}
+
+#decorBox .choiceRow button,#wardrobeBox .choiceRow button,#customizeBox .choiceRow button{
+  background:linear-gradient(160deg,var(--surface) 0%,var(--soft) 120%)!important;
+  border:1px solid var(--border-subtle)!important;
+  border-radius:15px!important;
+  padding:10px 10px!important;
+  transition:transform .16s cubic-bezier(.22,1,.36,1),box-shadow .16s ease,border-color .16s ease!important;
+}
+#decorBox .choiceRow button:hover:not(:disabled),#wardrobeBox .choiceRow button:hover:not(:disabled),#customizeBox .choiceRow button:hover:not(:disabled){
+  transform:translateY(-2px);
+  box-shadow:0 6px 16px rgba(20,16,24,0.08)!important;
+  border-color:var(--berry)!important;
+}
+#decorBox .choiceRow button:disabled{opacity:.52;filter:grayscale(.4)}
+
+@keyframes capShake{
+  0%,100%{transform:rotate(0deg) scale(1)}
+  20%{transform:rotate(-10deg) scale(1.08)}
+  40%{transform:rotate(10deg) scale(1.12)}
+  60%{transform:rotate(-8deg) scale(1.1)}
+  80%{transform:rotate(8deg) scale(1.06)}
+}
+@keyframes capPop{
+  0%{transform:scale(.55);opacity:.2}
+  65%{transform:scale(1.15);opacity:1}
+  100%{transform:scale(1);opacity:1}
+}
+@keyframes holoShimmer{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+dialog.capsulePrize.opening #sticker{animation:capShake .42s ease-in-out infinite;font-size:56px}
+dialog.capsulePrize.revealed #sticker{animation:capPop .38s cubic-bezier(.22,1,.36,1);font-size:58px}
+dialog.capsulePrize.rarity-rare{border:2px solid rgba(99,138,235,0.55)!important}
+dialog.capsulePrize.rarity-legendary{border:2px solid rgba(218,165,32,0.75)!important;box-shadow:0 0 36px rgba(242,198,84,0.34)!important}
+dialog.capsulePrize.rarity-mythic{border:2px solid rgba(176,84,235,0.75)!important;box-shadow:0 0 42px rgba(176,84,235,0.36)!important}
+.capsuleCard.rarity-mythic:not(.locked){
+  background:linear-gradient(125deg,#fff2ff,#ebe3ff,#dff6ff,#fff5e4,#fff2ff)!important;
+  background-size:240% 240%!important;
+  animation:holoShimmer 5s ease infinite;
+}
+.capsuleCard.pinned{box-shadow:0 0 0 2px var(--berry)!important}
+.capPinBtn{margin-top:6px!important;min-height:24px!important;padding:2px 8px!important;font-size:11px!important;border-radius:999px!important;width:100%!important}
+.capPinBtn[aria-pressed=true]{background:var(--berry)!important;color:#fff!important;border-color:transparent!important}
+
+.studioRingWrap{position:relative;width:184px;height:184px;margin:14px auto 16px;display:grid;place-items:center}
+.studioRingSvg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.studioRingBg{fill:none;stroke:var(--soft);stroke-width:10}
+.studioRingFg{fill:none;stroke:var(--berry);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .35s ease;filter:drop-shadow(0 0 6px var(--ring))}
+.studioRingWrap .digits{margin:0!important;font-size:36px!important;font-family:var(--font-display)!important;z-index:1}
+
+#monthGrid button.heat-1{background:rgba(29,89,65,0.10)!important}
+#monthGrid button.heat-2{background:rgba(29,89,65,0.22)!important}
+#monthGrid button.heat-3{background:rgba(29,89,65,0.36)!important;color:var(--deep)!important}
+#monthGrid button.heat-4{background:linear-gradient(135deg,var(--berry),var(--berry-2))!important;color:#fff!important;border-color:transparent!important}
+#monthGrid button.heat-4 small{color:rgba(255,255,255,0.88)!important}
+
+/* === v0.22.0 Goal Countdown, Mood Bar, Mixer, Missions, Greenhouse === */
+.goalBanner{
+  grid-column:1 / -1;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:linear-gradient(135deg,var(--surface) 0%,var(--soft) 100%);
+  border:1px solid var(--border-subtle);border-radius:16px;padding:9px 14px;
+  font-size:13.5px;font-weight:700;color:var(--deep);
+}
+.goalForm{
+  grid-column:1 / -1;
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  background:var(--surface);border:1px solid var(--border-subtle);
+  border-radius:16px;padding:10px 12px;
+}
+.goalForm input{flex:1 1 140px;min-height:38px;padding:6px 10px;border-radius:10px;border:1px solid var(--line)}
+.goalForm button{width:auto!important;flex:none!important;min-height:38px!important;padding:6px 14px!important}
+
+.moodBar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;
+  margin:4px 0 10px;
+}
+.moodLbl{font-size:12px;font-weight:700;color:var(--muted);margin-right:2px}
+.moodBar button{
+  min-height:30px!important;padding:4px 10px!important;border-radius:999px!important;
+  font-size:12px!important;font-weight:600!important;
+}
+.moodBar button[aria-pressed=true]{
+  background:var(--berry)!important;color:#fff!important;border-color:transparent!important;
+}
+
+.mixerWrap{margin-top:16px;padding-top:14px;border-top:1px solid var(--border-subtle)}
+.mixerHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.mixerHead h3{margin:0;font-size:15px;font-family:var(--font-display)}
+.mixerGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.mixerRow{
+  display:flex;flex-direction:column;gap:6px;
+  background:var(--soft);border:1px solid var(--border-subtle);border-radius:14px;padding:10px 12px;
+}
+.mixerLbl{font-size:13px;font-weight:700;color:var(--deep)}
+.mixerRow input[type=range]{width:100%;accent-color:var(--berry)}
+
+.badgeWall{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.badgePill{
+  font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;
+  background:linear-gradient(135deg,#fff8e6,#fdecc8);border:1px solid rgba(218,165,32,0.45);color:#7a4e10;
+}
+.missionList{display:flex;flex-direction:column;gap:8px}
+.missionRow{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--soft);border:1px solid var(--border-subtle);border-radius:14px;padding:10px 12px;
+}
+.missionRow.claimed{opacity:.72}
+.missionInfo{display:flex;flex-direction:column;gap:2px}
+.missionInfo strong{font-size:13.5px;color:var(--deep)}
+.missionInfo small{font-size:12px;color:var(--muted)}
+.missionRow button{width:auto!important;flex:none!important;min-height:34px!important;padding:5px 12px!important;font-size:12.5px!important}
+
+/* === v0.23.0 Info FAB & Interactive Onboarding Guide === */
+.infoFab{
+  position:fixed!important;
+  right:20px;bottom:20px;z-index:45;
+  width:40px!important;height:40px!important;min-height:40px!important;
+  padding:0!important;border-radius:999px!important;
+  display:grid!important;place-items:center!important;
+  font-family:var(--font-display)!important;font-size:19px!important;font-style:italic;font-weight:700!important;
+  background:rgba(255,255,255,0.92)!important;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  color:var(--berry)!important;
+  border:1.5px solid var(--border-strong)!important;
+  box-shadow:0 8px 24px rgba(18,14,22,0.14)!important;
+  transition:transform .16s ease,box-shadow .16s ease,background .16s ease!important;
+}
+.infoFab:hover{
+  transform:translateY(-2px) scale(1.06)!important;
+  background:var(--berry)!important;color:#fff!important;border-color:transparent!important;
+  box-shadow:0 10px 26px var(--ring)!important;
+}
+.working .infoFab{display:none!important}
+@media(max-width:760px){
+  .infoFab{right:14px;bottom:calc(82px + env(safe-area-inset-bottom,0px))!important}
+}
+
+.guideDlg{
+  max-width:min(92vw,440px)!important;
+  padding:22px 24px 20px!important;
+  text-align:center;
+}
+.guideTop{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.guideStepCount{font-size:12.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.guideIcon{font-size:48px;line-height:1.15;margin:6px 0 10px}
+.guideDlg h2{margin:0 0 8px!important;font-size:21px!important}
+.guideDlg p{font-size:14.5px;line-height:1.55;color:var(--muted);margin:0 0 16px}
+.guideDots{display:flex;justify-content:center;gap:6px;margin-bottom:16px}
+.guideDot{width:7px;height:7px;border-radius:999px;background:var(--line);transition:all .2s ease}
+.guideDot.on{width:22px;background:var(--berry)}
+.guideActions{display:flex;gap:8px;justify-content:center}
+.guideActions button{flex:1}
+
+/* === v0.24.0 Effortless Plan Form, Cozy Comprehensive Guide & PC Social Fix === */
+dialog[open]{
+  max-height:88vh!important;
+  overflow-y:auto!important;
+}
+#socialDlg{
+  width:min(92vw,480px)!important;
+  max-width:min(92vw,480px)!important;
+}
+.socialAddRow{
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  align-items:stretch!important;
+  gap:8px!important;
+  margin:12px 0 8px!important;
+}
+.socialAddRow input{
+  flex:1 1 0%!important;
+  width:auto!important;
+  min-width:0!important;
+  height:42px!important;
+  min-height:42px!important;
+  line-height:1.2!important;
+  padding:8px 12px!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+}
+.socialAddRow button{
+  flex:0 0 auto!important;
+  width:auto!important;
+  height:42px!important;
+  min-height:42px!important;
+  padding:0 16px!important;
+  margin:0!important;
+  white-space:nowrap!important;
+}
+@media(max-width:419px){
+  .socialAddRow{flex-wrap:wrap!important}
+  .socialAddRow input{flex:1 1 100%!important}
+  .socialAddRow button{flex:1 1 100%!important}
+}
+
+/* Effortless Book & Routine Planner */
+.planHead{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.planHead h2{margin:0!important}
+.planModeSwitch{
+  display:inline-flex;gap:4px;padding:4px;border-radius:999px;
+  background:var(--soft);border:1px solid var(--border-subtle);
+}
+.planModeSwitch button{
+  min-height:34px!important;padding:5px 14px!important;border-radius:999px!important;
+  font-size:13px!important;font-weight:700!important;background:transparent!important;
+  border:none!important;color:var(--muted)!important;box-shadow:none!important;
+}
+.planModeSwitch button[aria-pressed=true]{
+  background:var(--berry)!important;color:#fff!important;
+  box-shadow:0 3px 10px -2px var(--ring)!important;
+}
+.planQuickWrap{
+  background:linear-gradient(145deg,var(--soft),var(--surface));
+  border:1px dashed var(--line);border-radius:16px;padding:10px 12px;margin-bottom:12px;
+}
+.planQuickWrap small{display:block;font-weight:700;color:var(--berry);margin-bottom:7px}
+.quickChips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.quickChips button{
+  min-height:32px!important;padding:5px 11px!important;border-radius:999px!important;
+  font-size:12.5px!important;font-weight:600!important;
+  background:var(--surface)!important;border:1px solid var(--line)!important;
+  color:var(--deep)!important;box-shadow:none!important;
+}
+.quickChips button:hover{
+  border-color:var(--berry)!important;background:var(--soft)!important;color:var(--berry)!important;
+}
+.planSubHead{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  margin-top:10px;
+}
+.planSubHead small{font-weight:700;color:var(--muted)}
+.previewCard{
+  background:linear-gradient(155deg,#f4fbf7,#ffffff);
+  border:1px solid rgba(46,125,89,0.22);border-radius:16px;
+  padding:11px 14px;margin:12px 0;font-size:13.5px;line-height:1.5;
+  color:var(--deep);white-space:pre-line;
+}
+.planFormActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.planFormActions button{flex:1 1 140px}
+
+/* Cozy Comprehensive Onboarding Guide */
+.guideDlg{
+  width:min(92vw,460px)!important;
+  max-width:min(92vw,460px)!important;
+  padding:22px 22px 20px!important;
+  background:linear-gradient(165deg,#fff9fc 0%,#ffffff 55%,var(--soft) 100%)!important;
+}
+.guideTop{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;
+}
+.guideTag{
+  font-size:11.5px;font-weight:700;color:var(--berry);
+  background:var(--soft);border:1px solid var(--line);
+  padding:3px 10px;border-radius:999px;
+}
+.guideHeroWrap{
+  width:68px;height:68px;margin:0 auto 10px;border-radius:22px;
+  display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--soft),#fff);
+  border:1.5px solid var(--line);
+  box-shadow:0 8px 20px -8px var(--ring);
+}
+.guideIcon{font-size:36px!important;margin:0!important;line-height:1}
+.guideDlg h2{margin:0 0 6px!important;font-size:20px!important;text-align:center}
+.guideDlg p{font-size:14px;line-height:1.52;color:var(--muted);margin:0 0 12px;text-align:center}
+.guideTips{
+  list-style:none;margin:0 0 14px;padding:0;display:grid;gap:7px;text-align:left;
+}
+.guideTips li{
+  background:var(--surface);border:1px solid var(--border-subtle);border-radius:13px;
+  padding:8px 11px;font-size:13px;line-height:1.42;color:var(--deep);
+  box-shadow:0 2px 6px rgba(24,16,28,0.03);
+}
+.guideDots{display:flex;justify-content:center;align-items:center;gap:6px;margin:4px 0 14px}
+.guideDot{
+  width:9px!important;height:9px!important;min-height:0!important;padding:0!important;
+  border-radius:999px!important;background:var(--line)!important;border:0!important;
+  cursor:pointer;transition:width .2s ease,background .2s ease;box-shadow:none!important;
+}
+.guideDot.on{width:24px!important;background:var(--berry)!important}

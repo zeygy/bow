@@ -695,7 +695,7 @@ window.GardenSocial = (() => {
     if (!window.GardenCloud) return { ok: false, error: 'noAuth' };
     const sess = GardenCloud.getSession();
     if (!sess?.access_token || !sess.user?.id) return { ok: false, error: 'noAuth' };
-    const u = String(rawUsername || '').trim().toLowerCase().replace(/^@+/, '');
+    const u = String(rawUsername || '').trim().replace(/\u0130/g, 'i').replace(/I/g, 'i').toLowerCase().replace(/^@+/, '').replace(/\s+/g, '');
     if (!/^[a-z0-9._-]{3,24}$/.test(u)) return { ok: false, error: 'badUser' };
     try {
       const fRes = await GardenCloud.req('/rest/v1/rpc/find_user_by_username', {
@@ -1631,3 +1631,301 @@ window.GardenI18n = {
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',openDesktopTasks);}
   else{openDesktopTasks();}
 })();
+
+/* === v0.22.0 Cozy Greenhouse, Missions, Mood, Multi-Layer Mixer === */
+window.GardenMood = {
+  list: [
+    { id: 'proud', icon: '✨', tr: 'Gururlu', en: 'Proud' },
+    { id: 'flow', icon: '🔥', tr: 'Akışta', en: 'In Flow' },
+    { id: 'calm', icon: '🍵', tr: 'Sakin', en: 'Calm' },
+    { id: 'tough', icon: '🌧️', tr: 'Zorlandım', en: 'Tough Day' },
+    { id: 'tired', icon: '☁️', tr: 'Yorgun', en: 'Tired' }
+  ]
+};
+
+window.GardenGreenhouse = {
+  stages: [
+    { tr: 'Tohum', en: 'Seed', icon: '🫘' },
+    { tr: 'Filiz', en: 'Sprout', icon: '🌱' },
+    { tr: 'Tomurcuk', en: 'Bud', icon: '🌷' },
+    { tr: 'Açtı!', en: 'Bloomed!', icon: '✨' }
+  ],
+  flowers: [
+    { id: 'blue_rose', icon: '💙', tr: 'Mavi Gül', en: 'Blue Rose' },
+    { id: 'gold_tulip', icon: '💛', tr: 'Altın Lale', en: 'Golden Tulip' },
+    { id: 'moon_orchid', icon: '🌙', tr: 'Ay Orkidesi', en: 'Moon Orchid' },
+    { id: 'crystal_sakura', icon: '🌸', tr: 'Kristal Sakura', en: 'Crystal Sakura' },
+    { id: 'star_lavender', icon: '🪻', tr: 'Yıldız Lavantası', en: 'Star Lavender' },
+    { id: 'emerald_peony', icon: '🌺', tr: 'Zümrüt Şakayık', en: 'Emerald Peony' }
+  ],
+  waterCredits(totalDone, used) {
+    return Math.max(0, 3 + (totalDone || 0) - (used || 0));
+  }
+};
+
+window.GardenMissions = {
+  list: [
+    { id: 'spark3', icon: '🌱', tr: 'İlk Kıvılcım (3 görev bitir)', en: 'First Spark (3 tasks)', target: 3, reward: 'capsule', rewardTr: '+1 Kapsül', rewardEn: '+1 Capsule', progress: s => s.totalDone },
+    { id: 'days3', icon: '🔥', tr: 'Düzenli Adım (3 farklı gün)', en: 'Steady Rhythm (3 active days)', target: 3, reward: 'capsule', rewardTr: '+1 Kapsül', rewardEn: '+1 Capsule', progress: s => s.activeDays },
+    { id: 'stylist', icon: '🎨', tr: 'Stil Sahibi (dekor veya kombin)', en: 'Stylist (decor or outfit)', target: 1, reward: 'snacks', rewardTr: '+2 İkram', rewardEn: '+2 Snacks', progress: s => s.styleCount },
+    { id: 'collector3', icon: '🎰', tr: 'Koleksiyoner (3 kapsül eşyası)', en: 'Collector (3 capsule items)', target: 3, reward: 'capsule', rewardTr: '+1 Kapsül', rewardEn: '+1 Capsule', progress: s => s.collectionCount },
+    { id: 'happyPet', icon: '🍪', tr: 'Mutlu Yol Arkadaşı (%85+ mutluluk)', en: 'Happy Buddy (85%+ mood)', target: 85, reward: 'snacks', rewardTr: '+2 İkram', rewardEn: '+2 Snacks', progress: s => s.petMood },
+    { id: 'bloom1', icon: '🌷', tr: 'Sera Ustası (1 nadir çiçek açtır)', en: 'Greenhouse Master (1 bloom)', target: 1, reward: 'capsule', rewardTr: '+1 Kapsül', rewardEn: '+1 Capsule', progress: s => s.bloomCount }
+  ]
+};
+
+window.GardenMixer = (() => {
+  const channels = [
+    { id: 'rain', icon: '🌧️', tr: 'Yağmur', en: 'Rain', type: 'rain' },
+    { id: 'fire', icon: '🔥', tr: 'Şömine', en: 'Fireplace', type: 'fire' },
+    { id: 'crickets', icon: '🦗', tr: 'Gece Cırcırları', en: 'Night Crickets', type: 'crickets' },
+    { id: 'wind', icon: '🍃', tr: 'Hafif Rüzgâr', en: 'Soft Breeze', type: 'wind' }
+  ];
+  let ac = null;
+  const active = {};
+  function ensureCtx() {
+    if (ac) { if (ac.state === 'suspended') ac.resume().catch(() => {}); return ac; }
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    ac = new Ctx();
+    return ac;
+  }
+  function makeNoiseBuffer(ctx) {
+    const len = ctx.sampleRate * 2;
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    let b0 = 0, b1 = 0, b2 = 0;
+    for (let i = 0; i < len; i++) {
+      const w = Math.random() * 2 - 1;
+      b0 = 0.997 * b0 + w * 0.029;
+      b1 = 0.985 * b1 + w * 0.032;
+      b2 = 0.950 * b2 + w * 0.048;
+      data[i] = (b0 + b1 + b2 + w * 0.08) * 0.5;
+    }
+    return buf;
+  }
+  function setChannel(id, vol) {
+    const v = Math.max(0, Math.min(1, Number(vol) || 0));
+    if (v <= 0.005) {
+      if (active[id]) {
+        try { active[id].src.stop(); } catch {}
+        try { active[id].lfo?.stop(); } catch {}
+        try { active[id].gain.disconnect(); } catch {}
+        delete active[id];
+      }
+      return;
+    }
+    const ctx = ensureCtx();
+    if (!ctx) return;
+    if (active[id]) {
+      active[id].gain.gain.setTargetAtTime(v * 0.28, ctx.currentTime, 0.08);
+      return;
+    }
+    try {
+      const gain = ctx.createGain();
+      gain.gain.value = v * 0.28;
+      gain.connect(ctx.destination);
+      if (id === 'crickets') {
+        const osc = ctx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.value = 3950;
+        const lfo = ctx.createOscillator();
+        const lfoGain = ctx.createGain();
+        lfo.frequency.value = 2.4;
+        lfoGain.gain.value = v * 0.06;
+        lfo.connect(lfoGain);
+        lfoGain.connect(gain.gain);
+        gain.gain.value = v * 0.06;
+        osc.connect(gain);
+        osc.start(); lfo.start();
+        active[id] = { src: osc, lfo, gain };
+      } else {
+        const src = ctx.createBufferSource();
+        src.buffer = makeNoiseBuffer(ctx);
+        src.loop = true;
+        const filt = ctx.createBiquadFilter();
+        if (id === 'rain') { filt.type = 'bandpass'; filt.frequency.value = 1400; filt.Q.value = 0.55; }
+        else if (id === 'fire') { filt.type = 'lowpass'; filt.frequency.value = 320; filt.Q.value = 0.9; }
+        else { filt.type = 'bandpass'; filt.frequency.value = 540; filt.Q.value = 1.4; }
+        src.connect(filt); filt.connect(gain);
+        src.start();
+        active[id] = { src, gain };
+      }
+    } catch {}
+  }
+  function stopAll() {
+    for (const id of Object.keys(active)) setChannel(id, 0);
+  }
+  return { channels, setChannel, stopAll };
+})();
+
+/* === v0.23.0 Interactive Onboarding Guide & Garden Sign Slogans === */
+window.GardenGuide = {
+  seenKey: 'fiyonk-guide-seen-v1',
+  steps: [
+    {
+      icon: '🌷',
+      trTag: 'Hoş Geldin · Bahçen',
+      enTag: 'Welcome · Your Garden',
+      trTitle: 'Küçük Adımlarla Büyüyen Bahçe',
+      enTitle: 'A Garden Grown by Tiny Steps',
+      trBody: 'Büyük hedefleri gözünde büyütme! Burada her şey baskısız, yumuşak ve küçük bir başlangıçla ilerler.',
+      enBody: 'No overwhelming pressure here — everything starts with one gentle, bite-sized step.',
+      trTips: [
+        '🌱 “2 dakika başla” tuşu başlamakta zorlandığın anlar için birebir.',
+        '⚡ Günlük enerji pilini ve ruh halini seç, bahçen sana eşlik etsin.',
+        '💗 Görev tamamladıkça çiçekler açar, kalp ve XP birikir.'
+      ],
+      enTips: [
+        '🌱 Tap “Start 2 minutes” whenever getting started feels heavy.',
+        '⚡ Pick your daily battery & mood stamp to match your pace.',
+        '💗 Completed tasks bloom flowers and earn hearts & XP.'
+      ]
+    },
+    {
+      icon: '📚',
+      trTag: 'Takvim · Planlayıcı',
+      enTag: 'Calendar · Planner',
+      trTitle: 'Kitap & Rutin Ekleme Çok Kolay!',
+      enTitle: 'Effortless Books & Routines',
+      trBody: 'Takvim sekmesinden kitaplarını veya günlük rutinlerini saniyeler içinde programına dağıtabilirsin.',
+      enBody: 'Schedule study books or daily habits in seconds inside the Calendar tab.',
+      trTips: [
+        '✨ Hazır şablonlardan tek dokunuşla seç veya adını yazıp hemen ekle.',
+        '🗓️ 7 / 14 / 30 / 45 gün ve “Her gün / Hafta içi” tuşlarıyla hızlan.',
+        '📸 İstersen kitabın içindekiler sayfasını fotoğraflayıp otomatik konu planı çıkar.'
+      ],
+      enTips: [
+        '✨ Use 1-tap quick templates or type a custom name and save.',
+        '🗓️ Pick 7 / 14 / 30 / 45 days and weekday chips in one tap.',
+        '📸 Optionally scan a table-of-contents photo for auto chapter plans.'
+      ]
+    },
+    {
+      icon: '⏳',
+      trTag: 'Süre · Stüdyo',
+      enTag: 'Timer · Studio',
+      trTitle: 'Odak Sayacı & Ortam Sesleri',
+      enTitle: 'Focus Ring & Ambient Mixer',
+      trBody: 'Süre sekmesi senin kişisel çalışma masan: sakin bir odak halkası, canlı bitiş saati ve ortam sesleri hep yanında.',
+      enBody: 'Your personal focus desk with a breathing ring, live finish clock, and custom soundscapes.',
+      trTips: [
+        '🕒 Sayaç dururken bile “~HH:MM bitiş” saati her dakika canlı güncellenir.',
+        '🌧️ Çevrimdışı ses mikseriyle yağmur, şömine, cırcır böceği ve rüzgârı karıştır.',
+        '🎧 YouTube veya Spotify çalışma listeni müzik köşesine ekleyebilirsin.'
+      ],
+      enTips: [
+        '🕒 Live estimated finish time updates automatically every minute.',
+        '🌧️ Mix offline rain, fireplace, crickets, and breeze to your taste.',
+        '🎧 Embed your favorite YouTube or Spotify study playlist.'
+      ]
+    },
+    {
+      icon: '🗂️',
+      trTag: 'Arşiv & Kartlar',
+      enTag: 'Archive & Cards',
+      trTitle: 'Soru Arşivi & Akıllı Kartlar',
+      enTitle: 'Question Archive & Flashcards',
+      trBody: 'Yapamadığın soruları kaybetme ve ezberlemen gereken bilgileri kolayca aklında tut.',
+      enBody: 'Never lose a tricky question and lock key concepts into long-term memory.',
+      trTips: [
+        '📷 Yanlış veya boş soruları fotoğraflayıp tekrar tarihiyle Arşiv’e kaydet.',
+        '🔍 Fotoğraftan metin alma özelliği tamamen cihazında (çevrimdışı) çalışır.',
+        '🃏 Kartlar sekmesinde kendi mini bilgi kartlarını oluşturup tekrar et.'
+      ],
+      enTips: [
+        '📷 Snap missed questions with a review date in Archive.',
+        '🔍 Offline OCR extracts text right on your device.',
+        '🃏 Build and drill bite-sized flashcards anytime.'
+      ]
+    },
+    {
+      icon: '👗',
+      trTag: 'Atölye · Stil',
+      enTag: 'Workshop · Style',
+      trTitle: 'Dekorasyon, Gardırop & Tabela',
+      enTitle: 'Decor, Wardrobe & Garden Sign',
+      trBody: 'Seviyeler sekmesinin üstündeki canlı önizleme ile bahçeni ve kedini zevkine göre süsle!',
+      enBody: 'Customize your garden and buddy with a live sticky preview at the top of Levels.',
+      trTips: [
+        '🐾 Kedine özel isim ver, 8 hazır kombinden seç veya kendi kombinini kaydet.',
+        '🪵 Bahçe Tabelası’na “Babam sağ olsun 🎀” gibi komik bir slogan ya da kendi sözünü as.',
+        '🎀 Fiyonk atölyesinde saten, kadife, dantel ve simli özel fiyonklar tasarla.'
+      ],
+      enTips: [
+        '🐾 Name your pet, pick from 8 outfits, or save your own combos.',
+        '🪵 Hang a fun wooden sign or personal motto in your garden.',
+        '🎀 Craft satin, velvet, lace, and glitter bows in the workshop.'
+      ]
+    },
+    {
+      icon: '🎰',
+      trTag: 'Ödüller · Sera',
+      enTag: 'Rewards · Greenhouse',
+      trTitle: 'Sürpriz Kapsül, Sera & Rozetler',
+      enTitle: 'Capsules, Greenhouse & Badges',
+      trBody: 'Çalıştıkça bahçen küçük sürprizlerle ödüllendirilir — her görev bir koleksiyon parçasına yaklaşır.',
+      enBody: 'Every study session brings tiny surprises, rare blooms, and weekly badges.',
+      trTips: [
+        '🎁 20 parçalık Sürpriz Kapsül’ü çevir, en sevdiğin 3 eşyayı bahçe vitrinine sabitle.',
+        '🌷 Tamamladığın her görev +1 💧 damla verir; Nadir Çiçek Serası’nda 6 özel çiçek yetiştir.',
+        '🏆 Haftalık mini görevleri bitirip profil rozetleri ve ekstra ödüller kazan.'
+      ],
+      enTips: [
+        '🎁 Spin the 20-item Mystery Capsule and pin up to 3 favorites to your garden.',
+        '🌷 Each finished task gives +1 💧 drop to grow 6 rare greenhouse flowers.',
+        '🏆 Complete weekly mini missions for collectible badges and bonus rewards.'
+      ]
+    },
+    {
+      icon: '👥',
+      trTag: 'Sosyal · Bulut',
+      enTag: 'Social · Cloud',
+      trTitle: 'Arkadaşlar & Cihazlar Arası Eşitleme',
+      enTitle: 'Friends & Cross-Device Sync',
+      trBody: 'Ücretsiz hesabınla telefon ve bilgisayar arasında kaldığın yerden devam et, arkadaşlarınla birlikte çalış.',
+      enBody: 'Sync seamlessly between phone and PC, and cheer on study buddies.',
+      trTips: [
+        '☁️ Hesabına giriş yaptığında XP, görevler ve kombinlerin bulutta güvenle eşitlenir.',
+        '🍵 Sosyal Bahçe’den @kullanıcıadı ile arkadaş ekle, çay/çiçek ikram et ve panosuna not bırak.',
+        '🐾 Bir arkadaşını seçip “Birlikte çalış” diyerek aynı anda odaklanabilirsin.'
+      ],
+      enTips: [
+        '☁️ Sign in to keep your XP, tasks, and outfits synced across devices.',
+        '🍵 Add friends by @username, send tea/flowers, and leave garden board notes.',
+        '🐾 Tap “Study together” to co-focus side by side.'
+      ]
+    },
+    {
+      icon: '✨',
+      trTag: 'Hızlı İpuçları',
+      enTag: 'Quick Tips',
+      trTitle: 'Kafan Karıştığında Yanındayım!',
+      enTitle: 'Always One Tap Away!',
+      trBody: 'Enerjin düşükse veya nereden başlayacağını bilemiyorsan bu 3 kurtarıcı tuşu mutlaka dene:',
+      enBody: 'Whenever focus feels fuzzy, these 3 gentle shortcuts have your back:',
+      trTips: [
+        '🔋 “Sadece 1 Şey” modu ekrandaki her şeyi gizleyip tek bir göreve odaklanmanı sağlar.',
+        '🎲 “Karar veremiyorum, seç!” tuşu senin yerine bugünün en kolay görevini seçer.',
+        'ℹ️ Köşedeki “i” butonuna dokunarak bu rehberi istediğin zaman yeniden açabilirsin!'
+      ],
+      enTips: [
+        '🔋 “Just 1 Thing” hides distractions and shows only one gentle task.',
+        '🎲 “Can’t decide, pick!” chooses an easy starter task for you.',
+        'ℹ️ Tap the corner “i” button anytime to reopen this guide!'
+      ]
+    }
+  ]
+};
+
+GardenSign = {
+  presets: [
+    { id: 'none', icon: '🚫', text: '', tr: 'Kapalı (Tabela yok)', en: 'Off (No sign)' },
+    { id: 'babam', icon: '🎀', text: 'Babam sağ olsun 🎀', tr: 'Babam sağ olsun 🎀', en: 'Thanks to Dad 🎀' },
+    { id: 'nazar', icon: '🧿', text: 'Maşallah de nazar değmesin 🧿', tr: 'Maşallah de nazar değmesin 🧿', en: 'No evil eye please 🧿' },
+    { id: 'hatali', icon: '📞', text: 'Hatalıysam ara: 2 dk başla', tr: 'Hatalıysam ara: 2 dk başla', en: 'How’s my focus? Start 2m' },
+    { id: 'rakip', icon: '🔥', text: 'Tek rakibim dünkü ben 🔥', tr: 'Tek rakibim dünkü ben 🔥', en: 'My only rival is yesterday 🔥' },
+    { id: 'odak', icon: '☕', text: 'O şimdi odaklanıyor ☕', tr: 'O şimdi odaklanıyor ☕', en: 'Currently in focus mode ☕' },
+    { id: 'cay', icon: '📚', text: 'Gönüllerde hedef, masada çay', tr: 'Gönüllerde hedef, masada çay', en: 'Big goals, warm tea' }
+  ]
+};
