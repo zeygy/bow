@@ -1533,3 +1533,19 @@ window.GardenI18n = {
     feedbackCloseBtn: 'Kapat'
   }
 };
+
+/* v0.19.0 Desktop Tasks Auto-Open */
+(function(){
+  function openDesktopTasks(){
+    try{
+      if(window.innerWidth>=960){
+        var sum=document.getElementById('summary');
+        if(sum && sum.parentElement && sum.parentElement.tagName==='DETAILS'){
+          sum.parentElement.open=true;
+        }
+      }
+    }catch(_){}
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',openDesktopTasks);}
+  else{openDesktopTasks();}
+})();

@@ -739,3 +739,592 @@ button.wide:hover:not(:disabled){
   border-radius:14px;padding:8px 10px;margin:10px 0;
 }
 #energyBar button{background:var(--surface);border:1px solid var(--border-subtle)}
+
+/* === v0.19.0 Studio Sanctuary — Editorial Botanical Luxury Redesign === */
+:root{
+  --bg:#faf7f5;
+  --surface:#ffffff;
+  --soft:#f5edf0;
+  --soft-hover:#eee1e6;
+  --border-subtle:rgba(36,20,30,0.08);
+  --border-strong:rgba(36,20,30,0.15);
+  --shadow-card:0 1px 2px rgba(24,14,20,0.03),0 14px 36px -12px rgba(24,14,20,0.07);
+  --shadow-hover:0 2px 6px rgba(24,14,20,0.04),0 20px 44px -14px rgba(24,14,20,0.11);
+  /* Signature Deep Velvet Plum Sidebar (Default / Rose) */
+  --sb-bg:linear-gradient(175deg,#2a1421 0%,#1b0d15 100%);
+  --sb-glow:radial-gradient(circle at 22% 8%,rgba(244,158,194,0.22),transparent 54%);
+  --sb-border:rgba(255,235,244,0.10);
+  --sb-ink:#fdf6f9;
+  --sb-muted:rgba(248,226,236,0.68);
+  --sb-hover:rgba(255,255,255,0.07);
+  --sb-active-bg:rgba(244,158,194,0.16);
+  --sb-accent:#f5a3c7;
+  --sb-tile:rgba(255,255,255,0.06);
+  --sb-tile-hover:rgba(255,255,255,0.12);
+}
+
+html[data-theme="sage"]{
+  --bg:#f4f6f2;
+  --surface:#ffffff;
+  --soft:#eaf1ec;
+  --soft-hover:#dce8e0;
+  --berry:#1d5941;
+  --berry-2:#2c7859;
+  --deep:#13211b;
+  --muted:#54695e;
+  --line:#d5e2da;
+  --ring:rgba(29,89,65,0.22);
+  /* Signature Deep Botanical Forest Sidebar */
+  --sb-bg:linear-gradient(175deg,#132b20 0%,#0b1c14 100%);
+  --sb-glow:radial-gradient(circle at 22% 8%,rgba(126,214,170,0.20),transparent 54%);
+  --sb-border:rgba(220,248,234,0.10);
+  --sb-ink:#f3f8f5;
+  --sb-muted:rgba(216,238,226,0.66);
+  --sb-hover:rgba(255,255,255,0.065);
+  --sb-active-bg:rgba(126,214,170,0.15);
+  --sb-accent:#86dfb3;
+  --sb-tile:rgba(255,255,255,0.06);
+  --sb-tile-hover:rgba(255,255,255,0.12);
+}
+
+html[data-theme="ocean"]{
+  --bg:#f3f6fa;
+  --surface:#ffffff;
+  --soft:#e8f0f8;
+  --soft-hover:#dbe7f4;
+  --berry:#1a4f7c;
+  --berry-2:#2a6da3;
+  --deep:#12202d;
+  --muted:#54687a;
+  --line:#d2e0ee;
+  --ring:rgba(26,79,124,0.22);
+  /* Signature Deep Midnight Marine Sidebar */
+  --sb-bg:linear-gradient(175deg,#102235 0%,#091522 100%);
+  --sb-glow:radial-gradient(circle at 22% 8%,rgba(128,194,248,0.20),transparent 54%);
+  --sb-border:rgba(220,238,255,0.10);
+  --sb-ink:#f2f7fc;
+  --sb-muted:rgba(210,228,246,0.66);
+  --sb-hover:rgba(255,255,255,0.065);
+  --sb-active-bg:rgba(128,194,248,0.15);
+  --sb-accent:#8cc9f8;
+  --sb-tile:rgba(255,255,255,0.06);
+  --sb-tile-hover:rgba(255,255,255,0.12);
+}
+
+html[data-theme="sand"]{
+  --bg:#f8f4ee;
+  --surface:#ffffff;
+  --soft:#f1e8dc;
+  --soft-hover:#e6dac9;
+  --berry:#7a4526;
+  --berry-2:#995a34;
+  --deep:#261a13;
+  --muted:#6e5b50;
+  --line:#e3d6c6;
+  --ring:rgba(122,69,38,0.22);
+  /* Signature Deep Warm Espresso Sidebar */
+  --sb-bg:linear-gradient(175deg,#281b14 0%,#1a110c 100%);
+  --sb-glow:radial-gradient(circle at 22% 8%,rgba(238,196,144,0.20),transparent 54%);
+  --sb-border:rgba(252,238,220,0.10);
+  --sb-ink:#faf4ec;
+  --sb-muted:rgba(240,224,206,0.66);
+  --sb-hover:rgba(255,255,255,0.065);
+  --sb-active-bg:rgba(238,196,144,0.15);
+  --sb-accent:#ebc08c;
+  --sb-tile:rgba(255,255,255,0.06);
+  --sb-tile-hover:rgba(255,255,255,0.12);
+}
+
+/* Warm Sunlit Editorial Backdrop */
+body{
+  background-color:var(--bg)!important;
+  background-image:
+    radial-gradient(900px 540px at 92% -6%,rgba(255,232,208,0.42),transparent 62%),
+    radial-gradient(760px 520px at 14% 104%,rgba(198,232,214,0.26),transparent 60%),
+    linear-gradient(180deg,var(--bg) 0%,var(--soft) 140%)!important;
+  color:var(--deep);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Crisp Tabular Numbers & Subtle Scrollbar */
+#points,#day,#score,#clock,#endClock,#left,#summary,#collection{
+  font-variant-numeric:tabular-nums;
+}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(30,24,28,0.14);border-radius:999px}
+::-webkit-scrollbar-thumb:hover{background:rgba(30,24,28,0.26)}
+
+/* Bespoke Vector Mask Icons on Navigation Tabs (Replaces OS Emojis!) */
+.tabs button::before{
+  content:""!important;
+  display:inline-block!important;
+  width:18px!important;
+  height:18px!important;
+  flex:none;
+  background-color:currentColor!important;
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
+  -webkit-mask-position:center;
+  mask-position:center;
+  -webkit-mask-size:contain;
+  mask-size:contain;
+  opacity:0.86;
+  transition:transform .2s cubic-bezier(.22,1,.36,1),opacity .2s ease;
+}
+.tabs button[aria-pressed=true]::before{opacity:1;transform:scale(1.06)}
+.tabs button[data-page="home"]::before{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22v-9'/%3E%3Cpath d='M12 13C7 13 4 9.5 4 5c4.5 0 8 3 8 8Z'/%3E%3Cpath d='M12 13c5 0 8-3.5 8-8-4.5 0-8 3-8 8Z'/%3E%3Cpath d='M9 22h6'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22v-9'/%3E%3Cpath d='M12 13C7 13 4 9.5 4 5c4.5 0 8 3 8 8Z'/%3E%3Cpath d='M12 13c5 0 8-3.5 8-8-4.5 0-8 3-8 8Z'/%3E%3Cpath d='M9 22h6'/%3E%3C/svg%3E");
+}
+.tabs button[data-page="plan"]::before{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Cpath d='M16 3v4M8 3v4M3 10h18'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Cpath d='M16 3v4M8 3v4M3 10h18'/%3E%3C/svg%3E");
+}
+.tabs button[data-page="archive"]::before{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20'/%3E%3Cpath d='M6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5v-13A2.5 2.5 0 0 1 6.5 3Z'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20'/%3E%3Cpath d='M6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5v-13A2.5 2.5 0 0 1 6.5 3Z'/%3E%3C/svg%3E");
+}
+.tabs button[data-page="time"]::before{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='13' r='8'/%3E%3Cpath d='M12 9v4l2.5 1.5M9 2h6'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='13' r='8'/%3E%3Cpath d='M12 9v4l2.5 1.5M9 2h6'/%3E%3C/svg%3E");
+}
+.tabs button[data-page="cards"]::before{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='6' width='14' height='14' rx='2.5'/%3E%3Cpath d='M7 6V4.5A2.5 2.5 0 0 1 9.5 2h9A2.5 2.5 0 0 1 21 4.5v9a2.5 2.5 0 0 1-2.5 2.5H17'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='6' width='14' height='14' rx='2.5'/%3E%3Cpath d='M7 6V4.5A2.5 2.5 0 0 1 9.5 2h9A2.5 2.5 0 0 1 21 4.5v9a2.5 2.5 0 0 1-2.5 2.5H17'/%3E%3C/svg%3E");
+}
+.tabs button[data-page="levels"]::before{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l2.6 5.4L20.5 9l-4.3 4.2 1 5.9L12 16.3 6.8 19.1l1-5.9L3.5 9l5.9-.6L12 3Z'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l2.6 5.4L20.5 9l-4.3 4.2 1 5.9L12 16.3 6.8 19.1l1-5.9L3.5 9l5.9-.6L12 3Z'/%3E%3C/svg%3E");
+}
+
+/* Signature Deep-Botanical Desktop Sidebar (>= 960px) */
+@media(min-width:960px){
+  main#app{
+    grid-template-columns:268px minmax(0,1fr)!important;
+    gap:28px!important;
+    max-width:1300px!important;
+    padding:24px 32px 72px!important;
+  }
+  .appHeader{
+    background:var(--sb-glow),var(--sb-bg)!important;
+    border:1px solid var(--sb-border)!important;
+    border-radius:26px!important;
+    padding:22px 16px 18px!important;
+    color:var(--sb-ink)!important;
+    box-shadow:0 24px 56px -18px rgba(10,18,14,0.38),inset 0 1px 0 rgba(255,255,255,0.10)!important;
+    min-height:calc(100vh - 48px);
+    justify-content:space-between;
+  }
+  .brandMark{
+    padding:2px 6px 16px!important;
+    border-bottom:1px solid var(--sb-border)!important;
+    gap:12px!important;
+  }
+  .brandEmblem{
+    width:40px!important;height:40px!important;border-radius:13px!important;
+    background:linear-gradient(135deg,rgba(255,255,255,0.18),rgba(255,255,255,0.06))!important;
+    border:1px solid rgba(255,255,255,0.18)!important;
+    color:var(--sb-accent)!important;
+    box-shadow:0 6px 18px rgba(0,0,0,0.22)!important;
+  }
+  .brandMark h1{
+    color:var(--sb-ink)!important;
+    font-size:20px!important;
+    font-weight:600!important;
+    letter-spacing:-0.02em!important;
+  }
+  .appHeader .tabs{
+    gap:5px!important;
+    margin:10px 0 auto!important;
+  }
+  .appHeader .tabs button{
+    color:var(--sb-muted)!important;
+    min-height:44px!important;
+    padding:10px 14px!important;
+    border-radius:14px!important;
+    font-size:14px!important;
+    font-weight:600!important;
+    gap:12px!important;
+    transition:all .18s cubic-bezier(.22,1,.36,1)!important;
+  }
+  .appHeader .tabs button:hover{
+    background:var(--sb-hover)!important;
+    color:var(--sb-ink)!important;
+    transform:translateX(2px);
+  }
+  .appHeader .tabs button[aria-pressed=true]{
+    background:var(--sb-active-bg)!important;
+    color:var(--sb-ink)!important;
+    box-shadow:inset 3px 0 0 var(--sb-accent),0 4px 14px rgba(0,0,0,0.14)!important;
+  }
+  .appHeader .tabs button[aria-pressed=true]::before{
+    background-color:var(--sb-accent)!important;
+  }
+
+  /* Compact 2-Column Glass Sidebar Footer (No More 5 Stacked Gray Bars) */
+  #syncLine{
+    display:grid!important;
+    grid-template-columns:1fr 1fr!important;
+    gap:7px!important;
+    padding-top:14px!important;
+    margin-top:14px!important;
+    border-top:1px solid var(--sb-border)!important;
+  }
+  #syncLine button{
+    background:var(--sb-tile)!important;
+    border:1px solid var(--sb-border)!important;
+    color:var(--sb-ink)!important;
+    border-radius:12px!important;
+    min-height:36px!important;
+    padding:6px 10px!important;
+    font-size:12.5px!important;
+    font-weight:600!important;
+    justify-content:center!important;
+    text-align:center!important;
+    transition:background .16s ease,border-color .16s ease!important;
+  }
+  #syncLine button:hover{
+    background:var(--sb-tile-hover)!important;
+    border-color:rgba(255,255,255,0.22)!important;
+    color:#fff!important;
+  }
+  #syncLine #acctBtn{
+    grid-column:1 / -1!important;
+    justify-content:flex-start!important;
+    padding:9px 12px!important;
+    min-height:42px!important;
+    font-size:13.5px!important;
+    background:linear-gradient(135deg,rgba(255,255,255,0.11),rgba(255,255,255,0.05))!important;
+    border-color:rgba(255,255,255,0.14)!important;
+  }
+  #syncLine #sync{
+    color:var(--sb-accent)!important;
+    font-size:11.5px!important;
+    background:transparent!important;
+    border-color:transparent!important;
+    justify-content:flex-start!important;
+    padding:4px 6px!important;
+    min-height:30px!important;
+  }
+  #syncLine #sync:hover{background:var(--sb-hover)!important}
+  #syncLine #langBtn{
+    font-size:11.5px!important;
+    color:var(--sb-muted)!important;
+    background:transparent!important;
+    border-color:var(--sb-border)!important;
+    min-height:30px!important;
+    padding:4px 8px!important;
+  }
+}
+
+/* Streamlined Editorial Studio Top Ribbon (.xpStrip) */
+.xpStrip{
+  background:rgba(255,255,255,0.74)!important;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--border-subtle)!important;
+  border-radius:18px!important;
+  padding:11px 18px!important;
+  box-shadow:0 1px 2px rgba(20,16,24,0.02)!important;
+}
+.xpStrip .rank{
+  display:flex;align-items:center;justify-content:space-between;
+  margin:0 0 7px!important;font-size:13px!important;
+}
+#rank{color:var(--deep);font-weight:700;letter-spacing:-0.01em}
+#points{color:var(--muted);font-weight:600;font-size:12.5px}
+.xpStrip .xp{
+  height:7px!important;border-radius:999px!important;
+  background:rgba(20,36,28,0.08)!important;overflow:hidden;
+}
+#fill{
+  border-radius:999px!important;
+  background:linear-gradient(90deg,var(--berry),var(--berry-2),#5fb58d)!important;
+}
+
+/* Editorial Date Header (#home > nav) */
+#home>nav{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  padding:2px 2px 6px!important;
+  margin-bottom:2px!important;
+}
+#home>nav button{
+  width:38px!important;height:38px!important;border-radius:999px!important;
+  background:var(--surface)!important;
+  border:1px solid var(--border-subtle)!important;
+  box-shadow:0 2px 6px rgba(20,16,24,0.04)!important;
+  font-size:18px!important;color:var(--deep)!important;
+  transition:all .16s ease!important;
+}
+#home>nav button:hover{
+  border-color:var(--berry)!important;color:var(--berry)!important;
+  transform:translateY(-1px);
+}
+#home>nav select{
+  font-family:var(--font-display)!important;
+  font-size:21px!important;
+  font-weight:600!important;
+  letter-spacing:-0.02em!important;
+  color:var(--deep)!important;
+  padding:4px 12px!important;
+  cursor:pointer;
+}
+
+/* Elevated Bento Cards */
+section,details{
+  background:var(--surface)!important;
+  border:1px solid var(--border-subtle)!important;
+  border-radius:24px!important;
+  box-shadow:var(--shadow-card)!important;
+  transition:box-shadow .22s ease,border-color .22s ease!important;
+}
+section:hover,details:hover{
+  border-color:var(--border-strong)!important;
+}
+
+/* Cinematic Garden Hero Card (#focus) */
+#focus{
+  padding:0 24px 22px!important;
+  overflow:hidden;
+}
+#scene{
+  margin:0 -24px 20px!important;
+  border-radius:24px 24px 0 0!important;
+  position:relative;
+  overflow:hidden;
+}
+#scene::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  box-shadow:inset 0 -22px 32px -20px rgba(18,32,24,0.22),inset 0 1px 0 rgba(255,255,255,0.45);
+  border-radius:24px 24px 0 0;
+}
+#scene .line{padding:12px 16px!important}
+#scene .line small{
+  background:rgba(16,28,22,0.72)!important;
+  color:#ffffff!important;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.18)!important;
+  padding:5px 12px!important;
+  border-radius:999px!important;
+  font-size:12px!important;
+  font-weight:600!important;
+  letter-spacing:0.01em;
+  box-shadow:0 4px 14px rgba(0,0,0,0.16)!important;
+}
+#label{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--soft);color:var(--berry);
+  border:1px solid var(--line);
+  padding:5px 13px;border-radius:999px;
+  font-size:11.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;
+}
+#focus h2#name{
+  font-family:var(--font-display)!important;
+  font-size:28px!important;
+  line-height:1.18!important;
+  letter-spacing:-0.025em!important;
+  margin:12px 0 6px!important;
+  color:var(--deep)!important;
+}
+#focus #hint{
+  font-size:14.5px!important;
+  color:var(--muted)!important;
+  max-width:44ch;
+  margin:0 auto 12px!important;
+  line-height:1.5!important;
+}
+
+/* iOS-Style Segmented Energy Selector */
+#energyBar{
+  display:inline-flex!important;flex-wrap:wrap;align-items:center;justify-content:center;
+  gap:4px!important;
+  background:var(--soft)!important;
+  border:1px solid var(--border-subtle)!important;
+  border-radius:999px!important;
+  padding:5px 6px 5px 14px!important;
+  margin:12px auto 14px!important;
+}
+#energyLabel{font-size:12.5px!important;font-weight:700;color:var(--muted);margin-right:4px}
+#energyBar button{
+  border-radius:999px!important;
+  min-height:32px!important;
+  padding:4px 12px!important;
+  font-size:12.5px!important;
+  font-weight:600!important;
+  border:1px solid transparent!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:var(--muted)!important;
+}
+#energyBar button:hover{color:var(--deep)!important;background:rgba(255,255,255,0.6)!important}
+#energyBar button[aria-pressed=true],#energyBar button.on{
+  background:var(--surface)!important;
+  color:var(--berry)!important;
+  border-color:var(--border-subtle)!important;
+  box-shadow:0 2px 8px rgba(20,16,24,0.08)!important;
+}
+
+/* Balanced Tactile Action Dock (#miniControls) */
+#miniControls{
+  display:grid!important;
+  grid-template-columns:1fr 1fr!important;
+  gap:9px!important;
+  margin:14px 0 12px!important;
+}
+#miniControls #tiny{
+  grid-column:1 / -1!important;
+  min-height:52px!important;
+  border-radius:16px!important;
+  font-size:15.5px!important;
+  font-weight:700!important;
+  background:linear-gradient(135deg,var(--berry) 0%,var(--berry-2) 100%)!important;
+  color:#fff!important;
+  border:0!important;
+  box-shadow:0 10px 24px -6px var(--ring),inset 0 1px 0 rgba(255,255,255,0.28)!important;
+}
+#miniControls #tiny:hover:not(:disabled){
+  transform:translateY(-1.5px);
+  box-shadow:0 14px 28px -6px var(--ring),inset 0 1px 0 rgba(255,255,255,0.34)!important;
+}
+#miniControls button.wide{
+  min-height:44px!important;
+  border-radius:14px!important;
+  font-size:13px!important;
+  font-weight:600!important;
+  background:var(--soft)!important;
+  border:1px solid var(--border-subtle)!important;
+  color:var(--deep)!important;
+}
+#miniControls button.wide:hover:not(:disabled){
+  background:var(--surface)!important;
+  border-color:var(--berry)!important;
+  color:var(--berry)!important;
+}
+
+/* Signature Daily Ribbon Reward Card */
+#home>section.line{
+  background:linear-gradient(135deg,var(--surface) 0%,var(--soft) 100%)!important;
+  padding:18px 20px!important;
+  gap:14px!important;
+}
+#hearts{font-size:22px!important;letter-spacing:3px;line-height:1.2;margin-bottom:3px}
+#left{font-size:13.5px!important;color:var(--muted)!important;font-weight:600!important}
+#gift{
+  border-radius:14px!important;
+  padding:10px 16px!important;
+  font-weight:700!important;
+  font-size:13.5px!important;
+  background:var(--surface)!important;
+  border:1px solid var(--border-strong)!important;
+  color:var(--berry)!important;
+  box-shadow:0 4px 12px rgba(20,16,24,0.05)!important;
+}
+#gift:not(:disabled){
+  background:linear-gradient(135deg,var(--berry),var(--berry-2))!important;
+  color:#fff!important;border-color:transparent!important;
+  box-shadow:0 8px 20px -4px var(--ring)!important;
+}
+
+/* Custom Animated Vector Chevron on Accordions (Replaces Browser ▶) */
+details>summary{
+  list-style:none!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  cursor:pointer;
+  font-family:var(--font-display)!important;
+  font-size:17px!important;
+  font-weight:600!important;
+  color:var(--deep)!important;
+  letter-spacing:-0.015em;
+}
+details>summary::-webkit-details-marker{display:none!important}
+details>summary::after{
+  content:"";
+  width:18px;height:18px;flex:none;
+  background-color:var(--muted);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18l6-6-6-6'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18l6-6-6-6'/%3E%3C/svg%3E") center/contain no-repeat;
+  transition:transform .22s cubic-bezier(.22,1,.36,1),background-color .2s ease;
+}
+details[open]>summary::after{
+  transform:rotate(90deg);
+  background-color:var(--berry);
+}
+details[open]>summary{
+  padding-bottom:12px!important;
+  margin-bottom:8px!important;
+  border-bottom:1px solid var(--border-subtle);
+}
+#gameMenu>summary{
+  font-family:var(--font-ui)!important;
+  font-size:14px!important;
+  font-weight:700!important;
+  color:var(--berry)!important;
+}
+#gameMenu[open]>summary{border-bottom:0;margin-bottom:4px!important;padding-bottom:4px!important}
+
+/* Tactile Task Checklist Items */
+#list label{
+  padding:10px 10px!important;
+  border-radius:13px!important;
+  border:1px solid transparent;
+  transition:background .14s ease,border-color .14s ease!important;
+}
+#list label:hover{
+  background:var(--soft)!important;
+  border-color:var(--border-subtle);
+}
+
+/* Mobile Dock Vector Icon Polish */
+@media(max-width:760px){
+  .appHeader .tabs{
+    background:rgba(255,255,255,0.92)!important;
+    backdrop-filter:blur(20px)!important;-webkit-backdrop-filter:blur(20px)!important;
+    border:1px solid var(--border-subtle)!important;
+    box-shadow:0 10px 32px rgba(18,14,22,0.14)!important;
+  }
+  .appHeader .tabs button::before{width:19px!important;height:19px!important}
+  #miniControls{grid-template-columns:1fr!important}
+}
+
+/* === v0.19.1 Uniform Choice Grids & Decor/Capsule Polish === */
+.choiceRow{
+  display:grid!important;
+  grid-template-columns:repeat(auto-fill,minmax(132px,1fr))!important;
+  gap:8px!important;
+  margin:6px 0 14px!important;
+}
+.choiceRow button{
+  width:100%!important;
+  min-height:42px!important;
+  padding:8px 10px!important;
+  border-radius:13px!important;
+  font-size:13px!important;
+  font-weight:600!important;
+  justify-content:center!important;
+  text-align:center!important;
+}
+.choiceRow button[aria-pressed=true]{
+  background:var(--soft)!important;
+  border:1.5px solid var(--berry)!important;
+  color:var(--berry)!important;
+  box-shadow:0 3px 10px var(--ring)!important;
+}
+#decorBox small,#wardrobeBox small{
+  display:block;
+  font-size:12px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:0.05em;
+  color:var(--muted);
+  margin:10px 0 6px;
+}
+#decorBox small:first-child{margin-top:2px}
+.capsuleHead{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin:8px 0 12px;flex-wrap:wrap;
+}
