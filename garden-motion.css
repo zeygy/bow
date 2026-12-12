@@ -1719,3 +1719,61 @@ dialog[open]{
   cursor:pointer;transition:width .2s ease,background .2s ease;box-shadow:none!important;
 }
 .guideDot.on{width:24px!important;background:var(--berry)!important}
+
+/* === v0.24.1 Guide Compact Fit & Apple Music Frame === */
+.guideDlg{padding:16px 18px 16px!important;max-height:92vh!important}
+.guideTop{margin-bottom:8px!important}
+.guideHeroWrap{width:54px!important;height:54px!important;margin:0 auto 8px!important;border-radius:18px!important}
+.guideIcon{font-size:28px!important}
+.guideDlg h2{font-size:18.5px!important;margin:0 0 5px!important}
+.guideDlg p{font-size:13.5px!important;line-height:1.45!important;margin:0 0 10px!important}
+.guideTips{gap:6px!important;margin:0 0 10px!important}
+.guideTips li{padding:7px 10px!important;font-size:12.5px!important;line-height:1.38!important}
+.guideDots{margin:2px 0 10px!important}
+.musicFrame{width:100%;border:0;border-radius:14px;margin-top:10px;background:var(--soft)}
+
+/* === v0.24.1 Desktop #home Grid Balance Fix (Zero Left Void) === */
+@media(min-width:860px){
+  #home:not([hidden]){
+    display:grid!important;
+    grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)!important;
+    gap:18px 22px!important;
+    align-items:start!important;
+  }
+  #home>#giftBanner,#home>#letterBanner,#home>#buddyBanner,#home>#welcomeBack,#home>#goalBanner,#home>#goalForm,#home>nav{
+    grid-column:1 / -1!important;
+  }
+  #home>#focus{
+    grid-column:1!important;
+    grid-row:auto / span 2!important;
+    margin:0!important;
+  }
+  #home>section.line{
+    grid-column:2!important;
+    margin:0!important;
+  }
+  #home>details:first-of-type{
+    grid-column:2!important;
+    margin:0!important;
+  }
+  #home>details:last-of-type{
+    grid-column:1 / -1!important;
+    margin:0!important;
+  }
+}
+
+/* === v0.24.2 Toast (#pop) & Undo Floating Fix Above Mobile Dock === */
+#pop{
+  z-index:95!important;
+  background:var(--berry)!important;
+  color:#fff!important;
+  box-shadow:0 10px 26px -6px rgba(20,16,28,0.28)!important;
+  font-size:13.5px!important;
+  padding:9px 18px!important;
+}
+#oneUndo{z-index:92!important}
+@media(max-width:760px){
+  #pop{bottom:calc(86px + env(safe-area-inset-bottom,0px))!important}
+  #oneUndo{bottom:calc(86px + env(safe-area-inset-bottom,0px))!important}
+  body:has(#oneUndo:not([hidden])) #pop{bottom:calc(140px + env(safe-area-inset-bottom,0px))!important}
+}

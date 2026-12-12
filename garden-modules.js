@@ -930,6 +930,20 @@ window.GardenMusic = (() => {
           return { provider: 'spotify', src: 'https://open.spotify.com/embed/' + m[1] + '/' + m[2] + '?utm_source=generator', height: 152 };
         }
       }
+      if (host === 'music.apple.com' || host === 'embed.music.apple.com' || host === 'beta.music.apple.com') {
+        const m = u.pathname.match(/^\/(?:[a-z]{2}\/)?(playlist|album|song|station)\/[^\s"'<>]{2,220}$/i);
+        if (m) {
+          const kind = m[1].toLowerCase();
+          const songId = u.searchParams.get('i');
+          const qs = songId && /^\d{4,20}$/.test(songId) ? '?i=' + encodeURIComponent(songId) : '';
+          const isSingle = kind === 'song' || !!qs;
+          return {
+            provider: 'apple',
+            src: 'https://embed.music.apple.com' + u.pathname + qs,
+            height: isSingle ? 175 : 350
+          };
+        }
+      }
     } catch {}
     return null;
   }
@@ -1245,11 +1259,11 @@ window.GardenI18n = {
     postcardBtn: '📸 Save Postcard',
     postcardDone: 'Garden postcard downloaded! 📸',
     musicHeading: '🎵 My Study Music Corner',
-    musicHint: 'Paste any YouTube or Spotify playlist/track link to play right here.',
+    musicHint: 'Paste any YouTube, Spotify, or Apple Music playlist/track link to play right here.',
     musicPh: 'https://open.spotify.com/playlist/... or YouTube link',
     musicSave: 'Open player',
     musicClear: 'Remove',
-    musicBadUrl: 'Please paste a valid YouTube or Spotify link.',
+    musicBadUrl: 'Please paste a valid YouTube, Spotify, or Apple Music link.',
     wardrobeHeading: '👗 Pet Wardrobe & Outfits',
     wardrobeSavePh: 'Outfit name (e.g. Cozy Rain)',
     wardrobeSaveBtn: '💾 Save outfit',
@@ -1577,11 +1591,11 @@ window.GardenI18n = {
     postcardBtn: '📸 Kartpostal indir',
     postcardDone: 'Bahçe kartpostalı indirildi! 📸',
     musicHeading: '🎵 Çalışma Müziği Köşesi',
-    musicHint: 'Sevdiğin bir YouTube veya Spotify çalma listesi / şarkı linkini yapıştır.',
+    musicHint: 'Sevdiğin bir YouTube, Spotify veya Apple Music çalma listesi / şarkı linkini yapıştır.',
     musicPh: 'https://open.spotify.com/playlist/... veya YouTube linki',
     musicSave: 'Oynatıcıyı aç',
     musicClear: 'Kaldır',
-    musicBadUrl: 'Geçerli bir YouTube veya Spotify linki yapıştır.',
+    musicBadUrl: 'Geçerli bir YouTube, Spotify veya Apple Music linki yapıştır.',
     wardrobeHeading: '👗 Kedi Gardırobu & Kombinlerim',
     wardrobeSavePh: 'Kombin adı (ör. Yağmurlu Akşam)',
     wardrobeSaveBtn: '💾 Kombini kaydet',
@@ -1812,12 +1826,12 @@ window.GardenGuide = {
       trTips: [
         '🕒 Sayaç dururken bile “~HH:MM bitiş” saati her dakika canlı güncellenir.',
         '🌧️ Çevrimdışı ses mikseriyle yağmur, şömine, cırcır böceği ve rüzgârı karıştır.',
-        '🎧 YouTube veya Spotify çalışma listeni müzik köşesine ekleyebilirsin.'
+        '🎧 YouTube, Spotify veya Apple Music çalışma listeni müzik köşesine ekleyebilirsin.'
       ],
       enTips: [
         '🕒 Live estimated finish time updates automatically every minute.',
         '🌧️ Mix offline rain, fireplace, crickets, and breeze to your taste.',
-        '🎧 Embed your favorite YouTube or Spotify study playlist.'
+        '🎧 Embed your favorite YouTube, Spotify, or Apple Music study playlist.'
       ]
     },
     {
@@ -1921,11 +1935,11 @@ window.GardenGuide = {
 GardenSign = {
   presets: [
     { id: 'none', icon: '🚫', text: '', tr: 'Kapalı (Tabela yok)', en: 'Off (No sign)' },
-    { id: 'babam', icon: '🎀', text: 'Babam sağ olsun 🎀', tr: 'Babam sağ olsun 🎀', en: 'Thanks to Dad 🎀' },
-    { id: 'nazar', icon: '🧿', text: 'Maşallah de nazar değmesin 🧿', tr: 'Maşallah de nazar değmesin 🧿', en: 'No evil eye please 🧿' },
+    { id: 'babam', icon: '🎀', text: 'Babam sağ olsun 🎀', tr: 'Babam sağ olsun', en: 'Thanks to Dad' },
+    { id: 'nazar', icon: '🧿', text: 'Maşallah de nazar değmesin 🧿', tr: 'Maşallah de nazar değmesin', en: 'No evil eye please' },
     { id: 'hatali', icon: '📞', text: 'Hatalıysam ara: 2 dk başla', tr: 'Hatalıysam ara: 2 dk başla', en: 'How’s my focus? Start 2m' },
-    { id: 'rakip', icon: '🔥', text: 'Tek rakibim dünkü ben 🔥', tr: 'Tek rakibim dünkü ben 🔥', en: 'My only rival is yesterday 🔥' },
-    { id: 'odak', icon: '☕', text: 'O şimdi odaklanıyor ☕', tr: 'O şimdi odaklanıyor ☕', en: 'Currently in focus mode ☕' },
+    { id: 'rakip', icon: '🔥', text: 'Tek rakibim dünkü ben 🔥', tr: 'Tek rakibim dünkü ben', en: 'My only rival is yesterday' },
+    { id: 'odak', icon: '☕', text: 'O şimdi odaklanıyor ☕', tr: 'O şimdi odaklanıyor', en: 'Currently in focus mode' },
     { id: 'cay', icon: '📚', text: 'Gönüllerde hedef, masada çay', tr: 'Gönüllerde hedef, masada çay', en: 'Big goals, warm tea' }
   ]
 };
