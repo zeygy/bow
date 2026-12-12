@@ -1,4 +1,4 @@
-const CACHE = 'fiyonk-v41';
+const CACHE = 'fiyonk-v42';
 const CORE = [
   './',
   './index.html',
