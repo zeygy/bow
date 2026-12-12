@@ -807,21 +807,32 @@ window.GardenDecor = {
   items: [
     { id: 'lights', icon: '✨', tr: 'Peri Işıkları', en: 'Fairy Lights', cost: 0 },
     { id: 'picnic', icon: '🧺', tr: 'Piknik Örtüsü', en: 'Picnic Blanket', cost: 0 },
+    { id: 'mushrooms', icon: '🍄', tr: 'Peri Mantarları', en: 'Fairy Mushrooms', cost: 0 },
+    { id: 'butterflies', icon: '🦋', tr: 'Kelebek Sürüsü', en: 'Butterflies', cost: 15 },
     { id: 'pond', icon: '🪷', tr: 'Minik Gölet', en: 'Mini Pond', cost: 30 },
+    { id: 'fountain', icon: '⛲', tr: 'Taş Çeşme', en: 'Stone Fountain', cost: 45 },
     { id: 'rainbow', icon: '🌈', tr: 'Gökkuşağı', en: 'Rainbow', cost: 60 },
-    { id: 'lantern', icon: '🏮', tr: 'Bahçe Feneri', en: 'Garden Lantern', cost: 90 }
+    { id: 'windchime', icon: '🎐', tr: 'Rüzgar Çanı', en: 'Wind Chime', cost: 75 },
+    { id: 'lantern', icon: '🏮', tr: 'Bahçe Feneri', en: 'Garden Lantern', cost: 90 },
+    { id: 'greenhouse', icon: '🏡', tr: 'Mini Sera', en: 'Mini Greenhouse', cost: 110 }
   ],
   weather: [
     { id: 'none', icon: '☀️', tr: 'Sakin', en: 'Clear', cost: 0 },
     { id: 'sakura', icon: '🌸', tr: 'Kiraz Çiçeği', en: 'Sakura Petals', cost: 0 },
+    { id: 'autumn', icon: '🍂', tr: 'Sonbahar Yaprakları', en: 'Autumn Leaves', cost: 20 },
     { id: 'fireflies', icon: '🪲', tr: 'Ateş Böcekleri', en: 'Fireflies', cost: 40 },
+    { id: 'shooting_stars', icon: '⭐', tr: 'Kayan Yıldızlar', en: 'Shooting Stars', cost: 65 },
     { id: 'snow', icon: '❄️', tr: 'Kar Taneleri', en: 'Snowflakes', cost: 80 }
   ],
   wear: [
     { id: 'none', icon: '🐾', tr: 'Sade', en: 'None', cost: 0 },
     { id: 'headphones', icon: '🎧', tr: 'Kulaklık', en: 'Headphones', cost: 0 },
+    { id: 'scarf', icon: '🧣', tr: 'Örgü Atkı', en: 'Cozy Scarf', cost: 10 },
+    { id: 'flower_crown', icon: '🌼', tr: 'Çiçek Tacı', en: 'Flower Crown', cost: 25 },
     { id: 'beret', icon: '🎨', tr: 'Ressam Beresi', en: 'Art Beret', cost: 35 },
     { id: 'glasses', icon: '👓', tr: 'Yuvarlak Gözlük', en: 'Round Glasses', cost: 50 },
+    { id: 'wizard_hat', icon: '🧙', tr: 'Yıldızlı Şapka', en: 'Starry Hat', cost: 70 },
+    { id: 'sunglasses', icon: '🕶️', tr: 'Güneş Gözlüğü', en: 'Sunglasses', cost: 95 },
     { id: 'crown', icon: '👑', tr: 'Mini Taç', en: 'Mini Crown', cost: 120 }
   ]
 };
@@ -832,20 +843,30 @@ window.GardenCapsule = (() => {
     { id: 'berry_ribbon', rarity: 'common', icon: '🍓', tr: 'Çilekli Kurdele', en: 'Berry Ribbon' },
     { id: 'lavender_bunch', rarity: 'common', icon: '🪻', tr: 'Lavanta Demeti', en: 'Lavender Bunch' },
     { id: 'warm_cocoa', rarity: 'common', icon: '☕', tr: 'Sıcak Kakao', en: 'Warm Cocoa' },
+    { id: 'honey_biscuit', rarity: 'common', icon: '🍯', tr: 'Ballı Kurabiye', en: 'Honey Biscuit' },
+    { id: 'clover_charm', rarity: 'common', icon: '🍀', tr: 'Şans Yoncası', en: 'Lucky Clover' },
     { id: 'stardust_bow', rarity: 'rare', icon: '🌟', tr: 'Yıldız Tozu Fiyongu', en: 'Stardust Bow' },
     { id: 'moon_tulip', rarity: 'rare', icon: '🌷', tr: 'Ay Işığı Lalesi', en: 'Moonlight Tulip' },
     { id: 'rainbow_clip', rarity: 'rare', icon: '🌈', tr: 'Gökkuşağı Tokası', en: 'Rainbow Clip' },
     { id: 'velvet_bow', rarity: 'rare', icon: '🎀', tr: 'Kadife Kurdele', en: 'Velvet Ribbon' },
+    { id: 'pearl_teacup', rarity: 'rare', icon: '🫖', tr: 'İnci Demlik', en: 'Pearl Teapot' },
+    { id: 'cloud_pillow', rarity: 'rare', icon: '☁️', tr: 'Bulut Yastığı', en: 'Cloud Pillow' },
     { id: 'crystal_butterfly', rarity: 'legendary', icon: '🦋', tr: 'Kristal Kelebek', en: 'Crystal Butterfly' },
     { id: 'golden_sakura', rarity: 'legendary', icon: '🌸', tr: 'Altın Kiraz Çiçeği', en: 'Golden Sakura' },
     { id: 'galaxy_crown', rarity: 'legendary', icon: '👑', tr: 'Samanyolu Tacı', en: 'Galaxy Crown' },
-    { id: 'emerald_bouquet', rarity: 'legendary', icon: '💐', tr: 'Zümrüt Buket', en: 'Emerald Bouquet' }
+    { id: 'emerald_bouquet', rarity: 'legendary', icon: '💐', tr: 'Zümrüt Buket', en: 'Emerald Bouquet' },
+    { id: 'prism_lantern', rarity: 'legendary', icon: '🏮', tr: 'Prizma Feneri', en: 'Prism Lantern' },
+    { id: 'aurora_ribbon', rarity: 'mythic', icon: '✨', tr: 'Kutup Işığı Kurdelesi', en: 'Aurora Ribbon' },
+    { id: 'celestial_rose', rarity: 'mythic', icon: '🌹', tr: 'Göksel Gül', en: 'Celestial Rose' },
+    { id: 'diamond_bow', rarity: 'mythic', icon: '💎', tr: 'Elmas Fiyonk', en: 'Diamond Bow' }
   ];
-  function roll() {
+  function roll(ownedMap) {
     const r = Math.random();
-    const tier = r < 0.14 ? 'legendary' : r < 0.48 ? 'rare' : 'common';
+    const tier = r < 0.06 ? 'mythic' : r < 0.20 ? 'legendary' : r < 0.54 ? 'rare' : 'common';
     const subset = pool.filter(p => p.rarity === tier);
-    return subset[Math.floor(Math.random() * subset.length)];
+    const unowned = ownedMap ? subset.filter(p => !ownedMap[p.id]) : [];
+    const pickPool = (unowned.length && Math.random() < 0.72) ? unowned : subset;
+    return pickPool[Math.floor(Math.random() * pickPool.length)];
   }
   function creditsFor(xp, used, bonus) {
     return Math.max(0, 1 + (bonus || 0) + Math.floor((xp || 0) / 25) - (used || 0));
@@ -917,9 +938,14 @@ window.GardenMusic = (() => {
 
 window.GardenWardrobe = {
   presets: [
-    { id: 'night_study', icon: '🌙', tr: 'Gece Çalışması', en: 'Night Study', theme: 'ocean', decor: ['lights', 'lantern'], weather: 'fireflies', wear: 'headphones' },
-    { id: 'spring_picnic', icon: '🌸', tr: 'Bahar Pikniği', en: 'Spring Picnic', theme: 'blossom', decor: ['picnic', 'rainbow'], weather: 'sakura', wear: 'beret' },
-    { id: 'exam_mode', icon: '🎯', tr: 'Sınav Modu', en: 'Exam Mode', theme: 'sand', decor: ['lights'], weather: 'none', wear: 'glasses' }
+    { id: 'night_study', icon: '🌙', tr: 'Gece Çalışması', en: 'Night Study', theme: 'ocean', decor: ['lights', 'lantern'], weather: 'shooting_stars', wear: 'headphones' },
+    { id: 'spring_picnic', icon: '🌸', tr: 'Bahar Pikniği', en: 'Spring Picnic', theme: 'blossom', decor: ['picnic', 'butterflies', 'rainbow'], weather: 'sakura', wear: 'flower_crown' },
+    { id: 'exam_mode', icon: '🎯', tr: 'Sınav Modu', en: 'Exam Mode', theme: 'sand', decor: ['lights', 'mushrooms'], weather: 'none', wear: 'glasses' },
+    { id: 'cozy_cafe', icon: '☕', tr: 'Kafe Köşesi', en: 'Cozy Cafe', theme: 'sand', decor: ['lights', 'windchime'], weather: 'autumn', wear: 'scarf' },
+    { id: 'winter_tale', icon: '❄️', tr: 'Kış Masalı', en: 'Winter Tale', theme: 'ocean', decor: ['lights', 'lantern', 'greenhouse'], weather: 'snow', wear: 'scarf' },
+    { id: 'rainbow_fest', icon: '🌈', tr: 'Gökkuşağı Festivali', en: 'Rainbow Fest', theme: 'blossom', decor: ['rainbow', 'butterflies', 'fountain'], weather: 'sakura', wear: 'sunglasses' },
+    { id: 'royal_garden', icon: '👑', tr: 'Kraliyet Bahçesi', en: 'Royal Garden', theme: 'blossom', decor: ['fountain', 'pond', 'lights'], weather: 'fireflies', wear: 'crown' },
+    { id: 'zen_forest', icon: '🌿', tr: 'Zen Ormanı', en: 'Zen Forest', theme: 'sage', decor: ['pond', 'mushrooms', 'windchime'], weather: 'fireflies', wear: 'beret' }
   ]
 };
 
@@ -1194,7 +1220,7 @@ window.GardenI18n = {
     capsuleDesc: 'You get 1 free capsule plus 1 new capsule for every 25 XP!',
     capsuleOpenBtn: '✨ Open Capsule',
     capsuleNone: 'Earn 25 XP for your next capsule!',
-    capsuleRarity: { common: 'Common', rare: 'Rare', legendary: 'Legendary' },
+    capsuleRarity: { common: 'Common', rare: 'Rare', legendary: 'Legendary', mythic: 'Mythic' },
     letterBtn: '💌 Time Capsule',
     letterTitle: '💌 Letter to Future Me',
     letterDesc: 'Write a note to your future self. Your pet will bring it in an envelope when the day arrives!',
@@ -1526,7 +1552,7 @@ window.GardenI18n = {
     capsuleDesc: '1 hediye kapsülün var + her 25 XP’de 1 yeni kapsül kazanırsın!',
     capsuleOpenBtn: '✨ Kapsül Aç',
     capsuleNone: 'Yeni kapsül için 25 XP daha topla!',
-    capsuleRarity: { common: 'Yaygın', rare: 'Nadir', legendary: 'Efsanevi' },
+    capsuleRarity: { common: 'Yaygın', rare: 'Nadir', legendary: 'Efsanevi', mythic: 'Mitik' },
     letterBtn: '💌 Zaman Kapsülü',
     letterTitle: '💌 Geleceğe Mektup',
     letterDesc: 'Gelecekteki kendine bir not bırak. Günü gelince kedin ağzında zarfla getirip açsın!',

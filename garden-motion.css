@@ -1366,3 +1366,45 @@ details[open]>summary{
     margin:0!important;
   }
 }
+
+/* === v0.20.0 Wardrobe Input Fix & Capsule Overhaul === */
+.socialAddRow{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:8px!important;
+  margin:12px 0 6px!important;
+}
+.socialAddRow input{
+  flex:1 1 160px!important;
+  width:auto!important;
+  min-width:140px!important;
+  min-height:42px!important;
+  margin:0!important;
+}
+.socialAddRow button{
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-height:42px!important;
+  padding:8px 16px!important;
+  margin:0!important;
+  white-space:nowrap!important;
+}
+.capFilters{
+  display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px;
+}
+.capFilters button{
+  min-height:30px!important;padding:4px 10px!important;border-radius:999px!important;
+  font-size:12px!important;font-weight:600!important;
+}
+.capFilters button[aria-pressed=true]{
+  background:var(--berry)!important;color:#fff!important;border-color:transparent!important;
+}
+.capsuleCard.rarity-rare{border-color:rgba(99,138,235,0.45)!important;background:linear-gradient(155deg,#ffffff,#f2f6ff)!important}
+.capsuleCard.rarity-legendary{border-color:rgba(218,165,32,0.55)!important;background:linear-gradient(155deg,#fffdf5,#fff3d4)!important}
+.capsuleCard.rarity-mythic{
+  border-color:rgba(176,84,235,0.6)!important;
+  background:linear-gradient(145deg,#fff6ff 0%,#f0e8ff 50%,#e6f7ff 100%)!important;
+  box-shadow:0 4px 14px rgba(176,84,235,0.16);
+}
+.capsuleCard.locked{opacity:0.62;filter:grayscale(0.35)}
