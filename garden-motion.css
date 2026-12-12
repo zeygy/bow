@@ -495,18 +495,25 @@ html[data-theme="sand"] body{
 .tabs button[data-page="cards"]::before{content:"🃏";font-size:15px}
 .tabs button[data-page="levels"]::before{content:"✨";font-size:15px}
 
-/* Desktop Single-Row Flagship Navbar */
-@media(min-width:960px){
-  .appHeader{
-    display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;
-    padding:10px 16px;border-radius:20px;
+/* Desktop Clean Two-Row Navbar (zero tab overlap at any width) */
+@media(min-width:761px){
+  .appHeader{display:block;padding:12px 16px 12px;border-radius:20px}
+  .brandRow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+  .tabs{
+    display:grid!important;
+    grid-template-columns:repeat(6,minmax(0,1fr))!important;
+    width:100%!important;max-width:none!important;
+    box-sizing:border-box;margin:0!important;padding:4px;gap:6px;
   }
-  .brandRow{display:contents}
-  .brandMark{grid-column:1}
-  .tabs{grid-column:2;justify-self:center;width:auto!important;background:var(--soft)!important;padding:4px}
-  .tabs button{padding:7px 14px;font-size:13.5px}
-  #syncLine{grid-column:3;flex-wrap:nowrap}
+  .tabs button{
+    width:100%;min-width:0;padding:8px 10px;font-size:13.5px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
 }
+
+/* Theme-matched Gift Pill */
+#gift{background:var(--soft)!important;color:var(--berry)!important;border:1px solid var(--line)!important;border-radius:12px!important;font-weight:700}
+#gift:enabled{background:linear-gradient(135deg,var(--berry),var(--berry-2))!important;color:#fff!important;border:0!important;box-shadow:0 4px 12px var(--ring)!important}
 
 /* Mobile Floating iOS-Style Bottom Dock */
 @media(max-width:760px){
