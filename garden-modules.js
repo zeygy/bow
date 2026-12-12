@@ -374,18 +374,51 @@ window.GardenAccounts = (() => {
     return c.type === 'email' ? c.norm : ('p_' + c.norm + '@fiyonk.app');
   }
 
-  async function syncStateNow(id, stateObj) {
+  let pendingSync = null;
+  function setLocalMeta(id, iso) {
+    try { localStorage.setItem(STATE_PRE + 'meta_' + id, String(iso || new Date().toISOString())); } catch {}
+  }
+  function getLocalMeta(id) {
+    try { return localStorage.getItem(STATE_PRE + 'meta_' + id) || ''; } catch { return ''; }
+  }
+  function stateProgressScore(s) {
+    if (!s || typeof s !== 'object') return 0;
+    let done = 0, gifts = 0;
+    if (s.progress && typeof s.progress === 'object') {
+      for (const d of Object.values(s.progress)) {
+        if (Array.isArray(d?.done)) done += d.done.length;
+        if (d?.gift) gifts += 1;
+      }
+    }
+    const earned = Array.isArray(s.tools?.earned) ? s.tools.earned.length : 0;
+    const plans = Array.isArray(s.planner?.plans) ? s.planner.plans.length : 0;
+    return done * 10 + gifts * 20 + earned * 5 + plans;
+  }
+  async function syncStateNow(id, stateObj, keepalive) {
     if (!id || !stateObj || !window.GardenCloud) return false;
     const sess = GardenCloud.getSession();
     if (!sess?.access_token || sess.user?.id !== id) return false;
+    const nowIso = new Date().toISOString();
     try {
       const res = await GardenCloud.req('/rest/v1/garden_states?on_conflict=user_id', {
         method: 'POST',
+        keepalive: !!keepalive,
         headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
-        body: JSON.stringify({ user_id: id, state: stateObj, updated_at: new Date().toISOString() })
+        body: JSON.stringify({ user_id: id, state: stateObj, updated_at: nowIso })
       });
+      if (res.ok) { setLocalMeta(id, nowIso); pendingSync = null; }
       return res.ok;
     } catch { return false; }
+  }
+  if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+    const flushPending = () => {
+      if (pendingSync) {
+        const p = pendingSync; pendingSync = null; clearTimeout(syncTimer);
+        syncStateNow(p.id, p.state, true);
+      }
+    };
+    window.addEventListener('pagehide', flushPending);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) flushPending(); });
   }
 
   return {
@@ -411,13 +444,19 @@ window.GardenAccounts = (() => {
       if (!id) return null;
       return this.list().find(a => a.id === id) || null;
     },
-    saveState(id, stateObj) {
+    saveState(id, stateObj, skipCloud) {
       if (!id || !stateObj) return;
       try { localStorage.setItem(STATE_PRE + id, JSON.stringify(stateObj)); } catch {}
+      setLocalMeta(id, new Date().toISOString());
+      if (skipCloud) return;
+      pendingSync = { id, state: stateObj };
       clearTimeout(syncTimer);
-      syncTimer = setTimeout(() => { syncStateNow(id, stateObj); }, 1200);
+      syncTimer = setTimeout(() => { syncStateNow(id, stateObj); }, 800);
     },
     syncStateNow,
+    stateProgressScore,
+    getLocalMeta,
+    setLocalMeta,
     loadState(id) {
       if (!id) return null;
       try {
@@ -425,19 +464,36 @@ window.GardenAccounts = (() => {
         return raw ? JSON.parse(raw) : null;
       } catch { return null; }
     },
-    async pullState(id) {
-      if (!id || !window.GardenCloud) return this.loadState(id);
+    async pullStateWithMeta(id) {
+      const local = this.loadState(id);
+      const localAt = getLocalMeta(id);
+      if (!id || !window.GardenCloud || !GardenCloud.getSession()?.access_token) {
+        return { state: local, updatedAt: localAt, fromCloud: false };
+      }
       try {
-        const res = await GardenCloud.req('/rest/v1/garden_states?user_id=eq.' + encodeURIComponent(id) + '&select=state');
+        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 4000) : null;
+        const res = await GardenCloud.req(
+          '/rest/v1/garden_states?user_id=eq.' + encodeURIComponent(id) + '&select=state,updated_at',
+          ctrl ? { signal: ctrl.signal } : {}
+        );
+        if (timer) clearTimeout(timer);
         if (res.ok) {
           const rows = await res.json();
           if (rows?.[0]?.state) {
-            try { localStorage.setItem(STATE_PRE + id, JSON.stringify(rows[0].state)); } catch {}
-            return rows[0].state;
+            return { state: rows[0].state, updatedAt: rows[0].updated_at || '', fromCloud: true };
           }
         }
       } catch {}
-      return this.loadState(id);
+      return { state: local, updatedAt: localAt, fromCloud: false };
+    },
+    async pullState(id) {
+      const r = await this.pullStateWithMeta(id);
+      if (r.fromCloud && r.state) {
+        try { localStorage.setItem(STATE_PRE + id, JSON.stringify(r.state)); } catch {}
+        if (r.updatedAt) setLocalMeta(id, r.updatedAt);
+      }
+      return r.state;
     },
     async isUsernameAvailable(raw) {
       const u = normUser(raw);

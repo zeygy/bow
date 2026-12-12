@@ -1040,7 +1040,7 @@ body{
 }
 #fill{
   border-radius:999px!important;
-  background:linear-gradient(90deg,var(--berry),var(--berry-2),#5fb58d)!important;
+  background:linear-gradient(90deg,var(--berry),var(--berry-2))!important;
 }
 
 /* Editorial Date Header (#home > nav) */
@@ -1327,4 +1327,42 @@ details[open]>summary{
 .capsuleHead{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
   margin:8px 0 12px;flex-wrap:wrap;
+}
+
+/* === v0.19.3 Mobile Fixed Bottom Dock Containment Fix === */
+@media(max-width:760px){
+  main#app{padding-bottom:100px!important}
+  .appHeader{
+    position:static!important;
+    top:auto!important;
+    z-index:auto!important;
+    backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important;
+    transform:none!important;
+    filter:none!important;
+    background:var(--surface)!important;
+    padding:12px 12px 14px!important;
+    margin-bottom:10px!important;
+  }
+  .brandRow{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    gap:10px!important;
+    margin-bottom:0!important;
+  }
+  #syncLine{
+    justify-content:center!important;
+    gap:6px!important;
+    width:100%!important;
+  }
+  .appHeader .tabs{
+    position:fixed!important;
+    left:10px!important;
+    right:10px!important;
+    bottom:max(10px, env(safe-area-inset-bottom))!important;
+    z-index:50!important;
+    width:auto!important;
+    margin:0!important;
+  }
 }
