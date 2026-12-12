@@ -746,6 +746,127 @@ window.GardenSocial = (() => {
   return { updatePresence, addFriend, listFriends, respondRequest, sendGift, listGifts, markGiftsSeen };
 })();
 
+
+window.GardenDecor = {
+  items: [
+    { id: 'lights', icon: '✨', tr: 'Peri Işıkları', en: 'Fairy Lights', cost: 0 },
+    { id: 'picnic', icon: '🧺', tr: 'Piknik Örtüsü', en: 'Picnic Blanket', cost: 0 },
+    { id: 'pond', icon: '🪷', tr: 'Minik Gölet', en: 'Mini Pond', cost: 30 },
+    { id: 'rainbow', icon: '🌈', tr: 'Gökkuşağı', en: 'Rainbow', cost: 60 },
+    { id: 'lantern', icon: '🏮', tr: 'Bahçe Feneri', en: 'Garden Lantern', cost: 90 }
+  ],
+  weather: [
+    { id: 'none', icon: '☀️', tr: 'Sakin', en: 'Clear', cost: 0 },
+    { id: 'sakura', icon: '🌸', tr: 'Kiraz Çiçeği', en: 'Sakura Petals', cost: 0 },
+    { id: 'fireflies', icon: '🪲', tr: 'Ateş Böcekleri', en: 'Fireflies', cost: 40 },
+    { id: 'snow', icon: '❄️', tr: 'Kar Taneleri', en: 'Snowflakes', cost: 80 }
+  ],
+  wear: [
+    { id: 'none', icon: '🐾', tr: 'Sade', en: 'None', cost: 0 },
+    { id: 'headphones', icon: '🎧', tr: 'Kulaklık', en: 'Headphones', cost: 0 },
+    { id: 'beret', icon: '🎨', tr: 'Ressam Beresi', en: 'Art Beret', cost: 35 },
+    { id: 'glasses', icon: '👓', tr: 'Yuvarlak Gözlük', en: 'Round Glasses', cost: 50 },
+    { id: 'crown', icon: '👑', tr: 'Mini Taç', en: 'Mini Crown', cost: 120 }
+  ]
+};
+
+window.GardenCapsule = (() => {
+  const pool = [
+    { id: 'daisy_bow', rarity: 'common', icon: '🌼', tr: 'Papatya Fiyongu', en: 'Daisy Bow' },
+    { id: 'berry_ribbon', rarity: 'common', icon: '🍓', tr: 'Çilekli Kurdele', en: 'Berry Ribbon' },
+    { id: 'lavender_bunch', rarity: 'common', icon: '🪻', tr: 'Lavanta Demeti', en: 'Lavender Bunch' },
+    { id: 'warm_cocoa', rarity: 'common', icon: '☕', tr: 'Sıcak Kakao', en: 'Warm Cocoa' },
+    { id: 'stardust_bow', rarity: 'rare', icon: '🌟', tr: 'Yıldız Tozu Fiyongu', en: 'Stardust Bow' },
+    { id: 'moon_tulip', rarity: 'rare', icon: '🌷', tr: 'Ay Işığı Lalesi', en: 'Moonlight Tulip' },
+    { id: 'rainbow_clip', rarity: 'rare', icon: '🌈', tr: 'Gökkuşağı Tokası', en: 'Rainbow Clip' },
+    { id: 'velvet_bow', rarity: 'rare', icon: '🎀', tr: 'Kadife Kurdele', en: 'Velvet Ribbon' },
+    { id: 'crystal_butterfly', rarity: 'legendary', icon: '🦋', tr: 'Kristal Kelebek', en: 'Crystal Butterfly' },
+    { id: 'golden_sakura', rarity: 'legendary', icon: '🌸', tr: 'Altın Kiraz Çiçeği', en: 'Golden Sakura' },
+    { id: 'galaxy_crown', rarity: 'legendary', icon: '👑', tr: 'Samanyolu Tacı', en: 'Galaxy Crown' },
+    { id: 'emerald_bouquet', rarity: 'legendary', icon: '💐', tr: 'Zümrüt Buket', en: 'Emerald Bouquet' }
+  ];
+  function roll() {
+    const r = Math.random();
+    const tier = r < 0.14 ? 'legendary' : r < 0.48 ? 'rare' : 'common';
+    const subset = pool.filter(p => p.rarity === tier);
+    return subset[Math.floor(Math.random() * subset.length)];
+  }
+  function creditsFor(xp, used, bonus) {
+    return Math.max(0, 1 + (bonus || 0) + Math.floor((xp || 0) / 25) - (used || 0));
+  }
+  return { pool, roll, creditsFor };
+})();
+
+
+window.GardenPetCare = {
+  snacks: [
+    { id: 'cookie', icon: '🍪', tr: 'Kurabiye', en: 'Cookie', boost: 12 },
+    { id: 'milk', icon: '🍓', tr: 'Çilekli Süt', en: 'Berry Milk', boost: 15 },
+    { id: 'fish', icon: '🐟', tr: 'Balık Kraker', en: 'Fish Cracker', boost: 14 }
+  ],
+  quotes: {
+    tr: [
+      'Mırrr… çok lezzetliydi! Bir görev daha hallederiz 🐾',
+      'Harikasın, birlikte harika gidiyoruz 🎀',
+      'Küçük adımlar büyük bahçeler büyütür 🌱',
+      'Kafan karışırsa sadece 2 dakika başla, ben yanındayım ✨',
+      'Bugün kendine nazik ol, yeterince çabalıyorsun 🌷'
+    ],
+    en: [
+      'Purrr… so yummy! We can handle one more task 🐾',
+      'You’re doing amazing, we’ve got this together 🎀',
+      'Tiny steps grow the biggest gardens 🌱',
+      'If stuck, just start for 2 minutes — I’m right here ✨',
+      'Be gentle with yourself today, you’re doing great 🌷'
+    ]
+  }
+};
+
+window.GardenMusic = (() => {
+  function parseEmbed(raw) {
+    const s = String(raw || '').trim();
+    if (!s) return null;
+    try {
+      const u = new URL(s.startsWith('http') ? s : 'https://' + s);
+      const host = u.hostname.replace(/^www\./, '').toLowerCase();
+      if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'music.youtube.com') {
+        const list = u.searchParams.get('list');
+        const v = u.searchParams.get('v');
+        if (u.pathname === '/playlist' && list && /^[a-zA-Z0-9_-]{8,64}$/.test(list)) {
+          return { provider: 'youtube', src: 'https://www.youtube.com/embed/videoseries?list=' + encodeURIComponent(list), height: 200 };
+        }
+        if (v && /^[a-zA-Z0-9_-]{11}$/.test(v)) {
+          return { provider: 'youtube', src: 'https://www.youtube.com/embed/' + encodeURIComponent(v), height: 200 };
+        }
+        const m = u.pathname.match(/^\/(?:embed|shorts|live)\/([a-zA-Z0-9_-]{11})/);
+        if (m) return { provider: 'youtube', src: 'https://www.youtube.com/embed/' + encodeURIComponent(m[1]), height: 200 };
+      }
+      if (host === 'youtu.be') {
+        const id = u.pathname.slice(1).split('/')[0];
+        if (/^[a-zA-Z0-9_-]{11}$/.test(id)) {
+          return { provider: 'youtube', src: 'https://www.youtube.com/embed/' + encodeURIComponent(id), height: 200 };
+        }
+      }
+      if (host === 'open.spotify.com') {
+        const m = u.pathname.match(/^\/(?:intl-[a-z]+\/)?(track|playlist|album)\/([a-zA-Z0-9]{10,40})/);
+        if (m) {
+          return { provider: 'spotify', src: 'https://open.spotify.com/embed/' + m[1] + '/' + m[2] + '?utm_source=generator', height: 152 };
+        }
+      }
+    } catch {}
+    return null;
+  }
+  return { parseEmbed };
+})();
+
+window.GardenWardrobe = {
+  presets: [
+    { id: 'night_study', icon: '🌙', tr: 'Gece Çalışması', en: 'Night Study', theme: 'ocean', decor: ['lights', 'lantern'], weather: 'fireflies', wear: 'headphones' },
+    { id: 'spring_picnic', icon: '🌸', tr: 'Bahar Pikniği', en: 'Spring Picnic', theme: 'blossom', decor: ['picnic', 'rainbow'], weather: 'sakura', wear: 'beret' },
+    { id: 'exam_mode', icon: '🎯', tr: 'Sınav Modu', en: 'Exam Mode', theme: 'sand', decor: ['lights'], weather: 'none', wear: 'glasses' }
+  ]
+};
+
 window.GardenI18n = {
   en: {
     appTitle: 'Bow Garden',
@@ -1009,6 +1130,53 @@ window.GardenI18n = {
     socialErrSelf: 'You cannot add yourself.',
     socialErrDup: 'You are already connected or have a pending request.',
     socialReqSent: 'Friend request sent!',
+    decorHeading: '🌸 Garden Decor & Pet Style',
+    decorItemsLbl: 'Garden decor (toggle multiple)',
+    decorWeatherLbl: 'Sky & atmosphere',
+    decorWearLbl: 'Pet accessory',
+    capsuleHeading: '🎰 Mystery Capsule & Collection',
+    capsuleDesc: 'You get 1 free capsule plus 1 new capsule for every 25 XP!',
+    capsuleOpenBtn: '✨ Open Capsule',
+    capsuleNone: 'Earn 25 XP for your next capsule!',
+    capsuleRarity: { common: 'Common', rare: 'Rare', legendary: 'Legendary' },
+    letterBtn: '💌 Time Capsule',
+    letterTitle: '💌 Letter to Future Me',
+    letterDesc: 'Write a note to your future self. Your pet will bring it in an envelope when the day arrives!',
+    letterPh: 'Dear future me, you worked so hard today…',
+    letterSend: 'Seal time capsule 💌',
+    letterWhen1w: 'In 1 week',
+    letterWhen2w: 'In 2 weeks',
+    letterWhen1m: 'In 1 month',
+    letterSaved: 'Your time capsule is sealed! 💌',
+    letterReady: '💌 Your pet brought a letter from the past!',
+    letterOpen: 'Open',
+    socialVisit: '🏡 Visit garden',
+    socialStudyTogether: '🐾 Study together',
+    socialNotePh: 'Leave a note on their garden board…',
+    socialNoteSend: 'Pin note 📌',
+    socialNoteSent: 'Note pinned on their board!',
+    socialBoardTitle: '🪵 Garden Note Board',
+    socialLeaveTable: 'Leave table',
+    petMoodLbl: 'Mood',
+    petSnacksLbl: 'snacks',
+    petNoSnack: 'Finish a task to earn more snacks! 🍪',
+    postcardBtn: '📸 Save Postcard',
+    postcardDone: 'Garden postcard downloaded! 📸',
+    musicHeading: '🎵 My Study Music Corner',
+    musicHint: 'Paste any YouTube or Spotify playlist/track link to play right here.',
+    musicPh: 'https://open.spotify.com/playlist/... or YouTube link',
+    musicSave: 'Open player',
+    musicClear: 'Remove',
+    musicBadUrl: 'Please paste a valid YouTube or Spotify link.',
+    wardrobeHeading: '👗 Pet Wardrobe & Outfits',
+    wardrobeSavePh: 'Outfit name (e.g. Cozy Rain)',
+    wardrobeSaveBtn: '💾 Save outfit',
+    wardrobeApplied: 'Outfit equipped! ✨',
+    coopTitle: '🏆 Weekly Shared Flower Goal',
+    coopDesc: 'Every task you & your friends finish grows our shared garden.',
+    coopClaimBtn: '🎁 Claim Shared Reward',
+    coopClaimed: 'Shared reward claimed! +1 Capsule & +3 Snacks 🎉',
+    coopClaimedTag: '✓ This week’s reward claimed',
     acctErrNotFound: 'No account found for that username, email, or phone.',
     acctErrWrongPass: 'Incorrect password.',
     feedbackBtn: '💌 Feedback',
@@ -1294,6 +1462,53 @@ window.GardenI18n = {
     socialErrSelf: 'Kendini arkadaş olarak ekleyemezsin.',
     socialErrDup: 'Zaten arkadaşsınız veya bekleyen bir istek var.',
     socialReqSent: 'Arkadaşlık isteği gönderildi!',
+    decorHeading: '🌸 Bahçe Dekorasyonu & Kedi Stili',
+    decorItemsLbl: 'Bahçe eşyaları (birden fazla seçebilirsin)',
+    decorWeatherLbl: 'Gökyüzü ve hava efekti',
+    decorWearLbl: 'Kedi aksesuarı',
+    capsuleHeading: '🎰 Sürpriz Kapsül & Nadir Koleksiyon',
+    capsuleDesc: '1 hediye kapsülün var + her 25 XP’de 1 yeni kapsül kazanırsın!',
+    capsuleOpenBtn: '✨ Kapsül Aç',
+    capsuleNone: 'Yeni kapsül için 25 XP daha topla!',
+    capsuleRarity: { common: 'Yaygın', rare: 'Nadir', legendary: 'Efsanevi' },
+    letterBtn: '💌 Zaman Kapsülü',
+    letterTitle: '💌 Geleceğe Mektup',
+    letterDesc: 'Gelecekteki kendine bir not bırak. Günü gelince kedin ağzında zarfla getirip açsın!',
+    letterPh: 'Sevgili gelecekteki ben, bugün çok güzel çabaladın…',
+    letterSend: 'Zaman kapsülünü mühürle 💌',
+    letterWhen1w: '1 hafta sonra',
+    letterWhen2w: '2 hafta sonra',
+    letterWhen1m: '1 ay sonra',
+    letterSaved: 'Zaman kapsülün mühürlendi! 💌',
+    letterReady: '💌 Kedin sana geçmişten bir mektup getirdi!',
+    letterOpen: 'Aç',
+    socialVisit: '🏡 Bahçeyi ziyaret et',
+    socialStudyTogether: '🐾 Birlikte çalış',
+    socialNotePh: 'Bahçe panosuna küçük bir not bırak…',
+    socialNoteSend: 'Panoya as 📌',
+    socialNoteSent: 'Not bahçe panosuna asıldı!',
+    socialBoardTitle: '🪵 Bahçe Not Panosu',
+    socialLeaveTable: 'Masadan kalk',
+    petMoodLbl: 'Mutluluk',
+    petSnacksLbl: 'ikram',
+    petNoSnack: 'Yeni ikram kazanmak için bir görev tamamla! 🍪',
+    postcardBtn: '📸 Kartpostal indir',
+    postcardDone: 'Bahçe kartpostalı indirildi! 📸',
+    musicHeading: '🎵 Çalışma Müziği Köşesi',
+    musicHint: 'Sevdiğin bir YouTube veya Spotify çalma listesi / şarkı linkini yapıştır.',
+    musicPh: 'https://open.spotify.com/playlist/... veya YouTube linki',
+    musicSave: 'Oynatıcıyı aç',
+    musicClear: 'Kaldır',
+    musicBadUrl: 'Geçerli bir YouTube veya Spotify linki yapıştır.',
+    wardrobeHeading: '👗 Kedi Gardırobu & Kombinlerim',
+    wardrobeSavePh: 'Kombin adı (ör. Yağmurlu Akşam)',
+    wardrobeSaveBtn: '💾 Kombini kaydet',
+    wardrobeApplied: 'Kombin giydirildi! ✨',
+    coopTitle: '🏆 Haftalık Ortak Çiçek Hedefi',
+    coopDesc: 'Senin ve arkadaşlarının bu hafta açtırdığı çiçekler ortak hedefi büyütür.',
+    coopClaimBtn: '🎁 Ortak Ödülü Al',
+    coopClaimed: 'Ortak ödül alındı! +1 Sürpriz Kapsül & +3 İkram 🎉',
+    coopClaimedTag: '✓ Bu haftanın ödülü alındı',
     acctErrNotFound: 'Bu kullanıcı adı, e-posta veya telefonla hesap bulunamadı.',
     acctErrWrongPass: 'Şifre hatalı.',
     feedbackBtn: '💌 İstek / Şikayet',

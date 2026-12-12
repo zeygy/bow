@@ -297,3 +297,265 @@ dialog[open]{position:fixed;inset:0;margin:auto!important}
 .focusBadge{display:inline-block;background:#e8f6ef;color:#1d5943;border:1px solid #cce7d9;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700}
 #giftBanner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff4f8;border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin:0 0 10px;font-size:13px;color:var(--berry);font-weight:600}
 #giftBanner button{min-height:32px;padding:4px 12px;font-size:12px;flex:none}
+
+/* === v0.14.0 Decor, Capsule, Time Capsule & Study Buddy Styles === */
+.capsuleHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 12px}
+.capsuleGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.capsuleCard{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
+.capsuleCard .capIcon{font-size:24px;line-height:1.2}
+.capsuleCard strong{display:block;font-size:12px;margin-top:4px;color:var(--deep)}
+.capsuleCard small{display:block;font-size:11px;margin-top:2px;color:var(--muted)}
+.capsuleCard.locked{opacity:.52}
+.capsuleCard.rarity-rare:not(.locked){border-color:#9e8dca;background:#f7f3ff}
+.capsuleCard.rarity-legendary:not(.locked){border-color:#e5b242;background:linear-gradient(150deg,#fffdf2,#fff2cc)}
+#letterBanner,#buddyBanner{display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:16px;padding:10px 14px;margin:0 0 10px;font-size:13px;font-weight:600}
+#letterBanner{background:#fff8e8;border:1px solid #f0d79c;color:#7a4f16}
+#buddyBanner{background:#e8f6ef;border:1px solid #cce7d9;color:#1d5943}
+#letterBanner button,#buddyBanner button{min-height:32px;padding:4px 12px;font-size:12px;flex:none}
+.letterCard{background:#fffaf0;border:1px solid #ecd6a5;border-radius:14px;padding:12px 14px;margin:10px 0;text-align:left}
+.letterCard p{margin:6px 0 0;white-space:pre-wrap}
+#visitDlg,#letterDlg{text-align:left}
+#visitDlg h2,#letterDlg h2{text-align:center;margin-bottom:8px}
+#visitStage{display:flex;justify-content:center;margin:6px 0}
+.visitBoard{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+
+/* === v0.15.0 Pet Care, Music Corner, Wardrobe & Co-op Goal Styles === */
+.petCareBar{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;text-align:left}
+.petCareTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;font-weight:600}
+.petSnackRow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.petSnackRow button{flex:1 1 95px;min-height:36px;padding:5px 8px;font-size:12px}
+.musicCorner{margin-top:12px;border-top:1px solid var(--line);padding-top:6px;text-align:left}
+.musicFrame{width:100%;border:0;border-radius:14px;margin-top:10px;background:var(--soft)}
+.wardrobeList{margin-top:8px}
+.coopCard{background:linear-gradient(145deg,#fff8fb,var(--soft));border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
+.coopCard strong{display:block;font-size:15px;color:var(--berry)}
+.coopCard small{display:block;margin-top:2px}
+.coopCount{font-size:14px;font-weight:700;color:var(--deep);margin:6px 0 4px}
+.coopCard button{margin-top:8px;width:100%}
+
+/* === v0.16.0 Pro Boutique Web App Shell, Typography & Surface Elevation === */
+:root{
+  --font-display:"Fraunces","Palatino","Georgia",serif;
+  --font-ui:"Plus Jakarta Sans","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --shadow-sm:0 1px 2px rgba(45,20,35,0.05),0 2px 6px rgba(45,20,35,0.03);
+  --shadow-md:0 2px 6px rgba(45,20,35,0.04),0 14px 34px rgba(45,20,35,0.06);
+  --shadow-lg:0 8px 24px rgba(45,20,35,0.08),0 24px 56px rgba(45,20,35,0.12);
+  --glass:rgba(255,255,255,0.82);
+}
+body{
+  font-family:var(--font-ui)!important;
+  background-attachment:fixed!important;
+}
+h1,h2{font-family:var(--font-display)!important;letter-spacing:-0.02em}
+main{padding-top:12px!important}
+
+/* Sticky Frosted Glass Header & Main Navigation */
+.appHeader{
+  position:sticky;top:8px;z-index:20;
+  background:var(--glass);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:12px 14px 10px;
+  margin-bottom:12px;
+  box-shadow:var(--shadow-md);
+}
+.brandRow{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:10px;
+}
+.brandMark{display:flex;align-items:center;gap:9px;min-width:0}
+.brandEmblem{
+  display:inline-grid;place-items:center;
+  width:34px;height:34px;border-radius:11px;
+  background:linear-gradient(135deg,var(--berry),var(--berry-2));
+  color:#fff;box-shadow:0 4px 12px var(--ring);flex:none;
+}
+.brandMark h1{margin:0!important;font-size:21px!important;line-height:1.15;white-space:nowrap}
+#syncLine{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px;margin:0!important}
+#syncLine button{
+  min-height:32px;padding:4px 11px;font-size:12.5px;font-weight:600;
+  border-radius:999px;background:var(--surface);border:1px solid var(--line);
+  color:var(--deep);box-shadow:var(--shadow-sm);
+}
+#syncLine button:hover:not(:disabled){border-color:var(--berry);color:var(--berry);transform:translateY(-1px)}
+#syncLine #sync{color:var(--muted)}
+
+.tabs{
+  background:var(--soft)!important;border:1px solid var(--line);
+  border-radius:15px;padding:4px;gap:4px;
+}
+.tabs button{
+  font-size:13.5px;font-weight:600;min-height:38px;border-radius:11px;
+  transition:all .18s cubic-bezier(.22,.8,.32,1);
+}
+.tabs button[aria-pressed=true]{
+  background:var(--surface)!important;color:var(--berry)!important;
+  box-shadow:0 2px 10px rgba(45,20,35,0.08)!important;font-weight:700;
+}
+
+/* Compact XP Strip */
+.xpStrip{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  padding:10px 14px 12px;margin:0 0 14px;box-shadow:var(--shadow-sm);
+}
+.xpStrip .rank{margin:0 0 6px!important;font-size:13px!important;font-weight:700}
+.xpStrip .xp{margin:0!important;height:8px!important}
+#fill{background:linear-gradient(90deg,var(--berry),var(--berry-2))!important;box-shadow:0 0 10px var(--ring)}
+
+/* Elevated Sections, Dialogs & Focus Hero */
+section,details{
+  border-radius:22px!important;
+  box-shadow:var(--shadow-md)!important;
+  padding:20px!important;
+  transition:box-shadow .2s ease,border-color .2s ease;
+}
+dialog{
+  border-radius:24px!important;
+  box-shadow:var(--shadow-lg)!important;
+}
+#focus{padding:0 20px 18px!important;overflow:hidden}
+#scene{
+  margin:0 -20px 16px!important;
+  border-radius:22px 22px 0 0!important;
+  position:relative;
+}
+#scene .line{padding:10px 14px!important}
+#scene .line small{
+  background:rgba(255,255,255,0.88)!important;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,0.65);
+  box-shadow:0 2px 8px rgba(45,20,35,0.08);
+  color:var(--deep)!important;font-weight:700;
+}
+#focus h2#name{font-size:24px;margin:8px 0 6px}
+button.primary{
+  letter-spacing:-0.01em;
+  transition:transform .14s ease,box-shadow .18s ease,filter .18s ease;
+}
+button.primary:hover:not(:disabled){filter:brightness(1.04);transform:translateY(-1px);box-shadow:0 6px 18px var(--ring)!important}
+button.primary:active:not(:disabled){transform:translateY(0)}
+
+/* Working mode hides header cleanly */
+.working .appHeader,.working .xpStrip{display:none!important}
+
+/* Desktop Pro Layout Polish */
+@media(min-width:860px){
+  main{max-width:1120px!important;padding:18px 28px 56px!important}
+  .appHeader{padding:12px 18px}
+  .brandRow{margin-bottom:10px}
+  .brandMark h1{font-size:23px!important}
+  .tabs{max-width:none!important;width:100%}
+  #home:not([hidden]){gap:22px!important}
+}
+@media(max-width:520px){
+  .appHeader{top:4px;padding:10px 10px 8px;border-radius:18px}
+  .brandRow{justify-content:center;gap:8px;margin-bottom:8px}
+  #syncLine{justify-content:center;gap:5px}
+  #syncLine button{font-size:12px;padding:4px 9px;min-height:30px}
+  .brandMark h1{font-size:19px!important}
+  section,details{padding:16px!important;border-radius:18px!important}
+  #focus{padding:0 16px 16px!important}
+  #scene{margin:0 -16px 14px!important;border-radius:18px 18px 0 0!important}
+}
+
+/* === v0.17.0 Flagship Studio Design: Mesh Backdrop, Icon Nav, Mobile Bottom Dock & Hero Polish === */
+body{
+  background:
+    radial-gradient(60% 45% at 12% 0%, rgba(255,214,230,0.52), transparent 65%),
+    radial-gradient(55% 45% at 92% 8%, rgba(226,214,255,0.42), transparent 65%),
+    radial-gradient(65% 50% at 50% 100%, rgba(255,236,210,0.38), transparent 65%),
+    var(--bg)!important;
+}
+html[data-theme="sage"] body{
+  background:
+    radial-gradient(60% 45% at 12% 0%, rgba(198,236,214,0.52), transparent 65%),
+    radial-gradient(55% 45% at 92% 8%, rgba(214,240,235,0.42), transparent 65%),
+    var(--bg)!important;
+}
+html[data-theme="ocean"] body{
+  background:
+    radial-gradient(60% 45% at 12% 0%, rgba(198,228,255,0.52), transparent 65%),
+    radial-gradient(55% 45% at 92% 8%, rgba(218,214,255,0.42), transparent 65%),
+    var(--bg)!important;
+}
+html[data-theme="sand"] body{
+  background:
+    radial-gradient(60% 45% at 12% 0%, rgba(247,223,198,0.55), transparent 65%),
+    radial-gradient(55% 45% at 92% 8%, rgba(255,236,216,0.45), transparent 65%),
+    var(--bg)!important;
+}
+
+/* Crisp Icons on Main Menu Tabs (auto-synced with TR & EN labels) */
+.tabs button{display:flex;align-items:center;justify-content:center;gap:6px;letter-spacing:-0.01em}
+.tabs button[data-page="home"]::before{content:"🌷";font-size:15px}
+.tabs button[data-page="plan"]::before{content:"📅";font-size:15px}
+.tabs button[data-page="archive"]::before{content:"📚";font-size:15px}
+.tabs button[data-page="time"]::before{content:"⏱️";font-size:15px}
+.tabs button[data-page="cards"]::before{content:"🃏";font-size:15px}
+.tabs button[data-page="levels"]::before{content:"✨";font-size:15px}
+
+/* Desktop Single-Row Flagship Navbar */
+@media(min-width:960px){
+  .appHeader{
+    display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;
+    padding:10px 16px;border-radius:20px;
+  }
+  .brandRow{display:contents}
+  .brandMark{grid-column:1}
+  .tabs{grid-column:2;justify-self:center;width:auto!important;background:var(--soft)!important;padding:4px}
+  .tabs button{padding:7px 14px;font-size:13.5px}
+  #syncLine{grid-column:3;flex-wrap:nowrap}
+}
+
+/* Mobile Floating iOS-Style Bottom Dock */
+@media(max-width:760px){
+  main{padding-bottom:92px!important}
+  .appHeader{padding:10px 12px!important;margin-bottom:10px}
+  .brandRow{margin-bottom:0!important}
+  .appHeader .tabs{
+    position:fixed;
+    left:10px;right:10px;
+    bottom:max(10px, env(safe-area-inset-bottom));
+    z-index:40;
+    grid-template-columns:repeat(6,minmax(0,1fr))!important;
+    background:rgba(255,255,255,0.92)!important;
+    backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+    border:1px solid var(--line)!important;
+    border-radius:20px!important;
+    padding:5px 4px!important;
+    box-shadow:0 10px 32px rgba(45,20,35,0.14),0 2px 8px rgba(45,20,35,0.06)!important;
+  }
+  .appHeader .tabs button{
+    flex-direction:column;gap:2px;
+    min-height:48px;padding:4px 2px!important;
+    font-size:10.5px!important;font-weight:700;line-height:1.1;
+    border-radius:14px!important;
+  }
+  .appHeader .tabs button::before{font-size:17px!important}
+  .appHeader .tabs button[aria-pressed=true]{
+    background:var(--soft)!important;color:var(--berry)!important;
+    box-shadow:none!important;
+  }
+  body:has(#oneUndo:not([hidden])) #oneUndo{bottom:max(78px,calc(env(safe-area-inset-bottom) + 68px))}
+}
+
+/* Refined Focus Hero & Interactive Cards */
+section,details{
+  border:1px solid rgba(158,42,91,0.10)!important;
+  box-shadow:0 1px 2px rgba(45,20,35,0.03),0 16px 36px rgba(45,20,35,0.06)!important;
+}
+#home>nav{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  padding:6px;box-shadow:var(--shadow-sm);
+}
+#home>nav button{min-height:36px;width:36px;padding:0;border-radius:11px}
+#home>nav select{border:0!important;background:transparent!important;font-weight:700;text-align:center}
+#miniControls{gap:8px;margin:12px 0}
+#miniControls button.primary{border-radius:15px;min-height:48px;font-size:15px}
+#miniControls button.wide{border-radius:14px;min-height:44px;font-size:13.5px}
+#gameMenu{background:var(--soft)!important;border:1px solid var(--line)!important;border-radius:16px!important;padding:10px 14px!important;box-shadow:none!important}
+#gameMenu summary{padding:4px 2px!important;font-size:14px;color:var(--berry)}
+.gameGrid{gap:7px;margin-top:10px}
+.gameGrid button{background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:12px!important;font-size:12.5px!important;min-height:40px!important;padding:6px 10px!important;box-shadow:var(--shadow-sm)}
+.gameGrid button:hover:not(:disabled){border-color:var(--berry)!important;color:var(--berry)!important}
