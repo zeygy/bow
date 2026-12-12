@@ -1937,3 +1937,34 @@ dialog[open]{
 .camMeterFill{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#58b368,#7dd38c);transition:width .35s ease,background .3s ease}
 .camMeterFill.is-warn{background:linear-gradient(90deg,#f59e0b,#ef4444)}
 .camStage.is-drifting{border-color:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.22)}
+
+/* v0.27.2 Clean #home 2-Column Stack (Zero Random Gaps) + Pride Star / Park Cloud Input Fix */
+.homeSide{display:flex;flex-direction:column;gap:14px;min-width:0}
+.homeSide>section,.homeSide>details,.homeSide>.prideCard{margin:0!important;width:100%!important;box-sizing:border-box}
+#app.low-energy #homeSide{display:none!important}
+.prideForm,.cloudForm{display:flex!important;flex-wrap:nowrap!important;gap:8px!important;align-items:center!important;width:100%!important}
+.prideForm input,.cloudForm input{flex:1 1 auto!important;min-width:0!important;width:auto!important;margin:0!important}
+.prideForm button,.prideForm button.primary,.cloudForm button{flex:0 0 auto!important;width:auto!important;min-width:fit-content!important;white-space:nowrap!important;margin:0!important;padding:8px 14px!important}
+@media(max-width:460px){
+  .prideForm,.cloudForm{flex-wrap:wrap!important}
+  .prideForm input,.cloudForm input{flex:1 1 100%!important;width:100%!important}
+  .prideForm button,.prideForm button.primary,.cloudForm button{width:100%!important}
+}
+@media(min-width:860px){
+  #home:not([hidden]){
+    display:grid!important;
+    grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)!important;
+    gap:18px 22px!important;
+    align-items:start!important;
+  }
+  #home>#focus{
+    grid-column:1!important;
+    grid-row:auto!important;
+    margin:0!important;
+  }
+  #home>#homeSide{
+    grid-column:2!important;
+    grid-row:auto!important;
+    gap:16px!important;
+  }
+}
