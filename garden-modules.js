@@ -31,6 +31,28 @@ window.GardenAudio = (() => {
           osc.stop(now + i * 0.14 + 0.6);
         });
       } catch {}
+    },
+    nudge(enabled = true) {
+      if (!enabled) return;
+      try {
+        if (navigator.vibrate) navigator.vibrate([150, 90, 150]);
+        const c = context();
+        if (!c) return;
+        const now = c.currentTime;
+        [587.33, 783.99, 987.77, 783.99].forEach((freq, i) => {
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + i * 0.16);
+          gain.gain.setValueAtTime(0.0001, now + i * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.18, now + i * 0.16 + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.16 + 0.42);
+          osc.connect(gain);
+          gain.connect(c.destination);
+          osc.start(now + i * 0.16);
+          osc.stop(now + i * 0.16 + 0.46);
+        });
+      } catch {}
     }
   };
 })();
@@ -1961,3 +1983,363 @@ GardenSign = {
     { id: 'cay', icon: '📚', text: 'Gönüllerde hedef, masada çay', tr: 'Gönüllerde hedef, masada çay', en: 'Big goals, warm tea' }
   ]
 };
+
+window.GardenDailyFlow = (() => {
+  const anchors = [
+    { id: 'wake', icon: '🌅', tr: 'Uyanınca', en: 'After waking up', band: 'morning' },
+    { id: 'coffee', icon: '☕', tr: 'Kahveden / kahvaltıdan sonra', en: 'After coffee / breakfast', band: 'morning' },
+    { id: 'lunch', icon: '🍽️', tr: 'Öğle yemeğinden sonra', en: 'After lunch', band: 'noon' },
+    { id: 'home', icon: '🏠', tr: 'Eve / masaya geçince', en: 'After getting home', band: 'evening' },
+    { id: 'bed', icon: '🌙', tr: 'Yatağa gitmeden önce', en: 'Before bed', band: 'night' }
+  ];
+  const bands = [
+    { id: 'morning', icon: '🌅', tr: 'Sabah', en: 'Morning', from: 300, to: 719 },
+    { id: 'noon', icon: '☀️', tr: 'Öğle', en: 'Midday', from: 720, to: 1019 },
+    { id: 'evening', icon: '🌇', tr: 'Akşamüstü', en: 'Evening', from: 1020, to: 1259 },
+    { id: 'night', icon: '🌙', tr: 'Gece', en: 'Night', from: 1260, to: 1440 }
+  ];
+  const templates = [
+    {
+      id: 'study',
+      icon: '📚',
+      tr: 'Ders & Odak Günü',
+      en: 'Study & Focus Day',
+      blocks: [
+        { id: 't1', icon: '☕', mode: 'anchor', anchor: 'coffee', startMin: 570, duration: 15, core: true, tr: 'Güne ısınma & paragraf', en: 'Warm-up & reading' },
+        { id: 't2', icon: '📐', mode: 'time', startMin: 630, duration: 40, core: true, tr: 'Ana ders bloğu', en: 'Main study block' },
+        { id: 't3', icon: '🥗', mode: 'anchor', anchor: 'lunch', startMin: 810, duration: 20, core: false, tr: 'Kısa tekrar & kartlar', en: 'Quick review & cards' },
+        { id: 't4', icon: '📝', mode: 'time', startMin: 930, duration: 35, core: true, tr: 'Soru çözümü', en: 'Practice questions' },
+        { id: 't5', icon: '🌙', mode: 'anchor', anchor: 'bed', startMin: 1320, duration: 10, core: false, tr: 'Yarını seç & rahatla', en: 'Pick tomorrow & unwind' }
+      ]
+    },
+    {
+      id: 'cozy',
+      icon: '🌤️',
+      tr: 'Yumuşak Ev Günü',
+      en: 'Cozy Soft Day',
+      blocks: [
+        { id: 'c1', icon: '💧', mode: 'anchor', anchor: 'wake', startMin: 600, duration: 10, core: true, tr: 'Su iç & masayı aç', en: 'Water & open desk' },
+        { id: 'c2', icon: '📖', mode: 'time', startMin: 690, duration: 25, core: true, tr: 'Tek sakin çalışma bloğu', en: 'One gentle focus block' },
+        { id: 'c3', icon: '🧘', mode: 'time', startMin: 900, duration: 15, core: false, tr: 'Esneme & yürüyüş', en: 'Stretch & walk' },
+        { id: 'c4', icon: '🎀', mode: 'anchor', anchor: 'bed', startMin: 1300, duration: 10, core: true, tr: 'Günlük 1 sayfa okuma', en: 'Read 1 calm page' }
+      ]
+    },
+    {
+      id: 'owl',
+      icon: '🦉',
+      tr: 'Gece Kuşu Akışı',
+      en: 'Night Owl Flow',
+      blocks: [
+        { id: 'o1', icon: '☀️', mode: 'anchor', anchor: 'lunch', startMin: 840, duration: 20, core: false, tr: 'Hafif başlangıç', en: 'Gentle warm-up' },
+        { id: 'o2', icon: '🎧', mode: 'time', startMin: 1080, duration: 40, core: true, tr: 'Akşam odak oturumu', en: 'Evening focus session' },
+        { id: 'o3', icon: '✨', mode: 'time', startMin: 1260, duration: 35, core: true, tr: 'Gece derin çalışma', en: 'Late-night deep work' },
+        { id: 'o4', icon: '🍵', mode: 'anchor', anchor: 'bed', startMin: 1380, duration: 10, core: false, tr: 'Ekranı kapat & çay', en: 'Screens off & tea' }
+      ]
+    }
+  ];
+  function fmtMin(m) {
+    const clamped = ((Math.round(m) % 1440) + 1440) % 1440;
+    const h = String(Math.floor(clamped / 60)).padStart(2, '0');
+    const mn = String(clamped % 60).padStart(2, '0');
+    return h + ':' + mn;
+  }
+  function parseTime(str) {
+    const m = String(str || '').match(/^(\d{1,2}):(\d{2})$/);
+    if (!m) return 570;
+    return Math.min(1435, Math.max(0, Number(m[1]) * 60 + Number(m[2])));
+  }
+  function effectiveDur(dur, pace) {
+    const base = Math.max(5, Number(dur) || 15);
+    if (pace === 'half') return Math.max(5, Math.round(base / 2));
+    if (pace === 'core') return Math.min(base, 15);
+    return base;
+  }
+  function bandForBlock(b) {
+    if (b.mode === 'anchor') {
+      const a = anchors.find(x => x.id === b.anchor);
+      if (a) return a.band;
+      return 'morning';
+    }
+    const sm = Number(b.startMin) || 540;
+    if (sm < 300) return 'night';
+    for (const bd of bands) {
+      if (sm >= bd.from && sm <= bd.to) return bd.id;
+    }
+    return 'night';
+  }
+  function shiftToNow(blocks, doneIds, nowMin, bufferMin, pace) {
+    const doneSet = new Set(doneIds || []);
+    const timed = blocks.filter(b => b.mode === 'time' && !doneSet.has(b.id));
+    if (!timed.length) return false;
+    timed.sort((a, b) => (a.startMin || 0) - (b.startMin || 0));
+    let cursor = Math.min(1420, Math.max(0, Math.round(nowMin)));
+    for (const b of timed) {
+      b.startMin = Math.min(1430, cursor);
+      const dur = effectiveDur(b.duration, pace);
+      cursor = Math.min(1430, b.startMin + dur + (Number(bufferMin) || 0));
+    }
+    return true;
+  }
+  return { anchors, bands, templates, fmtMin, parseTime, effectiveDur, bandForBlock, shiftToNow };
+})();
+
+window.GardenBodyDouble = {
+  whispers: {
+    tr: [
+      'Ben de yanındaki masadayım, sakin sakin devam 🐾',
+      'Sayfaları birlikte çeviriyoruz, acelemiz yok 📖',
+      'Dikkatin kayarsa sorun değil, nazikçe buraya dön 🌷',
+      'Şu an sadece önündeki satıra bakmak yeter ✨',
+      'Harika gidiyorsun, ben de notlarımı alıyorum 🎀',
+      'Bir yudum su içip devam edebiliriz 💧',
+      'Mükemmel olmasına gerek yok, başlamış olman şahane 🌱',
+      'Aynı odadayız gibi düşün, birlikte bitireceğiz 💛'
+    ],
+    en: [
+      'I’m right here at the desk beside you, steady pace 🐾',
+      'Flipping pages together — no rush at all 📖',
+      'If your mind wandered, gently bring it back here 🌷',
+      'Only the line right in front of you matters now ✨',
+      'You’re doing great, I’m taking cozy notes too 🎀',
+      'Take a tiny sip of water and keep going 💧',
+      'Doesn’t need to be perfect — showing up is huge 🌱',
+      'Think of us studying side by side, we’ve got this 💛'
+    ]
+  },
+  pick(idx, lang) {
+    const arr = this.whispers[lang === 'en' ? 'en' : 'tr'];
+    return arr[Math.abs(idx) % arr.length];
+  }
+};
+
+window.GardenFocusCam = (() => {
+  let stream = null, timer = null, videoEl = null, canvas = null, ctx = null;
+  let faceDet = null, hasFaceApi = false;
+  let baseNorm = null, baseSkin = 0, prevLum = null;
+  let awaySec = 0, stillSec = 0, alertCooldown = 0, calSamples = [];
+  let active = false, mode = 'both', sensitivity = 'balanced', thresholdSec = 15;
+  let onState = null, onAlert = null, busy = false;
+
+  const PRESETS = {
+    relaxed:  { nccMin: 0.28, skinDrop: 0.30, stillMax: 0.9,  stillMult: 2.6 },
+    balanced: { nccMin: 0.44, skinDrop: 0.42, stillMax: 1.25, stillMult: 2.0 },
+    strict:   { nccMin: 0.58, skinDrop: 0.55, stillMax: 1.65, stillMult: 1.5 }
+  };
+
+  function extractFeatures() {
+    if (!videoEl || !ctx || videoEl.readyState < 2) return null;
+    ctx.drawImage(videoEl, 0, 0, 64, 48);
+    const data = ctx.getImageData(0, 0, 64, 48).data;
+    // Subject ROI: center-upper box x:[10..54] (44px), y:[4..42] (38px)
+    const n = 44 * 38;
+    const lum = new Float32Array(n);
+    let sum = 0, skinHits = 0, idx = 0;
+    for (let y = 4; y < 42; y++) {
+      for (let x = 10; x < 54; x++) {
+        const p = (y * 64 + x) * 4;
+        const r = data[p], g = data[p + 1], b = data[p + 2];
+        const yv = 0.299 * r + 0.587 * g + 0.114 * b;
+        lum[idx++] = yv;
+        sum += yv;
+        // YCbCr skin-tone check (lighting-resilient)
+        const cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
+        const cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
+        if (yv > 45 && cb >= 77 && cb <= 127 && cr >= 133 && cr <= 175) skinHits++;
+      }
+    }
+    const mean = sum / n;
+    let varSum = 0;
+    const norm = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const d = lum[i] - mean;
+      norm[i] = d;
+      varSum += d * d;
+    }
+    const std = Math.sqrt(varSum / n) || 1;
+    for (let i = 0; i < n; i++) norm[i] /= std;
+    return { lum, norm, skin: skinHits / n };
+  }
+
+  function ncc(a, b) {
+    if (!a || !b || a.length !== b.length) return 1;
+    let dot = 0;
+    for (let i = 0; i < a.length; i++) dot += a[i] * b[i];
+    return dot / a.length;
+  }
+
+  function meanAbsDiff(a, b) {
+    if (!a || !b || a.length !== b.length) return 0;
+    let s = 0;
+    for (let i = 0; i < a.length; i++) s += Math.abs(a[i] - b[i]);
+    return s / a.length;
+  }
+
+  function finalizeBaseline(samples) {
+    if (!samples.length) return;
+    const n = samples[0].norm.length;
+    const avg = new Float32Array(n);
+    let skinSum = 0;
+    for (const s of samples) {
+      skinSum += s.skin;
+      for (let i = 0; i < n; i++) avg[i] += s.norm[i];
+    }
+    let varSum = 0;
+    for (let i = 0; i < n; i++) {
+      avg[i] /= samples.length;
+      varSum += avg[i] * avg[i];
+    }
+    const std = Math.sqrt(varSum / n) || 1;
+    for (let i = 0; i < n; i++) avg[i] /= std;
+    baseNorm = avg;
+    baseSkin = skinSum / samples.length;
+    prevLum = samples[samples.length - 1].lum;
+  }
+
+  async function start(video, opts = {}) {
+    stop();
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      return { ok: false, reason: 'unsupported' };
+    }
+    mode = opts.mode || 'both';
+    sensitivity = opts.sensitivity || 'balanced';
+    thresholdSec = Math.max(8, Number(opts.thresholdSec) || 15);
+    onState = opts.onState || null;
+    onAlert = opts.onAlert || null;
+    videoEl = video;
+    hasFaceApi = false;
+    faceDet = null;
+    if (typeof window.FaceDetector === 'function') {
+      try { faceDet = new window.FaceDetector({ fastMode: true, maxDetectedFaces: 1 }); hasFaceApi = true; } catch {}
+    }
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'user', width: { ideal: 320 }, height: { ideal: 240 } },
+        audio: false
+      });
+      videoEl.srcObject = stream;
+      videoEl.muted = true;
+      videoEl.playsInline = true;
+      await videoEl.play();
+      canvas = document.createElement('canvas');
+      canvas.width = 64; canvas.height = 48;
+      ctx = canvas.getContext('2d', { willReadFrequently: true });
+      active = true;
+      baseNorm = null; baseSkin = 0; prevLum = null;
+      awaySec = 0; stillSec = 0; alertCooldown = 0; calSamples = [];
+      if (onState) onState({ active: true, status: 'calibrating', confidence: 100, remaining: thresholdSec, engine: hasFaceApi ? 'face' : 'vision' });
+
+      timer = setInterval(async () => {
+        if (!active || busy) return;
+        busy = true;
+        try {
+          const feat = extractFeatures();
+          if (!feat) return;
+          // 1. Multi-sample calibration (first 3 ticks = 1.5s)
+          if (!baseNorm) {
+            calSamples.push(feat);
+            if (calSamples.length >= 3) {
+              finalizeBaseline(calSamples);
+              if (onState) onState({ active: true, status: 'watching', confidence: 100, remaining: thresholdSec, engine: hasFaceApi ? 'face' : 'vision' });
+            }
+            return;
+          }
+
+          const pr = PRESETS[sensitivity] || PRESETS.balanced;
+          const corr = ncc(feat.norm, baseNorm);
+          const skinRatio = baseSkin > 0.025 ? Math.min(1.5, feat.skin / baseSkin) : 1;
+          const motion = meanAbsDiff(feat.lum, prevLum);
+          prevLum = feat.lum;
+
+          // Optional native FaceDetector boost
+          let faceSeen = null;
+          if (hasFaceApi && faceDet && videoEl.readyState >= 2) {
+            try {
+              const faces = await faceDet.detect(videoEl);
+              faceSeen = faces && faces.length > 0;
+            } catch { hasFaceApi = false; }
+          }
+
+          // Fuse signals: FaceDetector (when available) + contrast-invariant |NCC| + YCbCr skin retention
+          const absCorr = Math.abs(corr);
+          let presentScore = 0;
+          if (faceSeen === true) {
+            presentScore = 96;
+          } else if (faceSeen === false) {
+            const structOk = absCorr >= pr.nccMin;
+            const skinOk = baseSkin > 0.025 ? skinRatio >= pr.skinDrop : structOk;
+            presentScore = (structOk && skinOk) ? 72 : (structOk || skinOk) ? 42 : 12;
+          } else {
+            const cScore = Math.max(0, Math.min(1, (absCorr - 0.15) / 0.65));
+            const sScore = baseSkin > 0.025 ? Math.max(0, Math.min(1, skinRatio / 0.85)) : cScore;
+            presentScore = Math.round((cScore * 0.5 + sScore * 0.5) * 100);
+          }
+
+          const isAway = (faceSeen === false && presentScore < 48) ||
+                         (faceSeen === null && (baseSkin > 0.025
+                           ? (skinRatio < pr.skinDrop || (absCorr < pr.nccMin && skinRatio < 0.72))
+                           : (absCorr < pr.nccMin)));
+          const isFrozen = !isAway && motion < pr.stillMax;
+
+          if (alertCooldown > 0) alertCooldown = Math.max(0, alertCooldown - 0.5);
+
+          if (isAway) {
+            awaySec += 0.5;
+            stillSec = Math.max(0, stillSec - 0.5);
+          } else {
+            awaySec = Math.max(0, awaySec - 1.5);
+            if (mode === 'both' && isFrozen) stillSec += 0.5;
+            else stillSec = Math.max(0, stillSec - 2);
+          }
+
+          const stillLimit = Math.max(18, Math.round(thresholdSec * pr.stillMult));
+          const awayTriggered = awaySec >= thresholdSec;
+          const stillTriggered = mode === 'both' && stillSec >= stillLimit;
+          const remAway = Math.max(0, Math.ceil(thresholdSec - awaySec));
+          const remStill = Math.max(0, Math.ceil(stillLimit - stillSec));
+
+          if ((awayTriggered || stillTriggered) && alertCooldown === 0) {
+            alertCooldown = Math.max(12, thresholdSec);
+            const kind = awayTriggered ? 'away' : 'zoned';
+            if (onAlert) onAlert(kind);
+            if (onState) onState({ active: true, status: kind, confidence: presentScore, remaining: 0, engine: hasFaceApi ? 'face' : 'vision' });
+          } else if (onState) {
+            const st = isAway ? 'drifting' : (mode === 'both' && stillSec > stillLimit * 0.55 ? 'still' : 'watching');
+            const rem = isAway ? remAway : remStill;
+            onState({ active: true, status: st, confidence: presentScore, remaining: rem, engine: hasFaceApi ? 'face' : 'vision' });
+          }
+        } finally {
+          busy = false;
+        }
+      }, 500);
+
+      return { ok: true, engine: hasFaceApi ? 'face' : 'vision' };
+    } catch (e) {
+      stop();
+      return { ok: false, reason: e?.name === 'NotAllowedError' ? 'denied' : 'error' };
+    }
+  }
+
+  function recalibrate() {
+    if (!active) return;
+    baseNorm = null; calSamples = []; awaySec = 0; stillSec = 0; alertCooldown = 0;
+    if (onState) onState({ active: true, status: 'calibrating', confidence: 100, remaining: thresholdSec, engine: hasFaceApi ? 'face' : 'vision' });
+  }
+
+  function setOptions(opts = {}) {
+    if (opts.mode) mode = opts.mode;
+    if (opts.sensitivity) sensitivity = opts.sensitivity;
+    if (opts.thresholdSec) thresholdSec = Math.max(8, Number(opts.thresholdSec) || 15);
+  }
+
+  function stop() {
+    active = false; busy = false;
+    if (timer) { clearInterval(timer); timer = null; }
+    if (stream) { try { stream.getTracks().forEach(t => t.stop()); } catch {} stream = null; }
+    if (videoEl) { try { videoEl.srcObject = null; } catch {} }
+    baseNorm = null; prevLum = null; calSamples = []; awaySec = 0; stillSec = 0;
+    if (onState) onState({ active: false, status: 'off', confidence: 0, remaining: thresholdSec });
+  }
+
+  function isActive() { return active; }
+  return { start, stop, recalibrate, setOptions, isActive };
+})();
