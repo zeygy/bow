@@ -2224,3 +2224,26 @@ dialog[open]{
  .wbDayPill strong{font-size:11px}
  .wbDayMins{font-size:9.5px}
 }
+
+
+/* ============================================================
+   v0.32.0 — 1-Tap Quick Chips, Bulk Paste & 7-Day Weekly Grid
+   ============================================================ */
+.dpQuickChips{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.dpQChip{min-height:28px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--surface);border:1px solid var(--border-subtle);color:var(--deep);width:auto !important;flex:0 0 auto !important;transition:transform .1s ease,border-color .15s ease}
+.dpQChip:hover,.dpQChip:active{transform:translateY(-1px);border-color:var(--berry);background:color-mix(in srgb,var(--berry) 9%,var(--surface))}
+.dpQAdd{border-style:dashed;color:var(--berry)}
+
+.dpBulkBox{display:flex;flex-direction:column;gap:6px;padding:9px;border-radius:14px;background:var(--soft);border:1px solid var(--border-subtle)}
+.dpBulkArea{width:100%;min-height:84px;border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.45;background:var(--surface);border:1px solid var(--border-subtle);color:var(--deep);resize:vertical;margin:0}
+
+.wbHeadRow{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.wbViewSwitch{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.wbAllGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:9px}
+.wbMiniDayCard{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:15px;background:var(--soft);border:1.5px solid var(--border-subtle)}
+.wbMiniDayCard.isToday{border-color:var(--berry);box-shadow:0 4px 14px color-mix(in srgb,var(--berry) 12%,transparent)}
+.wbMiniHead{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px;color:var(--deep)}
+.wbMiniTheme{font-size:11px;font-weight:700;color:var(--berry)}
+.wbMiniRow{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 7px;border-radius:9px;background:var(--surface);font-size:12px;color:var(--deep)}
+.wbMiniRow span{min-width:0;word-break:break-word}
+.wbMiniEmpty{font-size:11.5px;color:var(--muted);padding:4px 2px}
