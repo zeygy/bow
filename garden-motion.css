@@ -1968,3 +1968,192 @@ dialog[open]{
     gap:16px!important;
   }
 }
+
+/* v0.28.0 Time Blindness Anchor Bar, Daily Planner & Task Postpone/Delete */
+.tbBar{grid-column:1 / -1;padding:10px 14px;border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--surface) 92%,#fff8ec),var(--surface));border:1.5px solid var(--border-subtle);box-shadow:0 4px 14px rgba(45,20,35,.04);display:flex;flex-direction:column;gap:7px}
+.tbTop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:var(--deep)}
+.tbTopRight{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tbChipBtn{min-height:28px;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--soft);border:1px solid var(--border-subtle)}
+.tbChipBtn[aria-pressed=true]{background:var(--berry)!important;color:#fff!important;border-color:var(--berry)!important}
+.tbTrack{position:relative;width:100%;height:9px;border-radius:999px;background:linear-gradient(90deg,#ffe0b5 0%,#b8e2ff 38%,#ffd1dc 74%,#c9c3f5 100%);overflow:visible}
+.tbFill{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:rgba(45,25,40,.14);pointer-events:none}
+.tbDot{position:absolute;top:50%;transform:translate(-50%,-50%);width:15px;height:15px;border-radius:50%;background:#fff;border:2.5px solid var(--berry);box-shadow:0 2px 6px rgba(0,0,0,.18);transition:left .4s ease}
+.tbSub{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);font-weight:600}
+
+.dpCard{padding:13px 14px;border-radius:20px;background:var(--surface);border:1.5px solid var(--border-subtle);box-shadow:0 6px 18px rgba(45,20,35,.05)}
+.dpHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.dpHead h3{margin:0;font-size:15px;color:var(--deep)}
+.dpSummaryPill{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--deep)}
+.dpForm{display:flex;flex-direction:column;gap:8px}
+.dpRow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.dpRow input[type="text"]{flex:1 1 160px;min-width:0;min-height:38px;border-radius:12px;font-size:13.5px;padding:6px 10px;margin:0}
+.dpRow button.primary{flex:0 0 auto!important;width:auto!important;min-height:38px;padding:6px 14px!important;border-radius:12px;font-size:13px;white-space:nowrap;margin:0}
+.dpChips{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.dpChips button{min-height:30px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--soft)}
+.dpChips button[aria-pressed=true]{background:var(--berry)!important;color:#fff!important}
+
+.taskRowWrap{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 4px;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+.taskRowWrap:last-child{border-bottom:0}
+.taskRowWrap>label{display:flex;align-items:center;gap:8px;flex:1;min-width:0;margin:0;cursor:pointer;font-size:13.5px}
+.taskRowWrap>label span{word-break:break-word}
+.taskRowActs{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.taskActBtn{min-height:28px;min-width:28px;padding:2px 7px;border-radius:9px;font-size:12px;font-weight:700;background:var(--soft);border:1px solid var(--border-subtle);color:var(--deep)}
+.taskActBtn:hover{border-color:var(--berry);color:var(--berry)}
+.heroPostponeRow{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:2px 0 6px}
+.resetTasksBtn{margin-top:10px;width:100%;min-height:38px;border-radius:12px;font-size:12.5px;font-weight:700;background:#fff4f4!important;color:#a82c3a!important;border:1px solid #f0c2c7!important}
+
+
+/* ============================================================
+   v0.29.0 — Visual Time Blindness Suite Styles
+   ============================================================ */
+.tbBigLaunch{background:linear-gradient(135deg,color-mix(in srgb,var(--berry) 18%,var(--surface)),var(--soft));border-color:color-mix(in srgb,var(--berry) 32%,transparent);color:var(--deep)}
+.tbSkyWrap{width:100%;padding:2px 0}
+.tbSkyTrack{position:relative;display:flex;width:100%;height:26px;border-radius:13px;overflow:hidden;border:1.5px solid var(--border-subtle);box-shadow:inset 0 1px 3px rgba(45,20,35,.08)}
+.tbZone{display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden;position:relative;border-right:1px dashed rgba(255,255,255,.45)}
+.tbZone:last-of-type{border-right:none}
+.tbZ-morn{background:linear-gradient(135deg,#ffe7c2,#ffd6a5)}
+.tbZ-noon{background:linear-gradient(135deg,#cbe9ff,#a8dbff)}
+.tbZ-eve{background:linear-gradient(135deg,#ffd3df,#f8b8c9)}
+.tbZ-night{background:linear-gradient(135deg,#d1caf7,#b7aee8)}
+.tbZoneLbl{font-size:10.5px;font-weight:700;color:rgba(55,30,45,.78);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px;z-index:1;pointer-events:none}
+.tbPastVeil{position:absolute;left:0;top:0;bottom:0;background:rgba(38,24,38,.28);backdrop-filter:saturate(.55);pointer-events:none;z-index:2;border-right:2px solid rgba(255,255,255,.85)}
+.tbOrb{position:absolute;top:50%;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--berry);box-shadow:0 2px 8px rgba(45,20,35,.22);display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;z-index:3;pointer-events:none}
+
+.tbBlocksRow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tbHourBlocks{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.tbHrBlk{width:13px;height:13px;border-radius:4px;background:linear-gradient(135deg,#66c496,#4ca97d);border:1px solid rgba(40,95,68,.22);box-shadow:0 1px 2px rgba(40,95,68,.15);display:inline-block;position:relative;overflow:hidden}
+.tbHrBlk.tbHrPart{background:var(--soft);border-color:rgba(76,169,125,.38)}
+.tbHrBlk.tbHrPart::after{content:'';position:absolute;left:0;top:0;bottom:0;width:var(--part,50%);background:linear-gradient(135deg,#66c496,#4ca97d)}
+.tbSleepLbl{font-size:11.5px;font-weight:700;color:var(--muted)}
+
+.tbHorizonRow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-top:2px;border-top:1px dashed var(--border-subtle)}
+.tbHorTitle{font-size:11px;font-weight:700;color:var(--muted);margin-right:2px}
+.tbHorChip{display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:3px 9px 3px 5px;border-radius:999px;background:var(--surface);border:1px solid var(--border-subtle);font-size:11.5px;font-weight:700;color:var(--deep);cursor:pointer;transition:transform .12s ease,border-color .15s ease}
+.tbHorChip:hover,.tbHorChip:active{transform:translateY(-1px);border-color:var(--berry)}
+.tbMiniPie{width:20px;height:20px;flex:0 0 auto;display:block}
+
+/* Visual Mode Switcher & Ambient Running Glow */
+.visModeBar{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;margin:8px 0 6px}
+.visModeBar button{min-height:28px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--soft);border:1px solid var(--border-subtle);color:var(--deep);width:auto !important;flex:0 0 auto !important}
+.visModeBar button[aria-pressed=true]{background:var(--berry) !important;color:#fff !important;border-color:var(--berry) !important}
+.visBigBtn{background:linear-gradient(135deg,color-mix(in srgb,var(--berry) 14%,var(--surface)),var(--soft)) !important}
+
+#focus.tbRunning{box-shadow:0 0 0 2px var(--tb-phase-soft,rgba(88,183,135,.22)),0 14px 36px var(--tb-phase-soft,rgba(88,183,135,.18)) !important;border-color:var(--tb-phase,var(--berry)) !important;transition:box-shadow .5s ease,border-color .5s ease}
+
+.clockWrapVis{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:6px auto 2px}
+.homeVisCanvas{width:116px;height:116px;display:block;flex:0 0 auto}
+.clockReadout{display:flex;flex-direction:column;align-items:center;gap:5px}
+.clockLine{display:flex;align-items:center;gap:6px}
+.phaseBadge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid transparent;line-height:1.3;transition:background .35s ease,color .35s ease}
+.phaseBadgeCenter{margin:4px auto 10px;display:inline-flex}
+
+/* Timer tab Studio Visual Canvas */
+.studioRingWrap.isCanvasMode{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:auto !important;min-height:230px}
+.studioRingWrap.isCanvasMode #remaining{position:static !important;transform:none !important;font-size:34px;line-height:1.1}
+.studioVisCanvas{width:210px;height:210px;display:block}
+
+/* Time Feel Card (Visual Clock Slices) */
+.tfCard{display:flex;flex-direction:column;gap:8px}
+.tfGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin-top:4px}
+.tfItem{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 8px;border-radius:16px;background:var(--soft);border:1.5px solid var(--border-subtle);color:var(--deep);cursor:pointer;transition:transform .14s ease,border-color .15s ease;width:100%}
+.tfItem:hover,.tfItem:active{transform:translateY(-2px);border-color:var(--berry)}
+.tfItem .tbMiniPie{width:42px;height:42px}
+.tfItem strong{font-size:13.5px}
+.tfEnd{font-size:11.5px;font-weight:700;color:var(--berry)}
+.tfTag{font-size:10.5px;color:var(--muted)}
+
+/* Full-Screen Cozy Visual Timer Modal */
+.bigTimerDlg{width:min(94vw,430px);padding:20px 18px 22px;border-radius:26px;border:2px solid var(--tb-phase,var(--border-subtle));background:var(--surface);color:var(--deep);box-shadow:0 24px 64px rgba(30,14,25,.28),0 0 0 6px var(--tb-phase-soft,rgba(88,183,135,.14));text-align:center}
+.bigTimerDlg::backdrop{background:rgba(28,16,26,.68);backdrop-filter:blur(8px)}
+.bigTop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.bigTask{font-size:15px;font-weight:800;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bigStage{display:flex;align-items:center;justify-content:center;margin:10px auto 6px;min-height:260px}
+.bigVisCanvas{width:260px;height:260px;display:block}
+.bigRingSvg{width:230px;height:230px;transform:rotate(-90deg)}
+.bigDigits{font-size:46px;font-weight:800;letter-spacing:.02em;font-variant-numeric:tabular-nums;margin:2px 0 4px}
+.bigEnd{margin-bottom:14px}
+.bigActions{display:flex;gap:8px;justify-content:center}
+.bigActions button{flex:1 1 0;min-height:44px}
+
+[data-theme="night"] .tbZoneLbl{color:rgba(30,18,32,.85)}
+[data-theme="night"] .tbOrb{background:#2d2236}
+@media (max-width:480px){
+ .tbZoneLbl{font-size:9.5px}
+ .homeVisCanvas{width:102px;height:102px}
+ .bigVisCanvas{width:228px;height:228px}
+ .bigStage{min-height:228px}
+ .bigDigits{font-size:40px}
+}
+
+
+/* ============================================================
+   v0.30.0 — Calm & Detailed ADHD Daily Planner Styles
+   ============================================================ */
+.dpCard{display:flex;flex-direction:column;gap:11px}
+.dpTitleWrap{display:flex;align-items:center;gap:6px}
+.dpHeadActs{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dpMiniBtn{min-height:28px;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--soft);border:1px solid var(--border-subtle);color:var(--deep);width:auto !important;flex:0 0 auto !important}
+.dpMiniBtn[aria-pressed=true]{background:var(--berry) !important;color:#fff !important;border-color:var(--berry) !important}
+
+/* Capacity Shield Bar */
+.dpCapWrap{display:flex;flex-direction:column;gap:5px;padding:9px 11px;border-radius:14px;background:var(--soft);border:1px solid var(--border-subtle)}
+.dpCapTop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.dpCapLbl{font-size:11.5px;font-weight:700;color:var(--deep)}
+.dpLightenBtn{min-height:26px;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;background:var(--surface);border:1px solid var(--berry);color:var(--berry);width:auto !important;flex:0 0 auto !important}
+.dpCapTrack{width:100%;height:7px;border-radius:999px;background:rgba(120,85,105,.12);overflow:hidden}
+.dpCapFill{height:100%;border-radius:999px;transition:width .35s ease}
+.dpCap-calm{background:linear-gradient(90deg,#64c295,#4ca97d)}
+.dpCap-balanced{background:linear-gradient(90deg,#f0b65c,#e59a38)}
+.dpCap-heavy{background:linear-gradient(90deg,#c59be8,#e07a9a)}
+
+/* Big 3 Gentle Anchors */
+.dpAnchors{display:flex;flex-direction:column;gap:6px;padding:10px 11px;border-radius:15px;background:linear-gradient(135deg,color-mix(in srgb,var(--surface) 88%,#fff6e8),var(--surface));border:1.5px dashed color-mix(in srgb,var(--berry) 28%,var(--border-subtle))}
+.dpSecHead{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:12px;font-weight:800;color:var(--deep)}
+.dpSecHint{font-size:11px;font-weight:600;color:var(--muted)}
+.dpAncRow{display:flex;align-items:center;gap:8px;padding:4px 8px;border-radius:11px;background:var(--surface);border:1px solid var(--border-subtle)}
+.dpAncRow input[type="checkbox"]{width:18px;height:18px;flex:0 0 auto;margin:0;accent-color:var(--berry)}
+.dpAncRow input[type="text"]{flex:1 1 auto;min-width:0;border:none !important;background:transparent !important;padding:4px 2px !important;min-height:28px !important;font-size:13px;color:var(--deep);margin:0;box-shadow:none !important}
+.dpAncRow.isDone input[type="text"]{text-decoration:line-through;opacity:.58}
+
+/* Progressive Details Drawer & Starter Templates */
+.dpDetToggle{flex:0 0 auto !important;width:auto !important;min-height:38px;padding:6px 10px !important;border-radius:12px;font-size:12px;font-weight:700;background:var(--soft);border:1px solid var(--border-subtle);color:var(--deep);margin:0}
+.dpDetToggle[aria-pressed=true]{background:color-mix(in srgb,var(--berry) 16%,var(--surface)) !important;border-color:var(--berry) !important;color:var(--berry) !important}
+.dpDetDrawer{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:14px;background:var(--soft);border:1px solid var(--border-subtle)}
+.dpFirstStepInp{width:100%;min-height:34px;border-radius:10px;font-size:12.5px;padding:5px 10px;margin:0;background:var(--surface)}
+
+.dpTplRow{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.dpTplLbl{font-size:11px;font-weight:700;color:var(--muted)}
+.dpTplBtn{min-height:26px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;background:var(--soft);border:1px solid var(--border-subtle);color:var(--deep);width:auto !important;flex:0 0 auto !important}
+.dpTplBtn:hover{border-color:var(--berry)}
+
+/* Time-of-Day Pockets & Task Cards */
+.dpPockets{display:flex;flex-direction:column;gap:8px}
+.dpPocket{display:flex;flex-direction:column;gap:6px;padding:9px 10px;border-radius:15px;background:var(--soft);border:1px solid var(--border-subtle)}
+.dpPocket.isNow{border-color:color-mix(in srgb,var(--berry) 48%,var(--border-subtle));box-shadow:0 3px 12px color-mix(in srgb,var(--berry) 10%,transparent)}
+.dpPocketHead{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:800;color:var(--deep);padding:0 2px}
+.dpPocketMeta{font-size:11px;font-weight:700;color:var(--muted)}
+
+.dpTaskCard{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:8px 9px;border-radius:12px;background:var(--surface);border:1px solid var(--border-subtle)}
+.dpTaskCard.isDone{opacity:.62}
+.dpTaskCard.isDone .dpTaskTitle{text-decoration:line-through}
+.dpTaskLeft{display:flex;align-items:flex-start;gap:8px;flex:1 1 auto;min-width:0;margin:0;cursor:pointer}
+.dpTaskLeft input[type="checkbox"]{width:18px;height:18px;margin:2px 0 0;flex:0 0 auto;accent-color:var(--berry)}
+.dpTaskBody{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 auto}
+.dpTaskTitle{font-size:13.5px;font-weight:700;color:var(--deep);word-break:break-word;line-height:1.3}
+.dpTaskMeta{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.dpTag{font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.dpTag-light{background:rgba(88,183,135,.15);color:#2f8259}
+.dpTag-medium{background:rgba(229,154,56,.16);color:#a66512}
+.dpTag-deep{background:rgba(167,114,224,.16);color:#6c3ea8}
+.dpFirstStepTxt{font-size:11.5px;color:var(--muted);line-height:1.35;margin-top:1px}
+.dpTaskActs{display:flex;align-items:center;gap:4px;flex:0 0 auto}
+.dpEmptyHint{margin:2px 0;font-size:12.5px;color:var(--muted);text-align:center;padding:8px 6px}
+
+/* Collapsible Brain Dump */
+.dpDump{border-radius:14px;background:var(--soft);border:1px solid var(--border-subtle);padding:8px 10px}
+.dpDump summary{cursor:pointer;font-size:12px;font-weight:800;color:var(--deep);list-style:none}
+.dpDumpForm{display:flex;gap:6px;margin-top:8px}
+.dpDumpForm input{flex:1 1 auto;min-width:0;min-height:34px;border-radius:10px;font-size:12.5px;padding:4px 9px;margin:0;background:var(--surface)}
+.dpDumpList{display:flex;flex-direction:column;gap:5px;margin-top:8px}
+.dpDumpRow{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 8px;border-radius:10px;background:var(--surface);font-size:12.5px}
+.dpDumpRow span{word-break:break-word;min-width:0;flex:1 1 auto}

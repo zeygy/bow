@@ -2343,3 +2343,339 @@ window.GardenFocusCam = (() => {
   function isActive() { return active; }
   return { start, stop, recalibrate, setOptions, isActive };
 })();
+
+
+/* ============================================================
+   v0.29.0 — Visual Time Blindness Engine (Time Timer Pie,
+   Animated Hourglass, Phase Colors & Mini Clock Slices)
+   ============================================================ */
+window.GardenVisualTime = (function () {
+  function phaseInfo(remRatio, lang) {
+    const r = Math.max(0, Math.min(1, Number.isFinite(remRatio) ? remRatio : 1));
+    if (r > 0.5) {
+      return {
+        band: 'green',
+        color: '#58b787',
+        colorDark: '#3d986b',
+        soft: 'rgba(88, 183, 135, 0.16)',
+        glow: 'rgba(88, 183, 135, 0.34)',
+        label: lang === 'en' ? '🌿 Plenty of time' : '🌿 Bol vaktin var'
+      };
+    }
+    if (r > 0.2) {
+      return {
+        band: 'amber',
+        color: '#e59a38',
+        colorDark: '#c97e20',
+        soft: 'rgba(229, 154, 56, 0.17)',
+        glow: 'rgba(229, 154, 56, 0.36)',
+        label: lang === 'en' ? '🌤️ Past halfway' : '🌤️ Yarıyı geçtin'
+      };
+    }
+    return {
+      band: 'coral',
+      color: '#e0637d',
+      colorDark: '#c24762',
+      soft: 'rgba(224, 99, 125, 0.17)',
+      glow: 'rgba(224, 99, 125, 0.38)',
+      label: lang === 'en' ? '🌸 Final stretch' : '🌸 Son düzlük'
+    };
+  }
+
+  function setupCanvas(canvas, cssSize) {
+    if (!canvas) return null;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const size = cssSize || canvas.clientWidth || 180;
+    const px = Math.round(size * dpr);
+    if (canvas.width !== px || canvas.height !== px) {
+      canvas.width = px;
+      canvas.height = px;
+    }
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, size, size);
+    return { ctx, size };
+  }
+
+  function drawPie(canvas, remRatio, totalMin, opts) {
+    const o = opts || {};
+    const setup = setupCanvas(canvas, o.size || 180);
+    if (!setup) return;
+    const { ctx, size } = setup;
+    const cx = size / 2, cy = size / 2;
+    const R = size * 0.44;
+    const r = Math.max(0, Math.min(1, Number.isFinite(remRatio) ? remRatio : 1));
+    const ph = phaseInfo(r, o.lang);
+    const isDark = document.documentElement.dataset.theme === 'night';
+
+    // Outer soft bezel
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, R + size * 0.035, 0, Math.PI * 2);
+    ctx.fillStyle = isDark ? '#2c2233' : '#fffaf4';
+    ctx.fill();
+    ctx.lineWidth = Math.max(1.5, size * 0.015);
+    ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.12)' : 'rgba(130, 88, 108, 0.16)';
+    ctx.stroke();
+
+    // Inner dial face
+    ctx.beginPath();
+    ctx.arc(cx, cy, R, 0, Math.PI * 2);
+    ctx.fillStyle = isDark ? '#211928' : '#f7efe6';
+    ctx.fill();
+
+    // Remaining time wedge (shrinks clockwise toward 12 o'clock, like Time Timer)
+    if (r > 0.002) {
+      const startAngle = -Math.PI / 2;
+      const endAngle = startAngle + Math.PI * 2 * r;
+      const grad = ctx.createRadialGradient(cx, cy, R * 0.08, cx, cy, R);
+      grad.addColorStop(0, ph.color);
+      grad.addColorStop(1, ph.colorDark);
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, R * 0.94, startAngle, endAngle, false);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Soft inner highlight on wedge
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, R * 0.94, startAngle, endAngle, false);
+      ctx.closePath();
+      ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+      ctx.lineWidth = Math.max(1, size * 0.01);
+      ctx.stroke();
+    }
+
+    // Dial tick marks (12 major ticks; 60 minor ticks if size >= 150)
+    const ticks = size >= 150 ? 60 : 12;
+    for (let i = 0; i < ticks; i++) {
+      const major = ticks === 12 || i % 5 === 0;
+      const a = -Math.PI / 2 + (i / ticks) * Math.PI * 2;
+      const r1 = R * (major ? 0.80 : 0.88);
+      const r2 = R * 0.96;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
+      ctx.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2);
+      ctx.strokeStyle = major
+        ? (isDark ? 'rgba(255,245,250,0.62)' : 'rgba(72,42,58,0.45)')
+        : (isDark ? 'rgba(255,245,250,0.22)' : 'rgba(72,42,58,0.16)');
+      ctx.lineWidth = major ? Math.max(1.5, size * 0.014) : 1;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+    }
+
+    // Quarter numbers on medium/large dials (totalMin scaled: e.g. 0, 1/4, 1/2, 3/4)
+    if (size >= 150 && totalMin > 0) {
+      ctx.fillStyle = isDark ? 'rgba(255,240,248,0.72)' : 'rgba(78,44,62,0.62)';
+      ctx.font = '700 ' + Math.round(size * 0.068) + 'px system-ui, -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const q = [0, 0.25, 0.5, 0.75];
+      q.forEach((frac) => {
+        const a = -Math.PI / 2 + frac * Math.PI * 2;
+        const lbl = frac === 0 ? String(Math.round(totalMin)) : String(Math.round(totalMin * frac));
+        const tx = cx + Math.cos(a) * (R * 0.65);
+        const ty = cy + Math.sin(a) * (R * 0.65);
+        ctx.fillText(lbl, tx, ty);
+      });
+    }
+
+    // Center cozy knob
+    ctx.beginPath();
+    ctx.arc(cx, cy, Math.max(4, size * 0.052), 0, Math.PI * 2);
+    ctx.fillStyle = isDark ? '#3a2d44' : '#ffffff';
+    ctx.fill();
+    ctx.lineWidth = Math.max(1.5, size * 0.015);
+    ctx.strokeStyle = ph.colorDark;
+    ctx.stroke();
+
+    // Small moving pointer hand at remaining edge
+    if (r > 0.005 && r < 0.998) {
+      const edgeA = -Math.PI / 2 + Math.PI * 2 * r;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + Math.cos(edgeA) * (R * 0.90), cy + Math.sin(edgeA) * (R * 0.90));
+      ctx.strokeStyle = isDark ? '#fff5fa' : '#4a2b3b';
+      ctx.lineWidth = Math.max(1.8, size * 0.016);
+      ctx.lineCap = 'round';
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawHourglass(canvas, remRatio, running, opts) {
+    const o = opts || {};
+    const setup = setupCanvas(canvas, o.size || 180);
+    if (!setup) return;
+    const { ctx, size } = setup;
+    const r = Math.max(0, Math.min(1, Number.isFinite(remRatio) ? remRatio : 1));
+    const ph = phaseInfo(r, o.lang);
+    const isDark = document.documentElement.dataset.theme === 'night';
+
+    const cx = size / 2;
+    const topY = size * 0.14;
+    const botY = size * 0.86;
+    const midY = size * 0.50;
+    const halfW = size * 0.27;
+    const neckW = Math.max(3, size * 0.032);
+    const capH = Math.max(6, size * 0.055);
+    const capW = halfW * 1.24;
+
+    ctx.save();
+
+    // Soft glowing backdrop halo
+    const bgGrad = ctx.createRadialGradient(cx, midY, size * 0.05, cx, midY, size * 0.45);
+    bgGrad.addColorStop(0, ph.soft);
+    bgGrad.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = bgGrad;
+    ctx.beginPath();
+    ctx.arc(cx, midY, size * 0.45, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Helper: glass bulb silhouette path
+    function traceGlass() {
+      ctx.beginPath();
+      ctx.moveTo(cx - halfW, topY);
+      ctx.lineTo(cx + halfW, topY);
+      ctx.bezierCurveTo(cx + halfW, midY - size * 0.06, cx + neckW, midY - size * 0.04, cx + neckW, midY);
+      ctx.bezierCurveTo(cx + neckW, midY + size * 0.04, cx + halfW, midY + size * 0.06, cx + halfW, botY);
+      ctx.lineTo(cx - halfW, botY);
+      ctx.bezierCurveTo(cx - halfW, midY + size * 0.06, cx - neckW, midY + size * 0.04, cx - neckW, midY);
+      ctx.bezierCurveTo(cx - neckW, midY - size * 0.04, cx - halfW, midY - size * 0.06, cx - halfW, topY);
+      ctx.closePath();
+    }
+
+    // Glass fill
+    traceGlass();
+    ctx.fillStyle = isDark ? 'rgba(255,245,252,0.07)' : 'rgba(255,252,248,0.82)';
+    ctx.fill();
+
+    // Clip to glass interior for sand
+    ctx.save();
+    traceGlass();
+    ctx.clip();
+
+    const bulbH = midY - topY;
+    // Top sand (drains downward)
+    if (r > 0.005) {
+      const topSandH = bulbH * Math.pow(r, 0.72);
+      const sandTopY = midY - topSandH;
+      const sandGrad = ctx.createLinearGradient(cx, sandTopY, cx, midY);
+      sandGrad.addColorStop(0, ph.color);
+      sandGrad.addColorStop(1, ph.colorDark);
+      ctx.fillStyle = sandGrad;
+      ctx.fillRect(cx - halfW - 4, sandTopY, (halfW + 4) * 2, topSandH + 2);
+
+      // Gentle dimple curve at top sand surface
+      ctx.beginPath();
+      ctx.ellipse(cx, sandTopY, halfW * 0.9, Math.max(2, size * 0.022), 0, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,0.28)';
+      ctx.fill();
+    }
+
+    // Bottom sand mound (grows upward)
+    const elapsed = 1 - r;
+    if (elapsed > 0.005) {
+      const botSandH = bulbH * Math.pow(elapsed, 0.78) * 0.92;
+      const peakY = botY - botSandH;
+      const bGrad = ctx.createLinearGradient(cx, peakY, cx, botY);
+      bGrad.addColorStop(0, ph.color);
+      bGrad.addColorStop(1, ph.colorDark);
+      ctx.beginPath();
+      ctx.moveTo(cx - halfW - 4, botY + 2);
+      ctx.lineTo(cx - halfW - 4, botY - botSandH * 0.52);
+      ctx.quadraticCurveTo(cx, peakY - size * 0.05, cx + halfW + 4, botY - botSandH * 0.52);
+      ctx.lineTo(cx + halfW + 4, botY + 2);
+      ctx.closePath();
+      ctx.fillStyle = bGrad;
+      ctx.fill();
+    }
+
+    // Falling sand stream when running
+    if (running && r > 0.005) {
+      const t = (Date.now() % 600) / 600;
+      ctx.beginPath();
+      ctx.moveTo(cx, midY - 2);
+      ctx.lineTo(cx, botY - bulbH * Math.pow(elapsed, 0.78) * 0.85);
+      ctx.strokeStyle = ph.color;
+      ctx.lineWidth = Math.max(1.8, size * 0.018);
+      ctx.setLineDash([Math.max(3, size * 0.03), Math.max(2, size * 0.02)]);
+      ctx.lineDashOffset = -t * size * 0.1;
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    ctx.restore();
+
+    // Glass outline & specular highlight
+    traceGlass();
+    ctx.lineWidth = Math.max(1.8, size * 0.018);
+    ctx.strokeStyle = isDark ? 'rgba(255,240,248,0.34)' : 'rgba(122, 82, 98, 0.34)';
+    ctx.stroke();
+
+    // Specular shine
+    ctx.beginPath();
+    ctx.moveTo(cx - halfW * 0.68, topY + size * 0.06);
+    ctx.quadraticCurveTo(cx - halfW * 0.58, midY - size * 0.12, cx - neckW * 2.1, midY - size * 0.05);
+    ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+    ctx.lineWidth = Math.max(1.5, size * 0.015);
+    ctx.lineCap = 'round';
+    ctx.stroke();
+
+    // Cozy wooden caps (top & bottom)
+    function drawCap(y) {
+      const x = cx - capW;
+      const w = capW * 2;
+      const rad = capH / 2;
+      ctx.beginPath();
+      ctx.roundRect ? ctx.roundRect(x, y, w, capH, rad) : ctx.rect(x, y, w, capH);
+      ctx.fillStyle = isDark ? '#7a5a6e' : '#8d5d46';
+      ctx.fill();
+      ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.18)' : 'rgba(65,36,24,0.22)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+    drawCap(topY - capH * 0.85);
+    drawCap(botY - capH * 0.15);
+
+    ctx.restore();
+  }
+
+  function makeMiniPieSvg(mins, color) {
+    const frac = Math.max(0.03, Math.min(1, mins / 60));
+    const r = 14, cx = 18, cy = 18;
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('viewBox', '0 0 36 36');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.classList.add('tbMiniPie');
+
+    const bg = document.createElementNS(svgNS, 'circle');
+    bg.setAttribute('cx', cx); bg.setAttribute('cy', cy); bg.setAttribute('r', r);
+    bg.setAttribute('fill', 'var(--soft, #f3e9e2)');
+    bg.setAttribute('stroke', 'var(--border-subtle, rgba(120,80,95,0.2))');
+    bg.setAttribute('stroke-width', '1.5');
+    svg.appendChild(bg);
+
+    if (frac >= 0.999) {
+      const full = document.createElementNS(svgNS, 'circle');
+      full.setAttribute('cx', cx); full.setAttribute('cy', cy); full.setAttribute('r', r - 1);
+      full.setAttribute('fill', color || '#58b787');
+      svg.appendChild(full);
+    } else {
+      const a = -Math.PI / 2 + frac * Math.PI * 2;
+      const x = cx + Math.cos(a) * (r - 1);
+      const y = cy + Math.sin(a) * (r - 1);
+      const large = frac > 0.5 ? 1 : 0;
+      const path = document.createElementNS(svgNS, 'path');
+      path.setAttribute('d', `M ${cx} ${cy} L ${cx} ${cy - (r - 1)} A ${r - 1} ${r - 1} 0 ${large} 1 ${x.toFixed(2)} ${y.toFixed(2)} Z`);
+      path.setAttribute('fill', color || '#58b787');
+      svg.appendChild(path);
+    }
+    return svg;
+  }
+
+  return { phaseInfo, drawPie, drawHourglass, makeMiniPieSvg };
+})();
