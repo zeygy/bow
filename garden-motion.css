@@ -2157,3 +2157,70 @@ dialog[open]{
 .dpDumpList{display:flex;flex-direction:column;gap:5px;margin-top:8px}
 .dpDumpRow{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 8px;border-radius:10px;background:var(--surface);font-size:12.5px}
 .dpDumpRow span{word-break:break-word;min-width:0;flex:1 1 auto}
+
+
+/* ============================================================
+   v0.31.0 — Target Countdown, Day-Shape Strip & Weekly Program
+   ============================================================ */
+.tbAnchorStrip{display:flex;flex-direction:column;gap:5px;padding:7px 10px;border-radius:12px;border:1.5px solid var(--border-subtle);background:var(--surface)}
+.tbAnc-green{border-color:rgba(88,183,135,.42);background:rgba(88,183,135,.09)}
+.tbAnc-amber{border-color:rgba(229,154,56,.46);background:rgba(229,154,56,.10)}
+.tbAnc-coral{border-color:rgba(224,99,125,.5);background:rgba(224,99,125,.11)}
+.tbAncTop{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:800;color:var(--deep)}
+.tbAncClear{min-height:22px;min-width:22px;padding:0 6px;border-radius:999px;font-size:11px;background:var(--soft);border:1px solid var(--border-subtle);color:var(--muted);width:auto !important}
+.tbAncTrack{width:100%;height:7px;border-radius:999px;background:rgba(80,50,65,.10);overflow:hidden}
+.tbAncFill{height:100%;border-radius:999px;transition:width .4s ease}
+.tbAnc-green .tbAncFill{background:linear-gradient(90deg,#64c295,#4ca97d)}
+.tbAnc-amber .tbAncFill{background:linear-gradient(90deg,#f0b65c,#e59a38)}
+.tbAnc-coral .tbAncFill{background:linear-gradient(90deg,#ee869a,#e0637d)}
+
+/* Daily Planner Weekly Sync Banner & Day Shape Bar */
+.dpWeekSync{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 11px;border-radius:13px;background:linear-gradient(135deg,color-mix(in srgb,var(--berry) 10%,var(--surface)),var(--soft));border:1px solid color-mix(in srgb,var(--berry) 28%,var(--border-subtle));font-size:12px;font-weight:700;color:var(--deep)}
+.dpShapeWrap{width:100%}
+.dpShapeTrack{display:flex;width:100%;height:20px;border-radius:10px;overflow:hidden;border:1px solid var(--border-subtle);background:var(--soft)}
+.dpShapeSeg{display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:rgba(50,28,42,.82);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px;min-width:0;border-right:1px solid rgba(255,255,255,.5)}
+.dpShapeSeg:last-child{border-right:none}
+.dpSh-morn{background:linear-gradient(135deg,#ffe7c2,#ffd6a5)}
+.dpSh-noon{background:linear-gradient(135deg,#cbe9ff,#a8dbff)}
+.dpSh-eve{background:linear-gradient(135deg,#ffd3df,#f8b8c9)}
+.dpSh-flex{background:linear-gradient(135deg,#e2dbfa,#d2c7f5)}
+
+/* ADHD-Friendly Weekly Program Board */
+.wbSection{display:flex;flex-direction:column;gap:12px}
+.wbHead h2{margin:0 0 4px}
+.wbHead p{margin:0}
+.wbTopActs{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+
+.wbStrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.wbDayPill{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 3px;border-radius:14px;background:var(--soft);border:1.5px solid var(--border-subtle);color:var(--deep);cursor:pointer;min-height:62px;width:100%;transition:transform .12s ease,border-color .15s ease}
+.wbDayPill strong{font-size:12px;line-height:1.1}
+.wbDayMins{font-size:10px;font-weight:700;color:var(--muted);line-height:1.1}
+.wbLoadDot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.wbLd-empty .wbLoadDot{background:rgba(130,100,115,.22)}
+.wbLd-calm .wbLoadDot{background:#58b787}
+.wbLd-bal .wbLoadDot{background:#e59a38}
+.wbLd-heavy .wbLoadDot{background:#c978d6}
+.wbDayPill.isToday{border-color:color-mix(in srgb,var(--berry) 45%,var(--border-subtle))}
+.wbDayPill.isActive{background:var(--berry) !important;color:#fff !important;border-color:var(--berry) !important;transform:translateY(-2px);box-shadow:0 5px 14px color-mix(in srgb,var(--berry) 28%,transparent)}
+.wbDayPill.isActive .wbDayMins{color:rgba(255,255,255,.88)}
+
+.wbDayCard{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:16px;background:var(--soft);border:1.5px solid var(--border-subtle)}
+.wbDcHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--deep)}
+.wbThemeRow{display:flex;align-items:center;gap:6px;padding:3px 9px;border-radius:11px;background:var(--surface);border:1px solid var(--border-subtle)}
+.wbThemeRow input{flex:1 1 auto;min-width:0;border:none !important;background:transparent !important;min-height:28px !important;padding:3px 2px !important;margin:0;font-size:12.5px;box-shadow:none !important}
+.wbBlockList{display:flex;flex-direction:column;gap:6px}
+.wbBlockRow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:12px;background:var(--surface);border:1px solid var(--border-subtle)}
+.wbBlockInfo{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
+.wbBlockName{font-size:13px;font-weight:700;color:var(--deep);word-break:break-word}
+.wbBlockMeta{font-size:11px;font-weight:700;color:var(--muted)}
+
+.wbForm{display:flex;flex-direction:column;gap:8px;padding:11px 12px;border-radius:16px;background:var(--surface);border:1.5px dashed var(--border-subtle)}
+.wbFormTitle{font-size:12.5px;font-weight:800;color:var(--deep)}
+.wbDaySelect{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+
+@media (max-width:480px){
+ .wbStrip{gap:4px}
+ .wbDayPill{padding:6px 2px;min-height:56px}
+ .wbDayPill strong{font-size:11px}
+ .wbDayMins{font-size:9.5px}
+}
