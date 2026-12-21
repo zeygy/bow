@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fiyonk Bahçesi — Paket A–D + Final RC Birleşik Doğrulama Merkezi (v0.39.0-rc.5-final-release-readiness)</title>
+<style>
+:root{--bg:#fbf8f5;--card:#fff;--ink:#2b2320;--muted:#6e615b;--border:#e8ded8;--ok:#1f7a4c;--ok-bg:#eaf7f0;--err:#b42318;--err-bg:#fef3f2;--warn:#9a5b13;--warn-bg:#fef8ec;--accent:#8a4f62}
+*{box-sizing:border-box}
+body{margin:0;padding:18px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.wrap{max-width:980px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.04);max-width:100%}
+h1{font-size:1.25rem;margin:0 0 6px}
+h2{font-size:1.02rem;margin:0 0 10px}
+.meta{font-size:.86rem;color:var(--muted);margin-bottom:10px}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.76rem;font-weight:600;background:#f3e8ec;color:var(--accent);margin-right:6px}
+.badge.ok{background:var(--ok-bg);color:var(--ok)}
+.badge.err{background:var(--err-bg);color:var(--err)}
+.badge.warn{background:var(--warn-bg);color:var(--warn)}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button{appearance:none;border:1px solid var(--border);background:#fff;color:var(--ink);padding:9px 13px;border-radius:10px;font-size:.88rem;font-weight:600;cursor:pointer}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-top:10px}
+.kpi{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.kpi .label{font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.kpi .val{font-size:1.22rem;font-weight:700;margin-top:2px}
+.suite-list{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:9px 11px;border-radius:10px;border:1px solid var(--border);background:#fff;font-size:.86rem;max-width:100%}
+.row > div{min-width:0;flex:1 1 auto}
+.row.pass{border-color:#c6ebd7;background:#f8fdf9}
+.row.fail{border-color:#f5c2be;background:#fff8f7}
+.row .name{font-weight:600;overflow-wrap:anywhere;word-break:break-word}
+.row .detail{font-size:.8rem;color:var(--muted);margin-top:2px;overflow-wrap:anywhere;word-break:break-word}
+.row .pill{flex-shrink:0;padding:2px 8px;border-radius:999px;font-size:.74rem;font-weight:700;white-space:nowrap}
+@media (max-width:480px){body{padding:12px}.card{padding:13px 14px}.row{gap:8px;padding:8px 10px}}
+.row.pass .pill{background:var(--ok-bg);color:var(--ok)}
+.row.fail .pill{background:var(--err-bg);color:var(--err)}
+pre{background:#1f1a18;color:#f5eee9;padding:12px;border-radius:10px;overflow:auto;font-size:.76rem;max-height:360px;margin:0}
+.note{font-size:.83rem;color:var(--muted);margin:6px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>Fiyonk Bahçesi — Paket A–D + Final RC Birleşik Doğrulama Merkezi</h1>
+    <div class="meta">
+      <span class="badge">v0.39.0-rc.5-final-release-readiness</span>
+      <span class="badge">rc-preview</span>
+      <span class="badge warn">Üretim Yazımı Kapalı</span>
+      <span class="badge warn">Tüm Flag'ler Varsayılan OFF</span>
+    </div>
+    <p class="note">
+      Yalnızca rastgele geçici <code>fiyonk-rc-testcenter-*</code> IndexedDB veritabanları ve sentetik test verisi kullanır.
+      Kararlı kullanıcı verilerine, <code>localStorage</code> anahtarlarına veya üretim Supabase sunucusuna dokunmaz.
+    </p>
+    <div class="controls">
+      <button id="btnRunAll" class="primary">Tüm Testleri Çalıştır</button>
+      <button id="btnReloadVerify">Reload-Reopen Kalıcılık Doğrula</button>
+      <button id="btnCleanup">Geçici Test DB'lerini Temizle</button>
+      <button id="btnCopyJson" disabled>JSON Raporu Kopyala</button>
+      <button id="btnDownloadJson" disabled>JSON İndir</button>
+    </div>
+    <p id="statusLine" class="note">Hazır. Gerçek cihazda (Chrome / iPhone Safari / iPhone PWA) tek tuşla doğrulama başlatabilirsiniz.</p>
+    <div class="summary">
+      <div class="kpi"><div class="label">Geçen (PASS)</div><div class="val" id="kpiPass">0</div></div>
+      <div class="kpi"><div class="label">Kalan (FAIL)</div><div class="val" id="kpiFail">0</div></div>
+      <div class="kpi"><div class="label">397 Görev</div><div class="val" id="kpi397">—</div></div>
+      <div class="kpi"><div class="label">5000 Görev</div><div class="val" id="kpi5000">—</div></div>
+      <div class="kpi"><div class="label">Cleanup</div><div class="val" id="kpiCleanup">—</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Test Sonuçları</h2>
+    <div id="resultsList" class="suite-list"></div>
+  </div>
+
+  <div class="card">
+    <h2>Saf JSON Rapor</h2>
+    <pre id="jsonOut">{}</pre>
+  </div>
+</div>
+
+<script>
+window.FIYONK_BUILD_META = Object.freeze({
+  version: '0.39.0-rc.5-final-release-readiness',
+  stage: 'final-release-readiness',
+  channel: 'rc-preview',
+  productionDeployAllowed: false,
+  autoCutoverAllowed: false,
+  cloudWritesBlocked: true
+});
+</script>
+<script src="garden-modules.js?v=67"></script>
+<script src="garden-data-arch.js?v=67"></script>
+<script src="garden-adhd-engine.js?v=67"></script>
+<script src="garden-yks-engine.js?v=67"></script>
+<script src="garden-app-bridge.js?v=67"></script>
+<script>
+(function(){
+  const $ = (id) => document.getElementById(id);
+  const TEST_VERSION = '0.39.0-rc.5-final-release-readiness';
+  const RELOAD_KEY = 'fiyonk-rc-testcenter-reload-db';
+  const createdDbs = new Set();
+  let lastReport = null;
+
+  function randomHex(len){
+    const arr = new Uint8Array(len);
+    if(window.crypto && crypto.getRandomValues) crypto.getRandomValues(arr);
+    else for(let i=0;i<len;i++) arr[i]=Math.floor(Math.random()*256);
+    return Array.from(arr, b => b.toString(16).padStart(2,'0')).join('').slice(0,len);
+  }
+  function tempDbName(tag){
+    const n = 'fiyonk-rc-testcenter-' + tag + '-' + Date.now() + '-' + randomHex(6);
+    createdDbs.add(n);
+    return n;
+  }
+  function deleteDb(name){
+    return new Promise((resolve) => {
+      try{
+        const req = indexedDB.deleteDatabase(name);
+        req.onsuccess = () => resolve(true);
+        req.onerror = () => resolve(false);
+        req.onblocked = () => resolve(false);
+      }catch(_){ resolve(false); }
+    });
+  }
+  function assert(cond, msg){
+    if(!cond) throw new Error(msg || 'Assertion failed');
+  }
+  function addDaysSimple(iso, delta){
+    const p = iso.split('-').map(Number);
+    const dt = new Date(Date.UTC(p[0], p[1] - 1, p[2] + delta));
+    return dt.toISOString().slice(0, 10);
+  }
+  function makeSyntheticLegacyState(count, baseDate){
+    const bd = baseDate || '2026-04-15';
+    const tasks = [];
+    for(let i=0;i<count;i++){
+      const d = addDaysSimple(bd, (i % 15) - 2);
+      tasks.push({
+        id: 'syn-t-' + i,
+        title: 'Sentetik Görev #' + (i + 1),
+        date: d,
+        done: (i % 4 === 0),
+        tag: (i % 2 === 0) ? 'tyt' : 'ayt',
+        dur: 25
+      });
+    }
+    return {
+      planner: { tasks: tasks, books: [], routines: [], weekly: [], dailyFlow: [] },
+      play: {
+        hearts: { [bd]: 3 },
+        xp: 120,
+        streak: 4,
+        badges: ['first_bloom', 'week_streak'],
+        petals: ['rose_gold'],
+        skipped: {}
+      },
+      settings: { lang: 'tr', theme: 'rose' }
+    };
+  }
+
+  function renderRow(r){
+    const div = document.createElement('div');
+    div.className = 'row ' + (r.ok ? 'pass' : 'fail');
+    const left = document.createElement('div');
+    const nameEl = document.createElement('div');
+    nameEl.className = 'name';
+    nameEl.textContent = '[' + r.suite + '] ' + r.name;
+    const detailEl = document.createElement('div');
+    detailEl.className = 'detail';
+    detailEl.textContent = (r.detail || '') + ' (' + r.ms + ' ms)';
+    left.appendChild(nameEl);
+    left.appendChild(detailEl);
+    const pill = document.createElement('span');
+    pill.className = 'pill';
+    pill.textContent = r.ok ? 'PASS' : 'FAIL';
+    div.appendChild(left);
+    div.appendChild(pill);
+    $('resultsList').appendChild(div);
+  }
+
+  async function runCase(suite, name, fn, results){
+    const t0 = performance.now();
+    try{
+      const detail = await fn();
+      const rec = { suite, name, ok: true, ms: Math.round(performance.now() - t0), detail: detail || 'OK' };
+      results.push(rec);
+      renderRow(rec);
+      return rec;
+    }catch(e){
+      const rec = { suite, name, ok: false, ms: Math.round(performance.now() - t0), detail: (e && (e.code ? e.code + ': ' : '') + (e.message || String(e))) || 'FAIL' };
+      results.push(rec);
+      renderRow(rec);
+      return rec;
+    }
+  }
+
+  async function runAll(){
+    if(!window.FIYONK_BUILD_META || (window.FIYONK_BUILD_META.channel !== 'rc-preview' && window.FIYONK_BUILD_META.channel !== 'alpha-preview')){
+      $('statusLine').textContent = 'Bu test merkezi yalnızca rc-preview / alpha-preview kanalında çalışır.';
+      return;
+    }
+    $('btnRunAll').disabled = true;
+    $('resultsList').innerHTML = '';
+    $('statusLine').textContent = 'Testler çalışıyor...';
+    const results = [];
+    const timings = { write397Ms: null, write5000Ms: null };
+    let idb = null, migIdb = null, backupStore = null;
+    let fatalError = null;
+    try {
+
+    const IDB = window.GardenTaskStoreIDB;
+    const Runner = window.GardenTaskShadowRunner;
+    const Flags = window.GardenDataArchFlags;
+    const Occ = window.GardenOccurrenceEngine;
+    const Backup = window.GardenBackupEngine;
+    const Mig = window.GardenMigrationEngine;
+    const CloudConflict = window.GardenCloudConflictEngine;
+
+    // --- SUITE 1: IndexedDB & WebKit Dayanıklılık ---
+    const mainDb = tempDbName('idb-main');
+    idb = IDB.createWrapper({ dbName: mainDb });
+
+    await runCase('IDB', '01_schema_stores_and_indexes', async () => {
+      const db = await idb.open();
+      const expected = ['meta', 'plans', 'items', 'dayViews', 'rewardLedger', 'reports'];
+      for(const sn of expected) assert(db.objectStoreNames.contains(sn), 'Missing store ' + sn);
+      return '6 canonical stores verified';
+    }, results);
+
+    await runCase('IDB', '02_unique_occurrenceKey_constraint', async () => {
+      await idb.replaceStagingAtomic({
+        schemaVersion: 1,
+        plans: [],
+        items: [{ id: 'it-1', title: 'A', date: '2026-04-15', occurrenceId: 'dup-occ-key', status: 'todo' }],
+        dayViews: []
+      }, { sourceHash: 'rc-u1' });
+      let caught = null;
+      try{
+        await idb.replaceStagingAtomic({
+          schemaVersion: 1,
+          plans: [],
+          items: [
+            { id: 'it-2', title: 'B', date: '2026-04-15', occurrenceId: 'dup-occ-key', status: 'todo' },
+            { id: 'it-3', title: 'C', date: '2026-04-15', occurrenceId: 'dup-occ-key', status: 'todo' }
+          ],
+          dayViews: []
+        }, { sourceHash: 'rc-u2' });
+      }catch(e){ caught = e; }
+      assert(caught && caught.code === 'DUPLICATE_OCCURRENCE_ID_UNRESOLVED', 'Expected DUPLICATE_OCCURRENCE_ID_UNRESOLVED, got ' + (caught && caught.code));
+      const kept = await idb.getAllItems();
+      assert(kept.length === 1 && kept[0].id === 'it-1', 'Previous snapshot not preserved after constraint error');
+      return 'DUPLICATE_OCCURRENCE_ID_UNRESOLVED preserved prior data';
+    }, results);
+
+    await runCase('IDB', '03_tx_abort_preserves_previous_data', async () => {
+      const seed = [];
+      for(let i=0;i<10;i++) seed.push({ id: 'keep-' + i, title: 'Keep ' + i, date: '2026-04-15', occurrenceKey: 'keep-occ-' + i, status: 'todo' });
+      await idb.replaceStagingAtomic({ schemaVersion: 1, plans: [], items: seed, dayViews: [] }, { sourceHash: 'rc-abort-seed' });
+      const db = await idb.open();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(['items'], 'readwrite');
+        tx.onabort = () => resolve(true);
+        tx.oncomplete = () => reject(new Error('Transaction should have aborted'));
+        tx.objectStore('items').put({ id: 'should-abort', title: 'Abort', date: '2026-04-15', occurrenceKey: 'abort-occ', status: 'todo' });
+        tx.abort();
+      });
+      const kept = await idb.getAllItems();
+      assert(kept.length === 10, 'Expected 10 kept items, got ' + kept.length);
+      return 'TX_ABORTED preserved all 10 records';
+    }, results);
+
+    await runCase('IDB', '04_perf_397_and_5000_atomic_writes', async () => {
+      const items397 = [];
+      for(let i=0;i<397;i++) items397.push({ id: 'p397-' + i, title: 'T' + i, date: '2026-04-15', occurrenceKey: 'p397-occ-' + i, status: 'todo' });
+      const t1 = performance.now();
+      await idb.replaceStagingAtomic({ schemaVersion: 1, plans: [], items: items397, dayViews: [] }, { sourceHash: 'rc-397' });
+      timings.write397Ms = Math.round(performance.now() - t1);
+
+      const items5000 = [];
+      for(let i=0;i<5000;i++) items5000.push({ id: 'p5k-' + i, title: 'T' + i, date: '2026-04-15', occurrenceKey: 'p5k-occ-' + i, status: 'todo' });
+      const t2 = performance.now();
+      await idb.replaceStagingAtomic({ schemaVersion: 1, plans: [], items: items5000, dayViews: [] }, { sourceHash: 'rc-5000' });
+      timings.write5000Ms = Math.round(performance.now() - t2);
+
+      const all5k = await idb.getAllItems();
+      assert(all5k.length === 5000, 'Expected 5000 items');
+      $('kpi397').textContent = timings.write397Ms + ' ms';
+      $('kpi5000').textContent = timings.write5000Ms + ' ms';
+      return '397=' + timings.write397Ms + 'ms, 5000=' + timings.write5000Ms + 'ms';
+    }, results);
+
+    // --- SUITE 2: Shadow Runner, Locking & İzolasyon ---
+    await runCase('ISO', '05_flags_all_off_by_default', async () => {
+      Flags.resetAllFlags();
+      const f = Flags.getFlags();
+      for(const k of Object.keys(Flags.DEFAULT_FLAGS)) assert(f[k] === false, 'Flag ' + k + ' must be false by default');
+      assert(f._locks.productionDeployAllowed === false && f._locks.autoCutoverAllowed === false && f._locks.cloudWritesBlocked === true, 'Safety locks invalid');
+      assert(Runner.isEnabled() === false, 'ShadowRunner must be disabled by default');
+      return Object.keys(Flags.DEFAULT_FLAGS).length + ' Paket A flags + ShadowRunner verified OFF';
+    }, results);
+
+    await runCase('ISO', '06_atomic_lease_and_fencing', async () => {
+      const l1 = await idb.acquireLeaseAtomic({ tabId: 'tab-A', runId: 'run-1', ttlMs: 15000 });
+      assert(l1.acquired === true && l1.fenceToken >= 1, 'First lease should succeed');
+      const l2 = await idb.acquireLeaseAtomic({ tabId: 'tab-A', runId: 'run-2', ttlMs: 15000 });
+      assert(l2.acquired === false, 'Same tabId / different runId must be rejected');
+      const l3 = await idb.acquireLeaseAtomic({ tabId: 'tab-B', runId: 'run-3', ttlMs: 15000 });
+      assert(l3.acquired === false, 'Other tabId must be rejected while lease active');
+      await idb.releaseLeaseAtomic({ tabId: 'tab-A', runId: 'run-1', fenceToken: l1.fenceToken });
+      const l4 = await idb.acquireLeaseAtomic({ tabId: 'tab-B', runId: 'run-3', ttlMs: 15000 });
+      assert(l4.acquired === true && l4.fenceToken > l1.fenceToken, 'Monotonic fenceToken did not advance');
+      await idb.releaseLeaseAtomic({ tabId: 'tab-B', runId: 'run-3', fenceToken: l4.fenceToken });
+      return 'fenceToken ' + l1.fenceToken + ' → ' + l4.fenceToken + ' monotonic';
+    }, results);
+
+    await runCase('ISO', '07_cloud_writes_blocked_in_rc', async () => {
+      assert(window.GardenCloud && window.GardenCloud.isAlphaWriteBlocked(), 'GardenCloud must block writes in rc-preview');
+      let blocked = false;
+      try{
+        const res = await window.GardenCloud.pushState({ test: true });
+        if(res && res.ok === false) blocked = true;
+      }catch(e){
+        blocked = true;
+      }
+      assert(blocked === true, 'pushState was not blocked');
+      return 'Production Supabase writes blocked (403 ALPHA_CLOUD_WRITE_DISABLED)';
+    }, results);
+
+    // --- SUITE 3: Paket A Veri Mimarisi Uçtan Uca ---
+    await runCase('PKG-A', '08_45_day_rolling_window_and_recurrence', async () => {
+      const seedStore = {
+        schemaVersion: 1,
+        plans: [
+          { id: 'plan-daily', title: 'Günlük Paragraf', kind: 'routine', status: 'active', begin: '2026-04-01' },
+          { id: 'plan-paused', title: 'Duraklatılmış', kind: 'routine', status: 'paused', begin: '2026-04-01' },
+          { id: 'plan-tpl', title: 'Şablon', kind: 'weekly', status: 'active', generationMode: 'template_only' }
+        ],
+        items: [],
+        dayViews: []
+      };
+      const gen1 = Occ.generateRollingWindow(seedStore, { today: '2026-04-15', windowDays: 45 });
+      assert(gen1.generatedCount === 45, 'Expected 45 occurrences, got ' + gen1.generatedCount);
+      assert(gen1.skippedPausedOrArchived === 1 && gen1.skippedTemplateOnly === 1, 'Paused/template skip count mismatch');
+      assert(gen1.taskStoreData.items.every(it => it.date >= '2026-04-15'), 'Retroactive occurrence generated!');
+      const gen2 = Occ.generateRollingWindow(gen1.taskStoreData, { today: '2026-04-15', windowDays: 45 });
+      assert(gen2.generatedCount === 0 && gen2.totalItems === 45, 'Window generation not idempotent');
+      return '45 occurrences, 0 retroactive, paused/template skipped, idempotent';
+    }, results);
+
+    await runCase('PKG-A', '09_hybrid_reward_ledger_integrity', async () => {
+      let st = { dailyHearts: {}, taskXp: 0, bonusXp: 20, permanentUnlocks: [], ledgerByGrantKey: {} };
+      const r1 = Occ.applyHybridRewardTransition(st, { taskId: 'rw-1', occurrenceId: 'rw-occ-1', localDateKey: '2026-04-15', nextStatus: 'done', permanentUnlockKeys: ['badge:first_bloom'] });
+      assert(r1.heartDelta === 1 && r1.xpDelta === 10 && r1.state.dailyHearts['2026-04-15'] === 1 && r1.state.taskXp === 10, 'todo→done should yield +1/+10');
+      st = r1.state;
+      const rDup = Occ.applyHybridRewardTransition(st, { taskId: 'rw-1', occurrenceId: 'rw-occ-1', localDateKey: '2026-04-15', nextStatus: 'done' });
+      assert(rDup.heartDelta === 0 && rDup.xpDelta === 0 && rDup.idempotentNoOp === true, 'Duplicate done must be no-op');
+      st = rDup.state;
+      const r2 = Occ.applyHybridRewardTransition(st, { taskId: 'rw-1', occurrenceId: 'rw-occ-1', localDateKey: '2026-04-15', nextStatus: 'todo' });
+      assert(r2.heartDelta === -1 && r2.xpDelta === -10 && r2.state.dailyHearts['2026-04-15'] === 0 && r2.state.taskXp === 0, 'done→todo should yield -1/-10');
+      assert(r2.state.permanentUnlocks.includes('badge:first_bloom'), 'Permanent unlock must NEVER be revoked!');
+      return 'todo→done (+1/+10), done→todo (-1/-10), permanent unlock preserved';
+    }, results);
+
+    const backupDbName = tempDbName('backup');
+    const migDbName = tempDbName('mig');
+    migIdb = IDB.createWrapper({ dbName: migDbName });
+    const backupStore = Backup.createBackupStore({ dbName: backupDbName });
+    const legacyState = makeSyntheticLegacyState(40, '2026-04-15');
+    let memPointer = null;
+    const pointerStore = { get: () => memPointer, set: (v) => { memPointer = v; } };
+
+    await runCase('PKG-A', '10_backup_idb_snapshot_sha256_and_unified_restore', async () => {
+      const snapRes = await backupStore.createPreMigrationSnapshot({
+        accountId: 'acc-test-1',
+        deviceId: 'dev-browser-1',
+        rawState: legacyState,
+        reason: 'rc_test_center'
+      });
+      assert(snapRes.verified === true && snapRes.sourceHash && snapRes.sourceHash.length === 64, 'Pre-migration snapshot verification failed');
+      const vCheck = await backupStore.verifySnapshotIntegrity(snapRes.snapshotId);
+      assert(vCheck.valid === true, 'Snapshot integrity re-check failed');
+
+      const bundle = Backup.exportUnifiedBackupBundle({
+        accountId: 'acc-test-1',
+        deviceId: 'dev-browser-1',
+        rawState: legacyState,
+        taskStoreData: { schemaVersion: 1, plans: [], items: [], dayViews: [] },
+        rewardLedger: []
+      });
+      assert(bundle.checksum && bundle.checksum.length === 64, 'Unified backup missing checksum');
+      const tampered = JSON.parse(JSON.stringify(bundle));
+      tampered.payload.legacyState.play.xp = 999999;
+      const tamperRes = Backup.validateAndRestoreBundle(tampered);
+      assert(tamperRes.ok === false && tamperRes.errorCode === 'BACKUP_CHECKSUM_MISMATCH', 'Tampered backup was not rejected');
+      const validRes = Backup.validateAndRestoreBundle(bundle);
+      assert(validRes.ok === true && validRes.legacyState.planner.tasks.length === 40, 'Valid unified backup failed restore');
+      return 'Snapshot SHA-256 read-back + tamper rejection verified';
+    }, results);
+
+    await runCase('PKG-A', '11_migration_crash_recovery_and_2phase_cutover', async () => {
+      // Simulated crash mid-migration
+      let crashErr = null;
+      try{
+        await Mig.runControlledMigration({
+          rawState: legacyState,
+          stagingIdb: migIdb,
+          backupStore,
+          pointerStore,
+          allowInTest: true,
+          commitPointer: true,
+          _simulateCrashAfterSnapshot: true
+        });
+      }catch(e){ crashErr = e; }
+      assert(crashErr && crashErr.code === 'SIMULATED_INTERRUPTION', 'Expected simulated crash');
+      const engAfterCrash = await Mig.resolveStartupEngine({ stagingIdb: migIdb, pointerStore });
+      assert(engAfterCrash.engine === 'legacy', 'Engine must stay legacy after crash');
+
+      // Recovery & 2-phase commit
+      const res1 = await Mig.runControlledMigration({
+        rawState: legacyState,
+        stagingIdb: migIdb,
+        backupStore,
+        pointerStore,
+        allowInTest: true,
+        commitPointer: true
+      });
+      assert(res1.ok === true && res1.state === 'committed' && res1.recoveredFromInterruption === true && res1.pointerCommitted === true, '2-phase cutover failed');
+      const startupOk = await Mig.resolveStartupEngine({ stagingIdb: migIdb, pointerStore });
+      assert(startupOk.engine === 'taskstore' && startupOk.reason === 'VERIFIED_COMMIT_MATCH', 'Startup verification failed');
+      return 'Crash safe + recovery + 2-phase commit + startup check';
+    }, results);
+
+    await runCase('PKG-A', '12_dual_read_write_audit_repair_and_rollback', async () => {
+      const dr = await Mig.dualReadDay('2026-04-15', legacyState, migIdb);
+      assert(dr.authoritativeSource === 'legacy' && dr.parityPassed === true, 'Dual-read parity failed');
+
+      const dw = await Mig.dualWriteMutation(
+        () => ({ legacySaved: true }),
+        () => { throw new Error('Simulated IDB failure'); }
+      );
+      assert(dw.legacyCommitted === true && dw.shadowCommitted === false && dw.needsRepair === true, 'Dual-write shadow failure should not block legacy');
+
+      // Inject orphan item into staging IDB to test audit + deterministic auto-repair
+      await migIdb.putItem({ id: 'corrupt-orphan-1', title: 'Orphan', date: '2026-04-15', occurrenceKey: 'corrupt-occ-1', status: 'todo' });
+      const audit1 = await Mig.auditAndRepairConsistency({ rawState: legacyState, stagingIdb: migIdb, backupStore, autoRepair: true });
+      assert(audit1.consistent === false && audit1.repaired === true && audit1.recoverySnapshotId, 'Auto-repair failed');
+      const audit2 = await Mig.auditAndRepairConsistency({ rawState: legacyState, stagingIdb: migIdb, backupStore, autoRepair: false });
+      assert(audit2.consistent === true, 'Still inconsistent after auto-repair');
+
+      const rb = await Mig.emergencyRollback({ stagingIdb: migIdb, backupStore, pointerStore, restoreLegacySnapshot: true });
+      assert(rb.ok === true && rb.engine === 'legacy' && rb.snapshotVerified === true && rb.restoredRawState, 'Emergency rollback failed');
+      const engAfterRb = await Mig.resolveStartupEngine({ stagingIdb: migIdb, pointerStore });
+      assert(engAfterRb.engine === 'legacy', 'Engine did not revert to legacy');
+      return 'Dual-read/write + audit/auto-repair + emergency rollback verified';
+    }, results);
+
+    await runCase('PKG-A', '13_account_isolation_and_lossless_cloud_conflict', async () => {
+      const k1 = CloudConflict.makeScopedStorageKey('acc-A', 'dev-1', 'prefs');
+      const k2 = CloudConflict.makeScopedStorageKey('acc-B', 'dev-1', 'prefs');
+      assert(k1 !== k2 && k1.includes('acc-A') && k2.includes('acc-B'), 'Account scoping collision');
+
+      const merged = CloudConflict.resolveSyncConflict(
+        {
+          items: [
+            { id: 't1', title: 'Local Edit', date: '2026-04-15', status: 'done', updatedAt: '2026-04-15T10:05:00Z' },
+            { id: 't-local-only', title: 'Local Only', date: '2026-04-15', status: 'todo', updatedAt: '2026-04-15T10:00:00Z' }
+          ],
+          permanentUnlocks: ['badge_a']
+        },
+        {
+          items: [
+            { id: 't1', title: 'Remote Older', date: '2026-04-15', status: 'todo', updatedAt: '2026-04-15T10:01:00Z' },
+            { id: 't-remote-only', title: 'Remote Only', date: '2026-04-15', status: 'todo', updatedAt: '2026-04-15T10:02:00Z' }
+          ],
+          permanentUnlocks: ['badge_b']
+        }
+      );
+      assert(merged.resolution === 'MERGED' && merged.merged.items.length === 3, 'Lossless merge dropped an item');
+      assert(merged.merged.items.find(x => x.id === 't1').status === 'done', 'Newer local status should win');
+      assert(merged.merged.permanentUnlocks.length === 2, 'Permanent unlocks union failed');
+      return '3 items merged losslessly, 2 permanent unlocks unioned';
+    }, results);
+
+    // --- SUITE 4: Paket B (Veri Mimarisi Tamamlama + Uygulama Entegrasyonu + UX) ---
+    await runCase('PKG-B', '14_rollback_preserves_post_migration_changes', async () => {
+      const rbDb = IDB.createWrapper({ dbName: tempDbName('rb-preserve') });
+      const rbBak = Backup.createBackupStore({ dbName: tempDbName('rb-bak') });
+      let ptr = null;
+      const ptrStore = { get: () => ptr, set: (v) => { ptr = v; } };
+      const baseState = makeSyntheticLegacyState(10, '2026-04-15');
+      const mRes = await Mig.runControlledMigration({ rawState: baseState, stagingIdb: rbDb, backupStore: rbBak, pointerStore: ptrStore, allowInTest: true, commitPointer: true });
+      assert(mRes.ok && mRes.state === 'committed', 'Cutover failed');
+      // Simulate post-migration task addition & completion
+      await rbDb.putItem({ id: 'post-mig-new-1', title: 'Migrasyon Sonrası Görev', date: '2026-04-15', status: 'done', sourceKind: 'taskstore_post_cutover', postMigrationModified: true });
+      const rb = await Mig.emergencyRollback({ stagingIdb: rbDb, backupStore: rbBak, pointerStore: ptrStore });
+      await rbDb.close();
+      await rbBak.close();
+      assert(rb.ok && rb.snapshotVerified && rb.postMigrationChangesPreservedCount >= 1, 'Post-migration change not preserved on rollback');
+      assert(rb.restoredRawState.planner.tasks.some(t => t.id === 'post-mig-new-1' && t.done === true), 'Restored legacy state missing post-migration task');
+      return 'Rollback preserved ' + rb.postMigrationChangesPreservedCount + ' post-migration change(s)';
+    }, results);
+
+    await runCase('PKG-B', '15_recovery_snapshot_full_restore_and_db_contract', async () => {
+      assert(Backup.BACKUP_DB_NAME === 'fiyonk-rc-migration-backups-v1', 'Backup DB name contract mismatch: ' + Backup.BACKUP_DB_NAME);
+      const recSnap = await backupStore.createRecoverySnapshot({
+        reason: 'paket_b_full_restore_test',
+        rawState: legacyState,
+        stagingSnapshot: { plans: [{ id: 'p1', title: 'P1' }], items: [{ id: 'i1', title: 'I1', status: 'todo' }], dayViews: [], rewardLedger: [], meta: {} }
+      });
+      assert(recSnap.verified === true && recSnap.recordCounts.items === 1, 'Recovery snapshot not verified');
+      const restored = await backupStore.restoreFromRecoverySnapshot(recSnap.snapshotId);
+      assert(restored.ok === true && restored.stagingSnapshot.items.length === 1 && restored.rawState.planner.tasks.length === 40, 'Full recovery restore failed');
+      return 'Full restorable recovery snapshot + unified Backup DB contract verified';
+    }, results);
+
+    await runCase('PKG-B', '16_cloud_conflict_tombstones_revisions_and_collections', async () => {
+      const merged = CloudConflict.resolveSyncConflict(
+        {
+          revision: 3,
+          items: [
+            { id: 'del-wins', title: 'Old', status: 'todo', revision: 1, updatedAt: '2026-04-15T09:00:00Z' },
+            { id: 'resurrect-me', title: 'Edited Newer', status: 'done', revision: 4, updatedAt: '2026-04-15T12:00:00Z' }
+          ],
+          tombstones: { 'resurrect-me': { deletedAt: '2026-04-15T10:00:00Z', revision: 2 } },
+          cards: [{ id: 'c1', q: 'Local Q', revision: 2 }],
+          mistakes: [{ id: 'm1', note: 'Mistake 1', revision: 1 }],
+          permanentUnlocks: ['bow:pink']
+        },
+        {
+          revision: 3,
+          items: [
+            { id: 'del-wins', title: 'Old', status: 'todo', revision: 1, updatedAt: '2026-04-15T09:00:00Z' }
+          ],
+          tombstones: { 'del-wins': { deletedAt: '2026-04-15T11:00:00Z', revision: 3 } },
+          cards: [{ id: 'c2', q: 'Remote Q', revision: 1 }],
+          notes: [{ id: 'n1', text: 'Note 1', revision: 1 }],
+          permanentUnlocks: ['badge:streak']
+        }
+      );
+      assert(!merged.merged.items.some(x => x.id === 'del-wins'), 'Tombstone delete did not win');
+      assert(merged.merged.items.some(x => x.id === 'resurrect-me' && x.status === 'done'), 'Higher-revision edit did not resurrect');
+      assert(merged.merged.cards.length === 2 && merged.merged.mistakes.length === 1 && merged.merged.notes.length === 1, 'Secondary collections not merged');
+      assert(merged.merged.permanentUnlocks.length === 2, 'Permanent unlocks lost');
+      return 'Tombstone delete + higher-rev resurrection + all collections merged';
+    }, results);
+
+    await runCase('PKG-B', '17_deep_dual_read_field_and_reward_parity', async () => {
+      const drDb = IDB.createWrapper({ dbName: tempDbName('deep-dr') });
+      const drBak = Backup.createBackupStore({ dbName: tempDbName('deep-dr-bak') });
+      let ptr = null;
+      const ptrStore = { get: () => ptr, set: (v) => { ptr = v; } };
+      const st = makeSyntheticLegacyState(6, '2026-04-15');
+      await Mig.runControlledMigration({ rawState: st, stagingIdb: drDb, backupStore: drBak, pointerStore: ptrStore, allowInTest: true, commitPointer: false });
+      const okDr = await Mig.dualReadDay('2026-04-15', st, drDb);
+      assert(okDr.parityPassed === true && okDr.rewardParityOk === true && okDr.fieldMismatches.length === 0, 'Clean dual-read should pass');
+      // Mutate title in IDB to verify deep field mismatch detection
+      const dayItems = await drDb.getTasksByDate('2026-04-15');
+      if(dayItems.length){
+        const tampered = Object.assign({}, dayItems[0], { title: 'TAMPERED_TITLE' });
+        await drDb.putItem(tampered);
+        const badDr = await Mig.dualReadDay('2026-04-15', st, drDb);
+        assert(badDr.parityPassed === false && badDr.fieldMismatches.some(m => m.field === 'title'), 'Deep dual-read missed title mismatch');
+      }
+      await drDb.close();
+      await drBak.close();
+      return 'Deep ID/title/date/status/reward dual-read parity verified';
+    }, results);
+
+    await runCase('PKG-B', '18_app_bridge_day_states_redistribute_undo_and_paket_c', async () => {
+      const Bridge = window.GardenAppDataBridge;
+      assert(Bridge && typeof Bridge.getUnifiedDaySummary === 'function', 'GardenAppDataBridge missing');
+      const emptySum = Bridge.getUnifiedDaySummary('2026-04-15', { planner: { tasks: [] }, play: {} });
+      assert(emptySum.dayState === 'empty', 'Expected empty state');
+      const busyTasks = [];
+      for(let i=0;i<7;i++) busyTasks.push({ id: 'b-' + i, title: 'Görev ' + i, date: '2026-04-15', done: false, dur: 15 + i * 5 });
+      const busyState = { planner: { tasks: busyTasks }, play: { capsule: { saved: true }, greenhouse: { level: 2 } } };
+      const busySum = Bridge.getUnifiedDaySummary('2026-04-15', busyState);
+      assert(busySum.dayState === 'busy', 'Expected busy state');
+      const lowSum = Bridge.getUnifiedDaySummary('2026-04-15', busyState, { lowEnergy: true });
+      assert(lowSum.dayState === 'low-energy' && lowSum.nextMeaningfulTask.id === 'b-0', 'Low energy should pick shortest task');
+      const redist = Bridge.redistributeExcessTasks(busyState, '2026-04-15', 4);
+      assert(redist.ok && redist.movedCount === 3, 'Expected 3 excess tasks moved');
+      assert(redist.state.play.capsule.saved === true && redist.state.play.greenhouse.level === 2, 'Frozen feature data was modified!');
+      const undone = Bridge.undoLastAction(redist.state);
+      assert(undone.ok && undone.state.planner.tasks.filter(t => t.date === '2026-04-15').length === 7, 'Operation-based Undo did not restore original 7 tasks');
+      const steps = Bridge.splitTaskIntoMicroSteps('TYT Paragraf 20 soru');
+      assert(steps.length === 3, 'Micro-step split must return 3 steps');
+      const fHist = Bridge.recordTaskFocusSession(busyState, { taskId: 'b-0', date: '2026-04-15', minutes: 15, completed: true });
+      assert(fHist.ok && fHist.state.play.taskFocusHistory['b-0'].length === 1, 'Focus history not recorded');
+      const ext = Bridge.registerExtension('paketC-probe', { onStateSaved() {} });
+      assert(ext.registered === true, 'v0.39.0 Final RC extension registration failed');
+      return '4 day states + redistribute/Undo + focus history + 3-step split + v0.39.0 Final RC hooks OK';
+    }, results);
+
+    // --- SUITE 5: v0.39.0 Final RC (İşlem Bazlı Undo, Tam Rollback, Zaman Algısı, Adaptif Kapasite & Analiz) ---
+    await runCase('PKG-C', '19_operation_based_undo_preserves_unrelated_edits', async () => {
+      const Bridge = window.GardenAppDataBridge;
+      const tasks = [];
+      for(let i=0;i<6;i++) tasks.push({ id: 'u-' + i, title: 'Görev ' + i, date: '2026-04-15', done: false, dur: 20 });
+      const st = { planner: { tasks }, play: {} };
+      const r = Bridge.redistributeExcessTasks(st, '2026-04-15', 4);
+      assert(r.movedCount === 2, 'Expected 2 tasks moved');
+      // Now make an UNRELATED edit to task u-0 AFTER redistribution
+      st.planner.tasks[0].title = 'İlgisiz Sonraki Düzenleme';
+      st.planner.tasks[0].done = true;
+      const u = Bridge.undoLastAction(st);
+      assert(u.ok === true && st.planner.tasks.filter(t => t.date === '2026-04-15').length === 6, 'Dates not reverted');
+      assert(st.planner.tasks[0].title === 'İlgisiz Sonraki Düzenleme' && st.planner.tasks[0].done === true, 'Unrelated later edit was clobbered by Undo!');
+      return 'Operation-based Undo reverted 2 moves while preserving unrelated later edit';
+    }, results);
+
+    await runCase('PKG-C', '20_rollback_preserves_deletions_durations_rewards_collections', async () => {
+      const rbDb = IDB.createWrapper({ dbName: tempDbName('rb-c-full') });
+      const rbBak = Backup.createBackupStore({ dbName: tempDbName('rb-c-bak') });
+      let ptr = null;
+      const ptrStore = { get: () => ptr, set: (v) => { ptr = v; } };
+      const st = makeSyntheticLegacyState(5, '2026-04-15');
+      await Mig.runControlledMigration({ rawState: st, stagingIdb: rbDb, backupStore: rbBak, pointerStore: ptrStore, allowInTest: true, commitPointer: true });
+      // Edit duration on syn-t-0, mark syn-t-1 deleted via tombstone, pass updated rewardBalance & cards collection
+      await rbDb.putItem({ id: 'syn-t-0', title: 'Süresi Güncel Görev', date: '2026-04-15', status: 'done', durationMin: 45, postMigrationModified: true });
+      const rb = await Mig.emergencyRollback({
+        stagingIdb: rbDb,
+        backupStore: rbBak,
+        pointerStore: ptrStore,
+        tombstones: { 'syn-t-1': { deletedAt: '2026-04-15T14:00:00Z', revision: 2 } },
+        rewardBalance: { xp: 240, hearts: { '2026-04-15': 4 } },
+        currentCollections: { cards: [{ id: 'card-after-1', q: 'Yeni Kart', a: 'Cevap' }] }
+      });
+      await rbDb.close();
+      await rbBak.close();
+      assert(rb.ok && rb.preservedDeletionIds.includes('syn-t-1'), 'Post-migration deletion not preserved');
+      assert(!rb.restoredRawState.planner.tasks.some(t => t.id === 'syn-t-1'), 'Deleted task reappeared');
+      const t0 = rb.restoredRawState.planner.tasks.find(t => t.id === 'syn-t-0');
+      assert(t0 && t0.dur === 45 && t0.done === true, 'Updated duration/status not preserved');
+      assert(rb.restoredRawState.play.xp === 240 && rb.restoredRawState.tools.cards.length === 1, 'Reward balance or cards collection lost');
+      return 'Rollback preserved deletion, 45m duration, 240 XP & cards collection';
+    }, results);
+
+    await runCase('PKG-C', '21_time_perception_calibration_and_uncertainty', async () => {
+      const ADHD = window.GardenAdaptiveADHD;
+      const st = { play: {} };
+      // Before 3 sessions: must explicitly report uncertainty
+      const c0 = ADHD.getCalibrationModel(st, { subject: 'matematik' });
+      assert(c0.confident === false && c0.uncertaintyNote, 'Must report uncertainty with 0 samples');
+      // Run Start -> Pause -> Resume -> Finish lifecycle 3 times (estimated 20m, actual 30m)
+      for(let i=0;i<3;i++){
+        const t0 = 1700000000000 + i * 3600000;
+        ADHD.startFocusSession(st, { taskId: 'cal-' + i, title: 'Matematik', subject: 'matematik', taskType: 'test', estimatedMin: 20, nowMs: t0 });
+        ADHD.pauseFocusSession(st, { nowMs: t0 + 10 * 60000, isBreak: false, isInterruption: true });
+        ADHD.resumeFocusSession(st, { nowMs: t0 + 15 * 60000 });
+        const fin = ADHD.finishFocusSession(st, { nowMs: t0 + 35 * 60000 });
+        assert(fin.ok && fin.record.actualActiveMin === 30 && fin.record.pausedMin === 5 && fin.record.interruptionCount === 1, 'Active vs paused tracking failed');
+      }
+      const c3 = ADHD.getCalibrationModel(st, { subject: 'matematik' });
+      assert(c3.confident === true && c3.multiplier > 1.2, 'Personal calibration model did not update: ' + JSON.stringify(c3));
+      return '3 sessions calibrated (multiplier=' + c3.multiplier + ', paused/interruption separated)';
+    }, results);
+
+    await runCase('PKG-C', '22_adaptive_capacity_visual_timeline_and_hyperfocus', async () => {
+      const ADHD = window.GardenAdaptiveADHD;
+      const st = { play: {} };
+      const tasks = [
+        { id: 'c1', title: 'Paragraf', dur: 40, status: 'todo' },
+        { id: 'c2', title: 'Fizik', dur: 50, status: 'todo' },
+        { id: 'c3', title: 'Kimya', dur: 45, status: 'todo' }
+      ];
+      const cap = ADHD.computeDailyCapacity(st, { tasks, availableMinutes: 90, energy: 'medium' });
+      assert(cap.overplanned === true && cap.requiresUserApprovalToReschedule === true, 'Overplanning warning or approval guard missing');
+      const tl = ADHD.computeVisualTimeline(st, { tasks, nowMin: 18 * 60, sleepMin: 23 * 60, date: '2026-04-15' });
+      assert(tl.currentTask.id === 'c1' && tl.nextActivity.id === 'c2' && /^\d{2}:\d{2}$/.test(tl.estimatedFinishTime), 'Visual timeline incomplete');
+      const hfOn = ADHD.checkHyperfocusAlert(st, 50);
+      assert(hfOn.shouldAlert === true, 'Hyperfocus alert should trigger at 50m');
+      ADHD.setNotificationPrefs(st, { quietMode: true });
+      const hfQuiet = ADHD.checkHyperfocusAlert(st, 50);
+      assert(hfQuiet.shouldAlert === false, 'Quiet mode did not suppress hyperfocus alert');
+      return 'Overplan warning + visual timeline (' + tl.estimatedFinishTime + ') + hyperfocus/quiet mode OK';
+    }, results);
+
+    await runCase('PKG-C', '23_low_energy_guilt_free_and_personal_analytics', async () => {
+      const ADHD = window.GardenAdaptiveADHD;
+      const tasks = [
+        { id: 'le1', title: 'Kısa Tekrar', dur: 10, status: 'todo' },
+        { id: 'le2', title: 'Orta Test', dur: 25, status: 'todo' },
+        { id: 'le3', title: 'Uzun Deneme', dur: 90, status: 'todo' }
+      ];
+      const le = ADHD.buildLowEnergyPlan(tasks, { maxVisible: 2 });
+      assert(le.suggested.length === 2 && le.hiddenTemporarily.length === 1 && le.planMutated === false && le.heartPenalty === 0 && le.xpPenalty === 0, 'Low energy mode violated guilt-free/non-mutating invariant');
+      const st = { play: {} };
+      const a0 = ADHD.computePersonalAnalytics(st);
+      assert(a0.sufficientData === false && a0.uncertaintyNote && a0.weeklyExercises.length >= 2, 'Analytics must flag insufficient data');
+      return 'Low-energy non-mutating + 0 heart/XP penalty + honest analytics guard OK';
+    }, results);
+
+    // Reload-Reopen check if pending
+    const pendingReload = localStorage.getItem(RELOAD_KEY);
+    if(pendingReload){
+      await runCase('PERSIST', '14_reload_reopen_durability', async () => {
+        const reopenIdb = IDB.createWrapper({ dbName: pendingReload });
+        const items = await reopenIdb.getAllItems();
+        await reopenIdb.close();
+        assert(items.length === 3 && items.some(x => x.id === 'reload-1'), 'Reloaded DB missing expected records');
+        localStorage.removeItem(RELOAD_KEY);
+        createdDbs.add(pendingReload);
+        return 'Reload-reopen verified 3 persisted records';
+      }, results);
+    }
+
+
+    // 24. v0.39.0 Final RC: TR 24h formatting & Visual Regression Guard
+    await runCase('PKG-D', '24_pkgd_tr24h_and_visual_contract', async () => {
+      const Y = window.GardenYKSEngine;
+      if(!Y) throw new Error('GardenYKSEngine missing');
+      const dStr = Y.formatDateTR('2026-12-21', { withYear: true, withWeekday: true });
+      if(!dStr.includes('Aralık') || !dStr.includes('2026')) throw new Error('Bad TR date: ' + dStr);
+      const tStr = Y.formatTime24h(new Date(2026, 11, 21, 15, 7, 0), 'tr');
+      if(tStr !== '15:07') throw new Error('Expected 15:07, got ' + tStr);
+      return 'TR 24h=' + tStr + ', date=' + dStr;
+    }, results);
+
+    // 25. v0.39.0 Final RC: YKS Resource Management — Future-Only Replan Preserves Completed Past Tasks
+    await runCase('PKG-D', '25_pkgd_yks_resource_future_only_replan', async () => {
+      const Y = window.GardenYKSEngine;
+      const st = {
+        planner: {
+          tasks: [
+            { id: 'past-done-1', resourceId: 'res-mat', date: '2026-04-10', title: 'TYT Mat 1-20', done: true, status: 'done' },
+            { id: 'future-old-1', resourceId: 'res-mat', date: '2026-04-20', title: 'TYT Mat 21-40', done: false, status: 'todo' },
+            { id: 'other-task', resourceId: 'other', date: '2026-04-20', title: 'Paragraf', done: false, status: 'todo' }
+          ]
+        },
+        play: {
+          yks: {
+            resources: [Y.normalizeResource({
+              id: 'res-mat', title: 'TYT Matematik Soru Bankası', examTrack: 'TYT', subject: 'Matematik',
+              resourceType: 'kitap', unit: 'sayfa', startNo: 1, endNo: 100, completedUnits: 20,
+              startDate: '2026-04-01', targetEndDate: '2026-04-25', studyDays: [1, 2, 3, 4, 5]
+            })]
+          }
+        }
+      };
+      const rep = Y.replanFutureTasksForResource(st, 'res-mat', 50, { todayIso: '2026-04-16' });
+      if(!rep.ok || rep.preservedCompletedCount !== 1) throw new Error('Completed past task not preserved');
+      if(!st.planner.tasks.some(t => t.id === 'past-done-1' && t.done)) throw new Error('past-done-1 mutated');
+      if(!st.planner.tasks.some(t => t.id === 'other-task')) throw new Error('other-task lost');
+      if(rep.remainingUnits !== 50 || rep.updatedFutureCount < 1) throw new Error('Future tasks not replanned');
+      return 'Preserved 1 completed past task, replanned ' + rep.updatedFutureCount + ' future tasks for 50 remaining pages';
+    }, results);
+
+    // 26. v0.39.0 Final RC: Smart Minute-Capacity Planning & Redistribution (NOT fixed 4-task cap)
+    await runCase('PKG-D', '26_pkgd_minute_capacity_smart_plan', async () => {
+      const Y = window.GardenYKSEngine;
+      const st = {
+        planner: {
+          tasks: [
+            { id: 'm1', date: '2026-04-16', title: 'Mat 1', durationMin: 60, status: 'todo', revision: 1 },
+            { id: 'm2', date: '2026-04-16', title: 'Mat 2', durationMin: 60, status: 'todo', revision: 1 },
+            { id: 'm3', date: '2026-04-16', title: 'Mat 3', durationMin: 60, status: 'todo', revision: 1 }
+          ]
+        },
+        play: { adhdModel: { sessions: [], recordedSessionIds: [] } }
+      };
+      // Only 3 tasks, but 3 * (60+7) = 201 min > 140 min capacity! Fixed 4-task cap would miss this!
+      const plan = Y.buildSmartDailyPlan(st, { dateIso: '2026-04-16', availableMinutes: 140, energy: 'medium' });
+      if(!plan.overloaded || plan.overflowTasks.length !== 1) throw new Error('Minute overload not detected: ' + JSON.stringify(plan));
+      if(plan.userApprovalOptions.length < 3) throw new Error('Missing explicit user approval options');
+      if(st.planner.tasks.filter(t => t.date === '2026-04-16').length !== 3) throw new Error('Plan mutated silently before approval');
+      const moved = Y.applyMinuteCapacityRedistribution(st, '2026-04-16', { availableMinutes: 140, energy: 'medium' });
+      if(moved.movedCount !== 1 || st.planner.tasks.filter(t => t.date === '2026-04-16').length !== 2) throw new Error('Minute redistribution failed');
+      return 'Detected 201>140 min overload on 3 tasks, moved 1 overflow task only after explicit call';
+    }, results);
+
+    // 27. v0.39.0 Final RC: Focus Session Single-Source Dedup, Reload Recovery & Incomplete Calibration Exclusion
+    await runCase('PKG-D', '27_pkgd_focus_session_single_source_dedup', async () => {
+      const A = window.GardenAdaptiveADHD;
+      const st = { play: {} };
+      const t0 = 1776000000000;
+      A.startFocusSession(st, { sessionId: 'ses-uniq-1', taskId: 'tk1', title: 'Geometri', subject: 'geometri', estimatedMin: 20, nowMs: t0 });
+      // Simulate reload 3 hours later (should cap background delta safely)
+      const rec = A.recoverHalfFinishedSession(st, { nowMs: t0 + 180 * 60000 });
+      if(!rec.recovered || !rec.wasCapped) throw new Error('Reload recovery did not cap unattended background time');
+      // Finish as stopped/incomplete -> must NOT affect calibration
+      const fStop = A.finishFocusSession(st, { sessionId: 'ses-uniq-1', nowMs: t0 + 181 * 60000, completed: false, completionReason: 'stopped' });
+      if(!fStop.ok || fStop.record.eligibleForCalibration !== false) throw new Error('Stopped session leaked into calibration');
+      // Duplicate finalize with same ID -> blocked!
+      const fDup = A.finishFocusSession(st, { sessionId: 'ses-uniq-1', nowMs: t0 + 182 * 60000, completed: true });
+      if(!fDup.duplicate || fDup.rewardGranted !== false) throw new Error('Duplicate finalize was not blocked');
+      const cal = A.getCalibrationModel(st, { subject: 'geometri' });
+      if(cal.sampleCount !== 0) throw new Error('Incomplete session polluted calibration sampleCount=' + cal.sampleCount);
+      return 'Dedup blocked duplicate record/reward, reload capped, incomplete excluded from calibration';
+    }, results);
+
+    // 28. v0.39.0 Final RC: Undo Strict expectedRevision Conflict Guard (Never Overwrites Later Edits to Same Task)
+    await runCase('PKG-D', '28_pkgd_undo_strict_revision_conflict_guard', async () => {
+      const B = window.GardenAppDataBridge;
+      const st = {
+        planner: {
+          tasks: [
+            { id: 'u1', date: '2026-04-16', title: 'Görev 1', status: 'todo', revision: 1 },
+            { id: 'u2', date: '2026-04-16', title: 'Görev 2', status: 'todo', revision: 1 },
+            { id: 'u3', date: '2026-04-16', title: 'Görev 3', status: 'todo', revision: 1 }
+          ]
+        }
+      };
+      // Move u2 & u3 to next day via redistribute (cap 1 -> u2, u3 move with revision 1 -> 2)
+      const r = B.redistributeExcessTasks(st, '2026-04-16', 1);
+      if(r.movedCount !== 2) throw new Error('Expected 2 moved tasks');
+      // User later manually edits u2 (bumps revision 2 -> 3 and changes date to 2026-04-22)
+      const u2 = st.planner.tasks.find(x => x.id === 'u2');
+      u2.date = '2026-04-22';
+      u2.revision = 3;
+      const u = B.undoLastAction(st);
+      if(!u.ok) throw new Error('Undo failed');
+      // u3 (unedited, rev===2) MUST revert to 2026-04-16; u2 (edited, rev===3 !== expected 2) MUST be skipped!
+      const u3 = st.planner.tasks.find(x => x.id === 'u3');
+      if(u3.date !== '2026-04-16') throw new Error('Unedited task u3 did not revert');
+      if(u2.date !== '2026-04-22') throw new Error('Later-edited task u2 was overwritten by Undo!');
+      if(!u.skippedConflictIds.includes('u2')) throw new Error('skippedConflictIds did not report u2');
+      return 'Reverted unedited u3 while protecting later-edited u2 (expectedRevision conflict guard)';
+    }, results);
+
+    // 29. v0.39.0 Final RC: Archive Filtering + Deduplicated Archive/Flashcard Review Tasks + Mock Exam Gaps
+    await runCase('PKG-D', '29_pkgd_archive_flashcards_dedup_reviews', async () => {
+      const Y = window.GardenYKSEngine;
+      const st = {
+        planner: {
+          tasks: [
+            { id: 'review:archive:fizik:2026-04-16', reviewKey: 'review:archive:fizik:2026-04-16', date: '2026-04-16', title: 'Existing Fizik', status: 'todo' }
+          ],
+          mistakes: [
+            { id: 'q1', subject: 'Fizik', topic: 'Fizik - Optik', source: '3D', type: 'Yanlış', errorType: 'dikkat', due: '2026-04-15', solved: false },
+            { id: 'q2', subject: 'Kimya', topic: 'Kimya - Mol', source: 'Aydın', type: 'Boş', errorType: 'bilgi_eksigi', due: '2026-04-16', solved: false }
+          ]
+        },
+        tools: {
+          cards: [
+            { id: 'c1', subject: 'Biyoloji', q: 'ATP?', a: 'Enerji', missed: true }
+          ]
+        }
+      };
+      const filt = Y.filterMistakes(st.planner.mistakes, { errorType: 'dikkat', reviewStatus: 'due', todayIso: '2026-04-16' });
+      if(filt.length !== 1 || filt[0].id !== 'q1' || !filt[0].isDue) throw new Error('Archive filter failed');
+      const rev = Y.buildDeduplicatedReviewTasks(st, '2026-04-16');
+      // Fizik already exists today -> MUST NOT duplicate; Kimya archive + Biyoloji cards -> 2 new tasks
+      if(rev.reviewTasks.length !== 2) throw new Error('Expected 2 deduplicated review tasks, got ' + rev.reviewTasks.length);
+      if(rev.reviewTasks.some(t => t.subject === 'Fizik')) throw new Error('Duplicate Fizik review created!');
+      const gaps = Y.analyzeMockExamGaps([{ date: '2026-04-10', weakTopics: ['Optik', 'Mol'] }, { date: '2026-04-14', weakTopics: ['Optik'] }]);
+      if(gaps.priorityTopics[0].topic !== 'Optik' || gaps.priorityTopics[0].frequency !== 2) throw new Error('Mock exam gap ranking failed');
+      return 'Filtered due/errorType, deduplicated Fizik review, generated 2 unique review tasks + mock gap ranking';
+    }, results);
+
+    // 30. v0.39.0 Final RC: Bahçem Personal Study Analytics & Zero-Punitive Frozen Preservation
+    await runCase('PKG-D', '30_pkgd_garden_analytics_and_frozen_preservation', async () => {
+      const A = window.GardenAdaptiveADHD;
+      const B = window.GardenAppDataBridge;
+      const low = A.buildLowEnergyPlan([{ id: 'x1', durationMin: 15, status: 'todo' }], { maxVisible: 1 });
+      if(low.heartPenalty !== 0 || low.xpPenalty !== 0 || low.planMutated !== false) throw new Error('Punitive penalty detected');
+      const st = { play: { adhdModel: { sessions: [], recordedSessionIds: [] }, dopamine: ['earned-1'], capsuleItems: ['rare-1'] } };
+      const an = A.computePersonalAnalytics(st);
+      if(an.sufficientData !== false || !an.uncertaintyNote) throw new Error('Insufficient data honesty missing');
+      if(st.play.dopamine[0] !== 'earned-1' || st.play.capsuleItems[0] !== 'rare-1') throw new Error('Frozen earned items lost');
+      if(B.FROZEN_FEATURE_IDS.length < 5) throw new Error('Frozen feature registry incomplete');
+      return 'Personal analytics honest (n=0), 0 punitive loss, frozen earned items intact';
+    }, results);
+
+
+    // 31. Final RC: Start -> Pause -> Resume -> Finish -> Calibration -> Next Duration Proposal
+    await runCase('FINAL-RC', '31_final_timer_start_pause_resume_finish_calibration', async () => {
+      const A = window.GardenAdaptiveADHD;
+      const Y = window.GardenYKSEngine;
+      const st = { play: {} };
+      const t0 = 1777000000000;
+      for(let i = 1; i <= 3; i++){
+        const sid = 'rc39-ses-' + i;
+        A.startFocusSession(st, { sessionId: sid, taskId: 't-' + i, subject: 'matematik', taskType: 'kitap', estimatedMin: 20, nowMs: t0 + i * 3600000 });
+        const p = A.pauseFocusSession(st, { sessionId: sid, nowMs: t0 + i * 3600000 + 15 * 60000 });
+        if(!p.ok) throw new Error('Pause failed');
+        const r = A.resumeFocusSession(st, { sessionId: sid, nowMs: t0 + i * 3600000 + 20 * 60000 });
+        if(!r.ok || !r.resumed || r.session.id !== sid) throw new Error('Resume sessionId mismatch');
+        const f = A.finishFocusSession(st, { sessionId: sid, nowMs: t0 + i * 3600000 + 35 * 60000, completed: true });
+        if(!f.ok || f.record.actualActiveMin !== 30 || f.record.pausedMin !== 5) throw new Error('Accounting mismatch: ' + JSON.stringify(f.record));
+      }
+      const nextEst = Y.estimateTaskCalibratedMin(st, { subject: 'matematik', taskType: 'kitap', durationMin: 20 });
+      if(!nextEst.confident || nextEst.calibratedMin <= 20) throw new Error('Calibration did not adjust next duration: ' + JSON.stringify(nextEst));
+      return '3 sessions start->pause->resume->finish (30m active, 5m paused) -> next 20m calibrated to ' + nextEst.calibratedMin + 'm';
+    }, results);
+
+    // 32. Final RC: No Eligible Capacity Day in 30-Day Window -> Abort Without Forced Placement
+    await runCase('FINAL-RC', '32_final_no_capacity_30day_abort_no_forced_placement', async () => {
+      const Y = window.GardenYKSEngine;
+      const tasks = [
+        { id: 'ov-1', date: '2026-04-16', title: 'Ağır 1', durationMin: 60, status: 'todo', revision: 1 },
+        { id: 'ov-2', date: '2026-04-16', title: 'Ağır 2', durationMin: 60, status: 'todo', revision: 1 }
+      ];
+      // Fill every single day for the next 30 days to full capacity (100 min each, cap=90)
+      for(let d = 1; d <= 30; d++){
+        const dt = new Date(Date.UTC(2026, 3, 16 + d)).toISOString().slice(0, 10);
+        tasks.push({ id: 'blk-' + d, date: dt, title: 'Dolu', durationMin: 90, status: 'todo', revision: 1 });
+      }
+      const st = { planner: { tasks }, play: { adhdModel: { sessions: [], recordedSessionIds: [] } } };
+      const res = Y.applyMinuteCapacityRedistribution(st, '2026-04-16', { availableMinutes: 90, energy: 'medium', maxSearchDays: 30 });
+      if(res.ok !== false || !res.noCapacityFound || res.mutated !== false) throw new Error('Forced placement occurred!');
+      if(st.planner.tasks.find(x => x.id === 'ov-2').date !== '2026-04-16') throw new Error('Task date mutated despite abort!');
+      if(!Array.isArray(res.options) || res.options.length < 3) throw new Error('Missing reasoned user options');
+      return 'Aborted cleanly (noCapacityFound=true, mutated=false) with ' + res.options.length + ' user options';
+    }, results);
+
+    // 33. Final RC: Canonical planner.plans Resource Sync & Future-Only Replan
+    await runCase('FINAL-RC', '33_final_canonical_resource_sync_and_replan', async () => {
+      const Y = window.GardenYKSEngine;
+      const st = {
+        planner: {
+          plans: [{ id: 'plan-bio', book: true, name: 'AYT Biyoloji', examTrack: 'AYT', resourceType: 'kitap', unit: 'sayfa', from: 1, to: 100, begin: '2026-04-01', end: '2026-04-28', days: [1, 3, 5], completedUnits: 20, revision: 1 }],
+          tasks: [{ id: 'bio-done', planId: 'plan-bio', date: '2026-04-10', title: 'Done', done: true, status: 'done' }]
+        },
+        play: {}
+      };
+      const canonical = Y.getCanonicalResources(st);
+      if(canonical.length !== 1 || canonical[0].id !== 'plan-bio') throw new Error('Canonical plan not read');
+      const rep = Y.replanFutureTasksForResource(st, 'plan-bio', 60, { todayIso: '2026-04-16' });
+      if(!rep.ok || st.planner.plans[0].completedUnits !== 60 || rep.preservedCompletedCount !== 1) throw new Error('Canonical sync failed');
+      return 'Single canonical planner.plans updated to 60/100, completed history preserved';
+    }, results);
+
+    // 34. Final RC: Archive (planner.questions) + Cards Deduplicated Daily Review Sync
+    await runCase('FINAL-RC', '34_final_archive_questions_and_cards_dedup', async () => {
+      const Y = window.GardenYKSEngine;
+      const st = {
+        planner: {
+          questions: [{ id: 'q-real-1', topic: 'Tarih - İnkılap', source: '345', type: 'Yanlış', errorType: 'bilgi_eksigi', due: '2026-04-16', solved: false }]
+        },
+        play: { dailyTasks: { '2026-04-16': [] } },
+        tools: { cards: [{ id: 'c-real-1', subject: 'Coğrafya', q: 'İklim?', a: 'Akdeniz', missed: true }] }
+      };
+      const r1 = Y.buildDeduplicatedReviewTasks(st, '2026-04-16');
+      if(r1.reviewTasks.length !== 2) throw new Error('Expected 2 review tasks on first pass');
+      for(const rt of r1.reviewTasks) st.play.dailyTasks['2026-04-16'].push({ id: rt.id, reviewKey: rt.reviewKey, name: rt.title });
+      const r2 = Y.buildDeduplicatedReviewTasks(st, '2026-04-16');
+      if(r2.reviewTasks.length !== 0) throw new Error('Duplicate review tasks created on second pass!');
+      return 'First pass: 2 unique review tasks (Archive+Cards); second pass: 0 duplicates';
+    }, results);
+
+    // 35. Final RC: Developer Diagnostics Visibility & play.dailyTasks Undo Conflict Guard
+    await runCase('FINAL-RC', '35_final_diagnostics_and_daily_task_undo', async () => {
+      const D = window.GardenDiagnostics;
+      const B = window.GardenAppDataBridge;
+      if(!D) throw new Error('GardenDiagnostics missing');
+      D.clear();
+      D.recordError('test.scope', new Error('simulated integration error'));
+      if(D.getCount() !== 1) throw new Error('Diagnostics did not record error');
+      D.clear();
+      const st = {
+        planner: {},
+        play: {
+          dailyTasks: {
+            '2026-04-16': [],
+            '2026-04-17': [{ id: 'dt-1', name: 'Görev', revision: 3 }]
+          }
+        }
+      };
+      B.recordUndoableAction('Move dt-1', { kind: 'date_moves', moves: [{ taskId: 'dt-1', fromDate: '2026-04-16', toDate: '2026-04-17', expectedRevision: 2 }] });
+      const u = B.undoLastAction(st);
+      if(!u.skippedConflictIds.includes('dt-1') || st.play.dailyTasks['2026-04-17'].length !== 1) throw new Error('dailyTask revision conflict not protected');
+      return 'GardenDiagnostics verified + play.dailyTasks revision conflict protected';
+    }, results);
+
+    // 36. Final RC: Build Meta & Isolation Contract (No Prod Writes, No Auto-Cutover)
+    await runCase('FINAL-RC', '36_final_release_isolation_and_diagnostics_zero', async () => {
+      const meta = window.FIYONK_BUILD_META;
+      if(!meta || meta.productionDeployAllowed !== false || meta.autoCutoverAllowed !== false || meta.cloudWritesBlocked !== true){
+        throw new Error('Safety flags violated');
+      }
+      if(!String(meta.version).startsWith('0.39.0-rc.5')) throw new Error('Unexpected version: ' + meta.version);
+      return 'v0.39.0-rc.5 isolation verified (prod=false, cutover=false, cloudWritesBlocked=true)';
+    }, results);
+
+
+    // 37. RC.2 Regression (Finding 1): Single Task Exceeding Capacity Must Trigger Overload & Split Option
+    await runCase('RC2-REG', '37_rc2_single_task_overload_detection', async () => {
+      const Y = window.GardenYKSEngine;
+      const st = {
+        planner: { tasks: [{ id: 'big-1', date: '2026-04-16', title: 'Dev Deneme', durationMin: 120, status: 'todo' }] },
+        play: { adhdModel: { sessions: [], recordedSessionIds: [] } }
+      };
+      const plan = Y.buildSmartDailyPlan(st, { dateIso: '2026-04-16', availableMinutes: 90, energy: 'medium' });
+      if(!plan.overloaded || plan.fittingTasks.length !== 0 || plan.overflowTasks.length !== 1){
+        throw new Error('Single oversized task was wrongly marked fitting: ' + JSON.stringify(plan));
+      }
+      if(!plan.userApprovalOptions.some(o => o.id === 'split_oversized_task')){
+        throw new Error('Missing user-approved split_oversized_task option');
+      }
+      return 'Single 120m task vs 90m cap -> overloaded=true, fitting=0, overflow=1, split option present';
+    }, results);
+
+    // 38. RC.2 Regression (Finding 2): Replan With remainingUnits > 0 & Zero Future Study Days Must Not Mutate
+    await runCase('RC2-REG', '38_rc2_replan_no_future_days_preserves_all', async () => {
+      const Y = window.GardenYKSEngine;
+      const st = {
+        planner: {
+          plans: [{ id: 'p-exp', book: true, name: 'Eski Kitap', unit: 'sayfa', from: 1, to: 100, begin: '2026-03-01', end: '2026-04-10', days: [1, 3, 5], completedUnits: 20, revision: 2 }],
+          tasks: [
+            { id: 't-keep-1', planId: 'p-exp', date: '2026-04-08', title: 'Done', done: true, status: 'done' },
+            { id: 't-keep-2', planId: 'p-exp', date: '2026-04-18', title: 'Existing Future', done: false, status: 'todo' }
+          ]
+        },
+        play: {}
+      };
+      const rep = Y.replanFutureTasksForResource(st, 'p-exp', 40, { todayIso: '2026-04-16' });
+      if(rep.ok !== false || rep.mutated !== false || rep.reason !== 'NO_FUTURE_STUDY_DAYS'){
+        throw new Error('Expected safe abort, got: ' + JSON.stringify(rep));
+      }
+      if(st.planner.plans[0].completedUnits !== 20 || st.planner.plans[0].revision !== 2){
+        throw new Error('Resource metadata mutated despite failed replan!');
+      }
+      if(st.planner.tasks.length !== 2 || !st.planner.tasks.some(t => t.id === 't-keep-2')){
+        throw new Error('Existing tasks were deleted despite failed replan!');
+      }
+      return 'Aborted safely (NO_FUTURE_STUDY_DAYS, mutated=false); metadata & both existing tasks preserved';
+    }, results);
+
+    // 39. RC.2 Regression (Finding 3): Canonical Daily Capacity & Consistent Future Buffer Accounting
+    await runCase('RC2-REG', '39_rc2_canonical_daily_capacity_and_buffer_consistency', async () => {
+      const Y = window.GardenYKSEngine;
+      const st = {
+        planner: {
+          tasks: [
+            { id: 'c1', date: '2026-04-16', title: 'A', durationMin: 50, status: 'todo', revision: 1 },
+            { id: 'c2', date: '2026-04-16', title: 'B', durationMin: 50, status: 'todo', revision: 1 },
+            { id: 'c3', date: '2026-04-17', title: 'Yarın Dolu', durationMin: 60, status: 'todo', revision: 1 }
+          ]
+        },
+        play: {
+          dailyCapacityMin: 90,
+          adhdModel: {
+            sessions: [
+              { id: 's1', estimatedMin: 20, actualActiveMin: 20, pausedMin: 12, completed: true, eligibleForCalibration: true },
+              { id: 's2', estimatedMin: 20, actualActiveMin: 20, pausedMin: 12, completed: true, eligibleForCalibration: true },
+              { id: 's3', estimatedMin: 20, actualActiveMin: 20, pausedMin: 12, completed: true, eligibleForCalibration: true }
+            ],
+            recordedSessionIds: ['s1', 's2', 's3']
+          }
+        }
+      };
+      const cap = Y.getCanonicalDailyCapacityMin(st, { energy: 'medium' });
+      if(cap !== 90) throw new Error('Canonical dailyCapacityMin not read: ' + cap);
+      // With learned buffer=12: 2026-04-17 already has 60+12=72m; adding c2 (50+12=62m) = 134m > 90m -> MUST skip 04-17 and place on 04-18!
+      const res = Y.applyMinuteCapacityRedistribution(st, '2026-04-16', { energy: 'medium' });
+      if(!res.ok || res.movedCount !== 1) throw new Error('Redistribution failed: ' + JSON.stringify(res));
+      const movedC2 = st.planner.tasks.find(x => x.id === 'c2');
+      if(movedC2.date !== '2026-04-18') throw new Error('Expected 2026-04-18 using canonical 90m cap + 12m buffer, got ' + movedC2.date);
+      return 'Canonical cap=90m + learned 12m buffer skipped full 04-17 (72+62>90) and placed c2 on 04-18';
+    }, results);
+
+    // 40. RC.5 Real-Device UX & IA Contract Verification
+    await runCase('RC5-UX', '40_rc5_plan_tabs_mobile_grid_tr_dates_and_empty_states', async () => {
+      if(typeof fetch !== 'function') return 'Skipped fetch in non-browser environment';
+      const resp = await fetch('./index.html', { cache: 'no-store' });
+      const htmlText = await resp.text();
+      if(htmlText.includes('id="planModeSwitch"')) throw new Error('Duplicate planModeSwitch still present');
+      if(!htmlText.includes('class="bookMetaGrid"')) throw new Error('Responsive bookMetaGrid missing');
+      if(!htmlText.includes('id="calSelectedDateTr"')) throw new Error('Turkish calendar date banner missing');
+      if(!htmlText.includes('id="todayTasksCard"')) throw new Error('todayTasksCard id missing for empty-day hide');
+      if(!htmlText.includes('id="todayGardenPreview"')) throw new Error('todayGardenPreview card missing');
+      if(htmlText.indexOf('id="todayTasksCard"') > htmlText.indexOf('id="todayGardenPreview"')) throw new Error('Task list must precede compact garden preview');
+      if(htmlText.includes('3 kalpte açılır') || htmlText.includes('3 kalpte sürpriz')) throw new Error('Frozen 3-heart capsule copy still present');
+      return 'All RC.5 UX/IA invariants verified in index.html (tabs, 2-col grid, TR date, Today order, no empty card, no 3-heart capsule)';
+    }, results);
+
+    } catch (err) {
+      fatalError = (err && (err.stack || err.message)) || String(err);
+      const rec = { suite: 'RUNNER', name: 'fatal_uncaught_error', ok: false, ms: 0, detail: fatalError };
+      results.push(rec);
+      renderRow(rec);
+    } finally {
+      // Close & Cleanup temp DBs
+      try{ if(idb) await idb.close(); }catch(_){}
+      try{ if(migIdb) await migIdb.close(); }catch(_){}
+      try{ if(backupStore) await backupStore.close(); }catch(_){}
+      let cleanupOk = true;
+      for(const n of Array.from(createdDbs)){
+        const ok = await deleteDb(n);
+        if(!ok) cleanupOk = false;
+        else createdDbs.delete(n);
+      }
+
+      const passed = results.filter(r => r.ok).length;
+      const failed = results.filter(r => !r.ok).length;
+      $('kpiPass').textContent = String(passed);
+      $('kpiFail').textContent = String(failed);
+      $('kpiCleanup').textContent = cleanupOk ? 'OK' : 'WARN';
+      $('statusLine').textContent = fatalError
+        ? ('Hata ile durdu: ' + passed + ' PASS / ' + failed + ' FAIL — ' + fatalError.split('\n')[0])
+        : (failed === 0
+          ? ('Tamamlandı: ' + passed + ' PASS / 0 FAIL. Geçici DB temizliği: ' + (cleanupOk ? 'başarılı' : 'kısmi'))
+          : ('Tamamlandı: ' + passed + ' PASS / ' + failed + ' FAIL.'));
+
+      lastReport = {
+        version: TEST_VERSION,
+        channel: window.FIYONK_BUILD_META.channel,
+        timestamp: new Date().toISOString(),
+        origin: location.origin,
+        secureContext: window.isSecureContext,
+        indexedDBAvailable: typeof indexedDB !== 'undefined',
+        userAgent: navigator.userAgent,
+        fatalError,
+        summary: { total: results.length, passed, failed, cleanupSucceeded: cleanupOk, pendingReloadDb: !!localStorage.getItem(RELOAD_KEY) },
+        timings,
+        results
+      };
+      $('jsonOut').textContent = JSON.stringify(lastReport, null, 2);
+      $('btnCopyJson').disabled = false;
+      $('btnDownloadJson').disabled = false;
+      $('btnRunAll').disabled = false;
+    }
+  }
+
+  $('btnRunAll').onclick = runAll;
+
+  $('btnReloadVerify').onclick = async () => {
+    const dbName = 'fiyonk-rc-testcenter-reload-' + Date.now() + '-' + randomHex(6);
+    const w = window.GardenTaskStoreIDB.createWrapper({ dbName });
+    await w.replaceStagingAtomic({
+      schemaVersion: 1,
+      plans: [],
+      items: [
+        { id: 'reload-1', title: 'Reload 1', date: '2026-04-15', occurrenceKey: 'rel-1', status: 'todo' },
+        { id: 'reload-2', title: 'Reload 2', date: '2026-04-15', occurrenceKey: 'rel-2', status: 'done' },
+        { id: 'reload-3', title: 'Reload 3', date: '2026-04-15', occurrenceKey: 'rel-3', status: 'todo' }
+      ],
+      dayViews: []
+    }, { sourceHash: 'rc-reload-seed' });
+    await w.close();
+    localStorage.setItem(RELOAD_KEY, dbName);
+    location.reload();
+  };
+
+  $('btnCleanup').onclick = async () => {
+    const pending = localStorage.getItem(RELOAD_KEY);
+    if(pending){
+      createdDbs.add(pending);
+      localStorage.removeItem(RELOAD_KEY);
+    }
+    let ok = true;
+    for(const n of Array.from(createdDbs)){
+      if(!(await deleteDb(n))) ok = false;
+      else createdDbs.delete(n);
+    }
+    $('kpiCleanup').textContent = ok ? 'OK' : 'WARN';
+    $('statusLine').textContent = ok ? 'Tüm geçici test veritabanları temizlendi.' : 'Bazı veritabanları açık sekme nedeniyle silinemedi.';
+  };
+
+  $('btnCopyJson').onclick = async () => {
+    if(!lastReport) return;
+    try{
+      await navigator.clipboard.writeText(JSON.stringify(lastReport, null, 2));
+      $('statusLine').textContent = 'JSON rapor panoya kopyalandı.';
+    }catch(_){
+      $('statusLine').textContent = 'Pano izni yok; JSON metnini aşağıdan seçebilirsiniz.';
+    }
+  };
+
+  $('btnDownloadJson').onclick = () => {
+    if(!lastReport) return;
+    const blob = new Blob([JSON.stringify(lastReport, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'fiyonk-rc-test-center-' + TEST_VERSION + '.json';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  };
+
+  if(localStorage.getItem(RELOAD_KEY)){
+    $('statusLine').textContent = 'Reload-reopen doğrulaması bekleniyor — otomatik çalıştırılıyor...';
+    setTimeout(runAll, 150);
+  }
+})();
+</script>
+</body>
+</html>

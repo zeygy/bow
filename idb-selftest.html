@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fiyonk Bahçesi — Alpha IndexedDB Self-Test (v0.39.0-rc.5-final-release-readiness)</title>
+<style>
+  :root {
+    --bg: #fdf8f7;
+    --card: #ffffff;
+    --ink: #2b2124;
+    --muted: #6f5f64;
+    --border: #eadcdf;
+    --ok: #1f7a4c;
+    --ok-bg: #eaf7f0;
+    --fail: #b42336;
+    --fail-bg: #fdecef;
+    --warn: #9a5b00;
+    --warn-bg: #fff6e5;
+    --accent: #b84a68;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 16px;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; }
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--warn-bg);
+    color: var(--warn);
+    border: 1px solid #f0d7a8;
+  }
+  h1 { font-size: 20px; margin: 8px 0 4px; }
+  p.sub { font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  button {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--ink);
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button.primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  button.danger {
+    color: var(--fail);
+    border-color: #f3c4cb;
+    background: var(--fail-bg);
+  }
+  button:disabled { opacity: 0.48; cursor: not-allowed; }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 8px;
+    font-size: 12px;
+  }
+  .meta-item {
+    background: #faf4f5;
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .meta-item b { display: block; font-size: 11px; color: var(--muted); font-weight: 600; }
+  .summary {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .ok { color: var(--ok); }
+  .fail { color: var(--fail); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td {
+    text-align: left;
+    padding: 8px 6px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th { font-size: 11px; text-transform: uppercase; color: var(--muted); }
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .pill.pass { background: var(--ok-bg); color: var(--ok); }
+  .pill.fail { background: var(--fail-bg); color: var(--fail); }
+  pre {
+    background: #1d171a;
+    color: #f5e9ec;
+    padding: 12px;
+    border-radius: 10px;
+    overflow: auto;
+    font-size: 11px;
+    max-height: 300px;
+    margin: 8px 0 0;
+  }
+  .note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">ALPHA-PREVIEW ONLY · ÜRETİM DIŞI SELF-TEST</span>
+  <h1>IndexedDB Gerçek Tarayıcı Self-Testi</h1>
+  <p class="sub">
+    Sürüm: <b>v0.39.0-rc.5-final-release-readiness</b> · Yalnızca sentetik test verisi kullanır;
+    kararlı <code>fiyonk-v*</code> önbelleklerine veya kullanıcı verisine kesinlikle dokunmaz.
+  </p>
+
+  <div class="card">
+    <div class="actions">
+      <button id="btnRun" class="primary">Tüm 16 Testi Çalıştır</button>
+      <button id="btnReloadTest" disabled>Sayfayı Yenile &amp; Yeniden Açmayı Doğrula</button>
+      <button id="btnCleanup" class="danger" disabled>Geçici Veritabanını Sil</button>
+      <button id="btnDownload" disabled>JSON Raporu İndir</button>
+      <button id="btnCopy" disabled>JSON Kopyala</button>
+    </div>
+    <p id="statusLine" class="note">Hazır. Testler rastgele geçici bir <code>fiyonk-rc-idb-selftest-*</code> veritabanı açar.</p>
+  </div>
+
+  <div class="card">
+    <div class="meta-grid" id="envGrid"></div>
+  </div>
+
+  <div class="card">
+    <div class="summary" id="summaryBar">Henüz çalıştırılmadı.</div>
+    <table style="margin-top:10px">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Test</th>
+          <th>Durum</th>
+          <th>Süre (ms)</th>
+          <th>Ayrıntı</th>
+        </tr>
+      </thead>
+      <tbody id="resultsBody"></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <b>İndirilebilir Saf JSON Çıktısı (Kişisel Veri İçermez)</b>
+    <pre id="jsonOut">{}</pre>
+  </div>
+</div>
+
+<script>
+window.FIYONK_BUILD_META = Object.freeze({
+  version: '0.39.0-rc.5-final-release-readiness',
+  stage: 'final-release-readiness',
+  channel: 'rc-preview',
+  productionDeployAllowed: false
+});
+</script>
+<script src="garden-modules.js?v=67"></script>
+<script>
+(function(){
+  'use strict';
+
+  const TEST_VERSION = '0.39.0-rc.5-final-release-readiness';
+  const RELOAD_KEY = 'fiyonk-rc-selftest-reload-db';
+  const $ = (id) => document.getElementById(id);
+
+  let activeTempDbs = [];
+  let reloadTestDbName = null;
+  let lastReport = null;
+
+  function randomHex(n){
+    let s = '';
+    for(let i = 0; i < (n || 8); i++) s += Math.floor(Math.random() * 16).toString(16);
+    return s;
+  }
+
+  function makeTempDbName(suffix){
+    const name = 'fiyonk-rc-idb-selftest-' + Date.now() + '-' + randomHex(8) + (suffix ? '-' + suffix : '');
+    activeTempDbs.push(name);
+    return name;
+  }
+
+  function deleteRawDb(name){
+    return new Promise((resolve) => {
+      if(!window.indexedDB){ resolve(false); return; }
+      try{
+        const req = window.indexedDB.deleteDatabase(name);
+        req.onsuccess = () => resolve(true);
+        req.onerror = () => resolve(false);
+        req.onblocked = () => resolve(false);
+      }catch(_){
+        resolve(false);
+      }
+    });
+  }
+
+  function buildSyntheticTaskStore(count){
+    const items = [];
+    const startMs = Date.parse('2026-01-01T00:00:00Z');
+    for(let i = 0; i < count; i++){
+      const dayIdx = Math.floor(i / 10);
+      const dateStr = new Date(startMs + dayIdx * 86400000).toISOString().slice(0, 10);
+      items.push({
+        id: 'synth-task-' + i,
+        sourceKind: 'base_day',
+        title: 'Synthetic Task #' + i,
+        detail: '',
+        date: dateStr,
+        plannedTime: null,
+        timeBucket: null,
+        status: (i % 4 === 0) ? 'done' : 'todo',
+        parentPlanId: null,
+        occurrenceId: null,
+        legacyParityOrder: i % 10,
+        legacyRef: { kind: 'synthetic' }
+      });
+    }
+    return {
+      schemaVersion: 1,
+      migrationMeta: { adapterVersion: 'selftest', sourceCount: count },
+      plans: [{
+        id: 'synth-plan-1',
+        kind: 'routine',
+        name: 'Synthetic Routine',
+        status: 'active',
+        nextOccurrenceSequence: 1
+      }],
+      items,
+      dayViews: { anchors: { '2026-01-01': ['synth-task-0'] } },
+      warnings: []
+    };
+  }
+
+  function assert(cond, msg){
+    if(!cond) throw new Error(msg || 'Assertion failed');
+  }
+
+  async function probeEnv(){
+    const env = {
+      testVersion: TEST_VERSION,
+      userAgent: navigator.userAgent || '',
+      platform: navigator.platform || '',
+      secureContext: Boolean(window.isSecureContext),
+      indexedDBAvailable: Boolean(window.indexedDB),
+      storageEstimateAvailable: Boolean(navigator.storage && typeof navigator.storage.estimate === 'function'),
+      quota: null,
+      usage: null
+    };
+    if(env.storageEstimateAvailable){
+      try{
+        const est = await navigator.storage.estimate();
+        env.quota = (est && typeof est.quota === 'number') ? est.quota : null;
+        env.usage = (est && typeof est.usage === 'number') ? est.usage : null;
+      }catch(_){}
+    }
+    $('envGrid').innerHTML = [
+      ['Channel', window.FIYONK_BUILD_META.channel],
+      ['Secure Context', String(env.secureContext)],
+      ['window.indexedDB', env.indexedDBAvailable ? 'Var' : 'YOK / Engelli'],
+      ['storage.estimate()', env.storageEstimateAvailable ? 'Var' : 'Yok'],
+      ['Quota', env.quota !== null ? (env.quota / (1024 * 1024)).toFixed(1) + ' MB' : 'unknown'],
+      ['Usage', env.usage !== null ? (env.usage / (1024 * 1024)).toFixed(2) + ' MB' : 'unknown']
+    ].map(([k, v]) => '<div class="meta-item"><b>' + k + '</b>' + v + '</div>').join('');
+    return env;
+  }
+
+  function renderResults(report){
+    $('summaryBar').innerHTML =
+      '<span class="ok">Geçti: ' + report.passed + '</span>' +
+      '<span class="' + (report.failed ? 'fail' : 'ok') + '">Başarısız: ' + report.failed + '</span>' +
+      '<span>Temizlik: ' + (report.cleanupSucceeded ? 'Başarılı' : 'Hata') + (report.pendingReloadDb ? ' (Reload DB bekliyor)' : '') + '</span>';
+
+    $('resultsBody').innerHTML = report.tests.map((t, idx) =>
+      '<tr>' +
+        '<td>' + (idx + 1) + '</td>' +
+        '<td><code>' + t.name + '</code></td>' +
+        '<td><span class="pill ' + (t.passed ? 'pass' : 'fail') + '">' + (t.passed ? 'PASS' : 'FAIL') + '</span></td>' +
+        '<td>' + t.durationMs.toFixed(2) + '</td>' +
+        '<td>' + (t.detail || '') + '</td>' +
+      '</tr>'
+    ).join('');
+
+    $('jsonOut').textContent = JSON.stringify(report, null, 2);
+    $('btnDownload').disabled = false;
+    $('btnCopy').disabled = false;
+    $('btnCleanup').disabled = false;
+    $('btnReloadTest').disabled = !reloadTestDbName;
+  }
+
+  async function runAllTests(){
+    if(!window.FIYONK_BUILD_META || (window.FIYONK_BUILD_META.channel !== 'rc-preview' && window.FIYONK_BUILD_META.channel !== 'alpha-preview')){
+      $('statusLine').textContent = 'Bu self-test yalnızca alpha-preview kanalında çalışır.';
+      return;
+    }
+
+    $('btnRun').disabled = true;
+    $('statusLine').textContent = 'Testler çalışıyor...';
+    activeTempDbs = [];
+    const env = await probeEnv();
+    const startedAt = new Date().toISOString();
+    const tests = [];
+    const durations = {};
+
+    async function runOne(name, fn){
+      const t0 = performance.now();
+      try{
+        const detail = await fn();
+        const dur = Number((performance.now() - t0).toFixed(2));
+        durations[name] = dur;
+        tests.push({ name, passed: true, durationMs: dur, detail: String(detail || 'OK') });
+      }catch(err){
+        const dur = Number((performance.now() - t0).toFixed(2));
+        durations[name] = dur;
+        tests.push({ name, passed: false, durationMs: dur, detail: String((err && err.message) || err) });
+      }
+    }
+
+    const IDB = window.GardenTaskStoreIDB;
+    const primaryDbName = makeTempDbName('main');
+    const wrapper = IDB.createWrapper({ dbName: primaryDbName });
+    let upgradeFired = false;
+
+    // Check if returning from a real browser page reload test
+    let pendingReloadDb = null;
+    try{ pendingReloadDb = sessionStorage.getItem(RELOAD_KEY); }catch(_){}
+
+    // 1. DB open + 2. onupgradeneeded
+    await runOne('db_open', async () => {
+      assert(env.indexedDBAvailable, 'window.indexedDB engelli veya yok (Private Mode / Storage Blocked)');
+      // Probe raw open to observe onupgradeneeded directly
+      const probeName = makeTempDbName('upgrade');
+      await new Promise((resolve, reject) => {
+        const req = window.indexedDB.open(probeName, 1);
+        req.onupgradeneeded = (ev) => {
+          upgradeFired = true;
+          const db = ev.target.result;
+          db.createObjectStore('probe', { keyPath: 'id' });
+        };
+        req.onsuccess = (ev) => {
+          ev.target.result.close();
+          resolve();
+        };
+        req.onerror = () => reject(req.error || new Error('open failed'));
+      });
+      await deleteRawDb(probeName);
+      const db = await wrapper.open();
+      assert(db && db.name === primaryDbName, 'DB name mismatch');
+      return 'Açıldı: ' + primaryDbName;
+    });
+
+    await runOne('onupgradeneeded', async () => {
+      assert(upgradeFired === true, 'onupgradeneeded tetiklenmedi');
+      return 'v1 schema oluşturuldu';
+    });
+
+    // 3. Six stores & indexes
+    await runOne('stores_and_indexes', async () => {
+      const db = await wrapper.open();
+      const expectedStores = ['meta', 'plans', 'items', 'dayViews', 'rewardLedger', 'reports'];
+      for(const s of expectedStores){
+        assert(db.objectStoreNames.contains(s), 'Eksik store: ' + s);
+      }
+      const tx = db.transaction(['plans', 'items', 'rewardLedger', 'reports'], 'readonly');
+      const itemsStore = tx.objectStore('items');
+      const occIdx = itemsStore.index('by_occurrenceKey');
+      assert(occIdx && occIdx.unique === true, 'by_occurrenceKey unique değil');
+      assert(itemsStore.indexNames.contains('by_date'), 'items.by_date yok');
+      assert(itemsStore.indexNames.contains('by_parentPlanId'), 'items.by_parentPlanId yok');
+      assert(itemsStore.indexNames.contains('by_status'), 'items.by_status yok');
+      assert(tx.objectStore('plans').indexNames.contains('by_kind'), 'plans.by_kind yok');
+      assert(tx.objectStore('plans').indexNames.contains('by_status'), 'plans.by_status yok');
+      assert(tx.objectStore('rewardLedger').indexNames.contains('by_taskId'), 'rewardLedger.by_taskId yok');
+      assert(tx.objectStore('rewardLedger').indexNames.contains('by_date'), 'rewardLedger.by_date yok');
+      assert(tx.objectStore('rewardLedger').indexNames.contains('by_state'), 'rewardLedger.by_state yok');
+      assert(tx.objectStore('reports').indexNames.contains('by_sourceHash'), 'reports.by_sourceHash yok');
+      assert(tx.objectStore('reports').indexNames.contains('by_finishedAt'), 'reports.by_finishedAt yok');
+      return '6 store + tüm indexler doğrulandı';
+    });
+
+    // 4. Unique occurrenceKey ConstraintError
+    await runOne('unique_occurrenceKey_constraint', async () => {
+      await wrapper.putItem({ id: 'occ-1', sourceKind: 'book_plan', title: 'S1', date: '2026-02-01', status: 'todo', occurrenceId: 'plan1:occ:1' });
+      let caughtCode = null;
+      try{
+        await wrapper.putItem({ id: 'occ-2', sourceKind: 'book_plan', title: 'S2', date: '2026-02-01', status: 'todo', occurrenceId: 'plan1:occ:1' });
+      }catch(e){
+        caughtCode = e && e.code;
+      }
+      assert(caughtCode === 'DUPLICATE_OCCURRENCE_ID_UNRESOLVED', 'Beklenen ConstraintError kodu gelmedi: ' + caughtCode);
+      return 'ConstraintError -> DUPLICATE_OCCURRENCE_ID_UNRESOLVED';
+    });
+
+    // 5. Transaction abort preserves old data
+    await runOne('tx_abort_preserves_old_data', async () => {
+      const initial = buildSyntheticTaskStore(12);
+      await wrapper.replaceStagingAtomic(initial);
+      const next = buildSyntheticTaskStore(25);
+      let aborted = false;
+      try{
+        await wrapper.replaceStagingAtomic(next, { _simulateAbortAfterQueue: true });
+      }catch(e){
+        aborted = (e && e.code === 'TX_ABORTED');
+      }
+      assert(aborted, 'Abort hatası yakalanmadı');
+      const itemsAfter = await wrapper.getAllItems();
+      assert(itemsAfter.length === 12, 'Eski veri sayısı korunmadı: ' + itemsAfter.length);
+      const afterById = new Map(itemsAfter.map((x) => [x.id, x]));
+      for(let i = 0; i < 12; i++){
+        const orig = initial.items[i];
+        const kept = afterById.get(orig.id);
+        assert(kept && kept.title === orig.title && kept.status === orig.status, 'Eski kayıt içeriği bozuldu: ' + orig.id);
+      }
+      return 'Abort sonrası 12 eski kaydın tüm içerikleri korundu';
+    });
+
+    // 6. Wrong await inside open transaction causes inactive tx error
+    await runOne('tx_wrong_await_closes_tx', async () => {
+      const db = await wrapper.open();
+      let caught = null;
+      try{
+        const tx = db.transaction(['meta'], 'readwrite');
+        const store = tx.objectStore('meta');
+        store.put({ key: 'await_probe_1', value: 1 });
+        // Intentionally yield macrotask so browser auto-commits/closes transaction
+        await new Promise((r) => setTimeout(r, 30));
+        store.put({ key: 'await_probe_2', value: 2 });
+      }catch(e){
+        caught = (e && e.name) || 'Error';
+      }
+      assert(caught === 'TransactionInactiveError' || caught === 'InvalidStateError', 'Beklenen tx kapanma hatası yakalanmadı: ' + caught);
+      return 'Yakalandı: ' + caught;
+    });
+
+    // 7. 397 records atomic replace
+    await runOne('atomic_replace_397', async () => {
+      const data397 = buildSyntheticTaskStore(397);
+      const res = await wrapper.replaceStagingAtomic(data397);
+      assert(res.itemsWritten === 397, '397 kayıt yazılamadı');
+      const all = await wrapper.getAllItems();
+      assert(all.length === 397, 'Okunan kayıt sayısı 397 değil');
+      return '397 kayıt atomik yazıldı';
+    });
+
+    // 8. 5,000 records atomic replace
+    await runOne('atomic_replace_5000', async () => {
+      const data5k = buildSyntheticTaskStore(5000);
+      const res = await wrapper.replaceStagingAtomic(data5k);
+      assert(res.itemsWritten === 5000, '5000 kayıt yazılamadı');
+      const all = await wrapper.getAllItems();
+      assert(all.length === 5000, 'Okunan kayıt sayısı 5000 değil');
+      return '5.000 kayıt atomik yazıldı';
+    });
+
+    // 9. by_date query & 10. undated excluded from by_date
+    await runOne('by_date_query', async () => {
+      const dayItems = await wrapper.getTasksByDate('2026-01-01');
+      assert(dayItems.length === 10, '2026-01-01 için 10 kayıt bekleniyordu, gelen: ' + dayItems.length);
+      return 'by_date(2026-01-01) = 10 kayıt';
+    });
+
+    await runOne('undated_excluded_from_by_date', async () => {
+      await wrapper.putItem({ id: 'undated-synth-1', sourceKind: 'manual', title: 'Inbox Task', date: null, status: 'todo' });
+      const undated = await wrapper.getUndatedTasks();
+      assert(undated.some((x) => x.id === 'undated-synth-1'), 'Undated görev bulunamadı');
+      const db = await wrapper.open();
+      const inDateIndex = await new Promise((resolve, reject) => {
+        const tx = db.transaction(['items'], 'readonly');
+        const idx = tx.objectStore('items').index('by_date');
+        const req = idx.getAll();
+        req.onsuccess = () => resolve(req.result.some((r) => r.id === 'undated-synth-1'));
+        req.onerror = () => reject(req.error);
+      });
+      assert(inDateIndex === false, 'Undated görev by_date indexine sızdı!');
+      return 'Tarihsiz görev by_date dışında kaldı';
+    });
+
+    // 11. Reports last 10
+    await runOne('reports_last_10', async () => {
+      for(let i = 1; i <= 15; i++){
+        await wrapper.appendReport({
+          runId: 'selftest-rep-' + i,
+          finishedAt: new Date(Date.parse('2026-03-01T10:00:00Z') + i * 1000).toISOString(),
+          parityPassed: true
+        }, 10);
+      }
+      const reps = await wrapper.getReports(20);
+      assert(reps.length === 10, 'Son 10 rapor bekleniyordu, gelen: ' + reps.length);
+      assert(reps[0].runId === 'selftest-rep-15' && reps[9].runId === 'selftest-rep-6', 'Rapor sıralaması hatalı');
+      return '15 yazımdan son 10 rapor korundu (15..6)';
+    });
+
+    // 12. RewardLedger active -> reversed -> active + permanentUnlockKeys preservation
+    await runOne('reward_ledger_transitions', async () => {
+      const grantKey = 'completion:synth-t1:v1';
+      const r1 = await wrapper.upsertRewardLedgerTransition(grantKey, 'active', {
+        taskId: 'synth-t1', localDateKey: '2026-01-01', permanentUnlockKeys: ['bow:rose', 'badge:day1']
+      });
+      const r2 = await wrapper.upsertRewardLedgerTransition(grantKey, 'reversed', {
+        taskId: 'synth-t1', localDateKey: '2026-01-01'
+      });
+      const r3 = await wrapper.upsertRewardLedgerTransition(grantKey, 'active', {
+        taskId: 'synth-t1', localDateKey: '2026-01-01', permanentUnlockKeys: ['palette:mint']
+      });
+      assert(r1.state === 'active' && r2.state === 'reversed' && r3.state === 'active', 'Durum geçişi hatalı');
+      assert(Array.isArray(r2.permanentUnlockKeys) && r2.permanentUnlockKeys.includes('bow:rose') && r2.permanentUnlockKeys.includes('badge:day1'), 'reversed sırasında kalıcı unlock kayboldu');
+      const stored = await wrapper.getRewardLedgerEntry(grantKey);
+      assert(stored && stored.state === 'active', 'Son durum active değil');
+      assert(stored.permanentUnlockKeys.length === 3 && stored.permanentUnlockKeys.includes('palette:mint'), 'Kalıcı unlock birleştirme hatalı');
+      return 'active -> reversed -> active + 3 kalıcı unlock korundu';
+    });
+
+    // 13. Export -> new temp DB -> import round-trip
+    await runOne('export_import_roundtrip', async () => {
+      const small = buildSyntheticTaskStore(25);
+      await wrapper.replaceStagingAtomic(small);
+      const exported = await wrapper.exportToJson();
+      const db2Name = makeTempDbName('import');
+      const w2 = IDB.createWrapper({ dbName: db2Name });
+      await w2.importFromJson(exported);
+      const items2 = await w2.getAllItems();
+      const reps2 = await w2.getReports(20);
+      assert(items2.length === 25, 'Import item sayısı eşleşmedi: ' + items2.length);
+      assert(reps2.length === 10, 'Import rapor sayısı eşleşmedi: ' + reps2.length);
+      await w2.deleteDatabase();
+      return '25 görev + 10 rapor yeni DB\'ye aktarıldı';
+    });
+
+    // 14. Close & delete DB
+    await runOne('close_and_delete_db', async () => {
+      await wrapper.deleteDatabase();
+      return 'Geçici ana DB kapatıldı ve silindi';
+    });
+
+    let cleanupErrorOccurred = false;
+
+    // 15. Reload / Reopen check
+    await runOne('reload_reopen_check', async () => {
+      if(pendingReloadDb){
+        const wReload = IDB.createWrapper({ dbName: pendingReloadDb });
+        const item = await wReload.getItem('reload-sentinel');
+        wReload.close();
+        try{
+          await wReload.deleteDatabase();
+        }catch(_delErr){
+          cleanupErrorOccurred = true;
+          throw _delErr;
+        }
+        reloadTestDbName = null;
+        try{ sessionStorage.removeItem(RELOAD_KEY); }catch(_){}
+        assert(item && item.title === 'Reload OK', 'Sayfa yenileme sonrası kayıt bulunamadı');
+        return 'Gerçek sayfa yenilemesi sonrası yeniden açma ve temizlik doğrulandı!';
+      }
+      reloadTestDbName = makeTempDbName('reload');
+      const wR = IDB.createWrapper({ dbName: reloadTestDbName });
+      await wR.putItem({ id: 'reload-sentinel', sourceKind: 'manual', title: 'Reload OK', date: '2026-01-01', status: 'todo' });
+      wR.close();
+      const item2 = await wR.getItem('reload-sentinel');
+      wR.close();
+      assert(item2 && item2.title === 'Reload OK', 'Close + reopen başarısız');
+      return 'Close+reopen geçti (gerçek sayfa yenileme için yukarıdaki düğmeyi kullanın)';
+    });
+
+    // 16. Private / blocked storage error handling
+    await runOne('private_blocked_storage_handling', async () => {
+      const blockedWrapper = IDB.createWrapper({
+        dbName: 'fiyonk-rc-idb-blocked-sim',
+        indexedDB: {
+          open(){
+            const err = new Error('The operation is insecure.');
+            err.name = 'SecurityError';
+            throw err;
+          }
+        }
+      });
+      let code = null;
+      try{
+        await blockedWrapper.open();
+      }catch(e){
+        code = e && e.code;
+      }
+      assert(code === 'IDB_UNAVAILABLE', 'Private/SecurityError IDB_UNAVAILABLE olarak sınıflandırılmadı: ' + code);
+      return 'SecurityError -> IDB_UNAVAILABLE (tarayıcı IDB kullanılabilirse hata sayılmaz)';
+    });
+
+    const finishedAt = new Date().toISOString();
+    const passed = tests.filter((t) => t.passed).length;
+    const failed = tests.length - passed;
+
+    lastReport = {
+      testVersion: TEST_VERSION,
+      userAgent: env.userAgent,
+      platform: env.platform,
+      secureContext: env.secureContext,
+      indexedDBAvailable: env.indexedDBAvailable,
+      storageEstimateAvailable: env.storageEstimateAvailable,
+      quota: env.quota,
+      usage: env.usage,
+      startedAt,
+      finishedAt,
+      tests,
+      durations,
+      passed,
+      failed,
+      cleanupSucceeded: !cleanupErrorOccurred,
+      pendingReloadDb: Boolean(reloadTestDbName)
+    };
+
+    renderResults(lastReport);
+    $('statusLine').textContent = 'Tamamlandı. Geçici reload DB\'sini temizlemek için "Geçici Veritabanını Sil" düğmesine basabilirsiniz.';
+    $('btnRun').disabled = false;
+  }
+
+  $('btnRun').onclick = () => runAllTests();
+
+  $('btnReloadTest').onclick = () => {
+    if(!reloadTestDbName) return;
+    try{ sessionStorage.setItem(RELOAD_KEY, reloadTestDbName); }catch(_){}
+    location.reload();
+  };
+
+  $('btnCleanup').onclick = async () => {
+    let allOk = true;
+    for(const name of activeTempDbs){
+      const ok = await deleteRawDb(name);
+      if(!ok) allOk = false;
+    }
+    reloadTestDbName = null;
+    try{ sessionStorage.removeItem(RELOAD_KEY); }catch(_){}
+    if(lastReport){
+      lastReport.cleanupSucceeded = allOk;
+      lastReport.pendingReloadDb = false;
+      renderResults(lastReport);
+    }
+    $('statusLine').textContent = allOk
+      ? 'Tüm geçici self-test veritabanları silindi.'
+      : 'Bazı geçici veritabanları silinirken tarayıcı kilidi bildirildi; tekrar deneyebilirsiniz.';
+  };
+
+  $('btnDownload').onclick = () => {
+    if(!lastReport) return;
+    const blob = new Blob([JSON.stringify(lastReport, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'fiyonk-idb-selftest-' + TEST_VERSION + '.json';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 1000);
+  };
+
+  $('btnCopy').onclick = async () => {
+    if(!lastReport) return;
+    const txt = JSON.stringify(lastReport, null, 2);
+    try{
+      await navigator.clipboard.writeText(txt);
+      $('statusLine').textContent = 'JSON rapor panoya kopyalandı.';
+    }catch(_){
+      $('statusLine').textContent = 'Panoya kopyalama desteklenmiyor; JSON Raporu İndir düğmesini kullanın.';
+    }
+  };
+
+  // Auto-run immediately if returning from reload persistence check
+  probeEnv().then(() => {
+    try{
+      if(sessionStorage.getItem(RELOAD_KEY)) runAllTests();
+    }catch(_){}
+  });
+})();
+</script>
+</body>
+</html>

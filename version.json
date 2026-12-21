@@ -1,0 +1,15 @@
+{
+  "version": "0.39.0-rc.5-final-release-readiness",
+  "stage": "final-release-readiness",
+  "channel": "rc-preview",
+  "productionDeployAllowed": false,
+  "autoCutoverAllowed": false,
+  "cloudWritesBlocked": true,
+  "cache": "fiyonk-rc-0390rc5-v1",
+  "storageNamespace": "fiyonk-rc-0390rc5:",
+  "idbMediaName": "fiyonk-rc-0390rc5:Disc",
+  "idbStagingName": "fiyonk-rc-taskstore-shadow-v1",
+  "idbBackupName": "fiyonk-rc-migration-backups-v1",
+  "cloudWritesBlockedInPreview": true,
+  "assetRev": 67
+}

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fiyonk Bahçesi</title><meta name="theme-color" content="#fff6f8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<!DOCTYPE html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fiyonk Bahçesi</title><meta name="theme-color" content="#fff6f8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="manifest.webmanifest?v=67"><link rel="apple-touch-icon" href="icon-180.png">
 <style>:root{--berry:#a02860;--deep:#49223e;--line:#eed5e2}
 *{box-sizing:border-box}
 body{margin:0;color:var(--deep);background:radial-gradient(circle,#f4d7e2 1px,transparent 1.3px) 0 0/19px 19px,#fff6f8;font:16px/1.4 system-ui,sans-serif}
@@ -40,7 +40,7 @@ summary{font-weight:700;cursor:pointer;min-height:44px;line-height:44px;font-siz
 details{padding:4px 15px}
 details[open]{padding-bottom:12px}
 label{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #f4e3ed;font-size:14px}
-label:has(:checked){color:#746577;text-decoration:line-through}
+#list label:has(:checked),.taskRowWrap label:has(:checked),#microBox label:has(:checked){color:#746577;text-decoration:line-through}
 input{flex:none;width:23px;height:23px;accent-color:var(--berry)}
 .small{font-size:13px;color:#76566a}
 .album{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
@@ -80,7 +80,7 @@ html.ready #paper{display:none}
 #paper .full{grid-column:1/-1}
 #paper .meter{display:flex;align-items:center;justify-content:space-between;margin:8px 0;color:#a5295b;background:#fff1f6;border-radius:12px;padding:8px 10px;font-size:13px;font-weight:700}
 #paper .meter:before{content:counter(points) " ♥";font-size:18px}
-#paper .meter:after{content:"3 kalpte sürpriz"}
+#paper .meter:after{content:""}
 #paper .present{display:none;background:#e9f7e9;box-shadow:none;border:0;margin:0 0 12px}
 #paper .items>input:checked~input:checked~input:checked~.present{display:block}
 #paper .items>input:checked~input:checked~input:checked~.meter:after{content:"Paket hazır!"}
@@ -197,7 +197,7 @@ textarea{min-height:98px;resize:vertical}
 #gardenPlay{margin:8px 0}#gardenPlay summary{cursor:pointer;font-weight:700;padding:10px}.gameGrid,#gameBox{display:grid;gap:8px}.gameGrid{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}#gameBox:not([hidden]){background:#fff4f8;border-radius:16px;padding:14px}#gameBox input,#gameBox audio{max-width:100%;width:100%;box-sizing:border-box}#gardenPlay button,#customBows button,#oneUndo{min-height:44px}#resumeBud{width:100%;overflow-wrap:anywhere}.petline:has(span:empty){display:none}.petline{font-size:15px;margin:8px 0}.breathing{display:inline-block;animation:breathe 4s ease-in-out infinite}@keyframes breathe{50%{transform:translateY(-2px)}}@media(prefers-reduced-motion:reduce){.breathing{animation:none}}#oneUndo{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:8;border:2px solid #913459;color:#fff;background:#762847;border-radius:22px;padding:8px 18px}body:has(#oneUndo:not([hidden])) #pop{bottom:75px}.bowArt{display:inline-grid;place-items:center;vertical-align:middle;margin-right:10px;color:white;width:80px;height:44px;background:var(--bow);clip-path:polygon(0 0,48% 32%,54% 32%,100% 0,96% 100%,54% 69%,48% 69%,4% 100%)}.bowArt[data-pattern="Puantiye"]{background:radial-gradient(#fff8 1px,transparent 2px) 0 0/7px 7px,var(--bow)}.bowArt[data-pattern="Çizgili"]{background:repeating-linear-gradient(45deg,transparent 0 4px,#fff6 5px 7px),var(--bow)}#gardenPlay [hidden]{display:none!important}.photoThumb{display:block;max-width:100%;width:auto;max-height:320px;height:auto;margin:8px auto;border-radius:10px}#photoBook summary{padding:10px;cursor:pointer}#scene{isolation:isolate;background:#f4e9df;border-radius:16px;overflow:hidden;margin:0 0 12px}#scene canvas{display:block;width:100%;height:auto}#scene .line{pointer-events:none}.plantTag{position:absolute;bottom:9%;left:2%;width:min(34%,170px);padding:0 4px 10px;background:transparent;border:0;box-shadow:none;color:#563b34;z-index:1}.plantTag:before{content:"";position:absolute;background:#c78670;border:2px solid #8a6557;bottom:0;left:36%;width:30%;height:17px;border-radius:3px 3px 9px 9px;z-index:-1}.plantTag strong,.plantTag small{display:block;background:#fff3d2;border:1px solid #aa8763;padding:3px 5px;overflow-wrap:anywhere}.plantTag strong{font:italic 600 16px Georgia,serif;border-bottom:0;border-radius:7px 7px 0 0}.plantTag small{font:12px system-ui;border-top:0;border-radius:0 0 7px 7px}.calm #scene:has(.plantTag:not([hidden])){display:block}#miniControls{margin:8px 0}#miniControls button.primary{width:100%;min-height:48px}.working #home>nav,.working #home>details,.working #home>section:not(#focus),.working #scene .line,.working #progress,.working .plantTag,.working #label,.working #hint,.working #swap,.working #reset,.working #miniControls,.working #dayPhoto,.working #home #gameMenu,.working #gardenPlay .petline,.working #gameBox,.working #calm,.working #tabsExtra{display:none!important}#app.working #scene{display:block}.working #focus{padding-top:10px}.working #clock{font:600 2.3rem Georgia,serif;color:#533b4d;font-variant-numeric:tabular-nums}.working #gardenPlay{margin:0}.working #focus #start{display:inline-block}#flowerDone{position:absolute;right:12%;bottom:9%;font-size:32px;transform-origin:bottom;pointer-events:none}.opening{animation:unfold .7s ease-out}@keyframes unfold{from{transform:scale(.2) rotate(-15deg)}to{transform:scale(1)}}#app.still *,#app.still *:before{animation:none!important;transition:none!important}@media(prefers-reduced-motion:reduce){.opening{animation:none}}#customBows fieldset{border:0;padding:5px 0 10px;margin:0;text-align:left}#customBows legend{font-size:14px;font-weight:700}#customBows button{margin:3px;min-height:44px}#customBows button[aria-pressed=true]{outline:2px solid #813853;outline-offset:1px}.swatch{display:inline-grid;place-items:center;width:19px;height:19px;vertical-align:middle;margin-right:5px;border-radius:5px}.swatch[data-pattern="Puantiye"]{background-image:radial-gradient(#fff 1px,transparent 2px);background-size:6px 6px}.swatch[data-pattern="Çizgili"]{background-image:repeating-linear-gradient(45deg,transparent 0 4px,#fff9 5px 7px)}#customBows canvas,#bouquets canvas{display:block;width:min(100%,184px);height:auto;margin:0 auto}#customBows .bowSample{width:min(100%,260px);background:#fffaf4;border:1px solid #ebd9e2;border-radius:18px;margin-bottom:14px}#customBows button canvas:not(.charmMini){width:85px}.swatch-charm{background:#fffaf4!important;border:1px solid #ebd9e2;overflow:hidden}.swatch-charm .charmMini{width:18px!important;height:18px!important;display:block}#bouquets small{display:block}.journal{display:flex;flex-wrap:wrap;gap:10px}.journal figure{margin:0;padding:10px 8px 8px;background:white;border:1px solid #ebd9e2;border-radius:16px}.journal figure canvas{width:92px!important}.journal figcaption{font:italic 13px Georgia,serif}
 #focusTools{display:none}.working #focusTools{display:flex;justify-content:center;gap:8px}.working .rank,.working .xp,.working .tabs,.working #quick{display:none!important}.working #gardenPlay:has(#gameBox:not([hidden])) #gameBox{display:grid!important}#app.working #scene{background:#f4e8e3}.working #garden{filter:saturate(.73)}#finish{background:#fff6f8;color:#823952;border:1px solid #d4acbb}.working #focus h2{margin:8px 0}.working #app .rank{display:none}
 .plantTag:after{content:"";position:absolute;z-index:-1;bottom:19px;left:68%;width:13px;height:8px;background:#719974;border-radius:90% 0;transform:rotate(-18deg)}.plantTag{padding-bottom:16px}.plantTag strong,.plantTag small{position:relative}.plantTag:before{height:20px}.plantTag strong{font-family:"Snell Roundhand","Segoe Print",Georgia,serif}
-</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="garden-motion.css?v=47">
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="garden-motion.css?v=67">
 <dialog id="welcome"><div class="welcomeHero" id="welcomeHero">🐈 🎀</div><h2>Fiyonk Bahçesi</h2><p>İlk kitabını ekleyerek başlayabilir veya bahçeni bir yedekten taşıyabilirsin.</p><div class="welcomePick" id="welcomeLang"><button type="button" data-wlang="tr" aria-pressed="true">🇹🇷 Türkçe</button><button type="button" data-wlang="en" aria-pressed="false">🇬🇧 English</button></div><div class="welcomePick" id="welcomeTheme"></div><div class="welcomePick" id="welcomePet"></div><button id="fresh" class="primary">Bahçemi kur</button><button type="button" id="welcomeAcctBtn" class="wide">👤 Giriş / Hesap aç</button><label class="fileBtn"><span id="welcomeFileLabel">Yedeğimi yükle</span><input id="welcomeFile" type="file" accept=".json,application/json"></label><p id="welcomeMsg" role="status"></p></dialog>
 <dialog id="legacy"><h2>Kamp takvimini seç</h2><p>Eski web yedeğinde 45 günlük görev metinleri ayrı tutuluyordu. Aktarım paketindeki Fiyonk-Kamp-Takvimi.json dosyasını seç.</p><input id="campFile" type="file" accept=".json,application/json"><button id="campCancel">Vazgeç</button></dialog>
 <dialog id="largePhoto"><img id="largeImg" alt="Soru fotoğrafı" style="max-width:100%;max-height:72vh;object-fit:contain;display:block;margin:0 auto 12px"><button id="photoBack">Kapat</button></dialog>
@@ -324,30 +324,38 @@ textarea{min-height:98px;resize:vertical}
 
 
 <main id="paper"><h1>Fiyonk Bahçesi</h1><section>🌷 Takvimin açılıyor…</section></main><main id="app">
-<header class="appHeader">
+<header class="appHeader appHeaderClean">
  <div class="brandRow">
   <div class="brandMark">
    <span class="brandEmblem" aria-hidden="true"><svg viewBox="0 0 36 24" width="24" height="16" fill="none"><path d="M18 12C11 4 4 3 3 9c-1 5 4 9 15 3Zm0 0c7-8 14-9 15-3 1 5-4 9-15 3Z" fill="currentColor" opacity=".88"/><path d="M16 13l-6 9 4-1 2 2 2-9Zm4 0l6 9-4-1-2 2-2-9Z" fill="currentColor" opacity=".68"/><circle cx="18" cy="12" r="3.2" fill="currentColor"/></svg></span>
    <h1>Fiyonk Bahçesi</h1>
   </div>
-  <div id="syncLine"><button id="sync">Kayıt kontrol ediliyor</button><button id="acctBtn" type="button">👤 Giriş / Hesap aç</button><button id="socialBtn" type="button">👥 Sosyal</button><button id="feedbackBtn" type="button">💌 İstek / Şikayet</button><button id="langBtn" type="button" aria-label="Language / Dil">🌐 TR</button></div>
+  <div id="syncLine" class="headerActionsClean">
+   <button id="sync" class="syncPillClean" aria-label="Kayıt durumu">●</button>
+   <button id="profileMenuBtn" type="button" class="profileMenuBtn" aria-label="Profil ve Ayarlar" aria-haspopup="dialog">☰</button>
+  </div>
  </div>
- <nav class="tabs" aria-label="Bölümler">
-  <button data-page="home">Bahçe</button><button data-page="plan">Takvim</button><button data-page="archive">Arşiv</button><button data-page="time">Süre</button><button data-page="cards">Kartlar</button><button data-page="levels">Seviye</button>
+ <nav class="tabs tabs5" aria-label="Bölümler">
+  <button data-page="home">Bugün</button><button data-page="plan">Plan</button><button data-page="archive">Arşiv</button><button data-page="cards">Kartlar</button><button data-page="levels">Bahçem</button>
  </nav>
 </header>
 <div class="xpStrip"><div class="rank"><span id="rank"></span><span id="points"></span></div><div class="xp"><div id="fill"></div></div></div>
 <div id="plan" hidden>
-<section><div class="line"><h2>Takvimim</h2><button id="todayBtn">Bugün</button></div>
+<div class="planSubTabs" id="planSubTabs" role="tablist" aria-label="Plan alt sekmeleri">
+ <button type="button" role="tab" data-plantab="calendar" aria-selected="true">📅 Takvim</button>
+ <button type="button" role="tab" data-plantab="resources" aria-selected="false">📚 Kaynaklar</button>
+ <button type="button" role="tab" data-plantab="routines" aria-selected="false">🌷 Rutinler</button>
+</div>
+<section id="planCalendarSection"><div class="line"><h2>Takvimim</h2><button id="todayBtn">Bugün</button></div>
 <div class="switch"><button data-view="day">Gün</button><button data-view="week">Hafta</button><button data-view="month">Ay</button></div>
-<div class="line"><button id="earlier" aria-label="Önceki dönem">‹</button><input type="date" id="when" min="1900-01-01" max="2200-12-31" aria-label="Tarih"><button id="later" aria-label="Sonraki dönem">›</button></div>
+<div id="calSelectedDateTr" class="calDateTrBanner" aria-live="polite"></div>
+<div class="line calDatePickerRow"><button id="earlier" aria-label="Önceki dönem">‹</button><label class="nativeDateWrap"><span class="nativeDateLbl">Tarih seçici</span><input type="date" id="when" min="1900-01-01" max="2200-12-31" aria-label="Tarih seçici"></label><button id="later" aria-label="Sonraki dönem">›</button></div>
 <div id="calendar"></div>
 <div class="line"><button id="addBook">＋ Kitap</button><button id="addRoutine">＋ Rutin</button></div>
 </section>
 <section id="make" hidden>
 <div class="planHead">
  <h2 id="makeTitle"></h2>
- <div id="planModeSwitch" class="planModeSwitch"><button type="button" id="modeBookBtn" aria-pressed="true">📚 Kitap</button><button type="button" id="modeRoutineBtn" aria-pressed="false">🌷 Rutin</button></div>
 </div>
 <div id="planQuickWrap" class="planQuickWrap">
  <small id="planQuickLbl" class="small">✨ Hızlı şablonla tek tıkla doldur:</small>
@@ -356,7 +364,7 @@ textarea{min-height:98px;resize:vertical}
 <form id="planForm">
 <label id="titleFieldLbl">Adı<input id="titleField" required maxlength="80"></label>
 <div id="bookFields">
-<div class="line"><label>Birim<select id="unit"><option>Sayfa</option><option>Test</option><option>Soru</option></select></label><label>İlk numara<input type="number" min="1" max="999999" id="fromNo" value="1" required></label><label>Son numara<input id="toNo" type="number" min="1" max="999999" value="120" required></label></div>
+<div class="bookMetaGrid"><label>Alan<select id="examTrack"><option value="TYT">TYT</option><option value="AYT">AYT</option><option value="YDT">YDT</option><option value="Genel">Genel</option></select></label><label>Kaynak türü<select id="resourceType"><option value="kitap">Kitap</option><option value="fasikül">Fasikül</option><option value="deneme">Deneme</option><option value="diğer">Diğer</option></select></label><label class="bookMetaFull">Birim<select id="unit"><option>Sayfa</option><option>Test</option><option>Soru</option><option>Konu</option></select></label><label>İlk numara<input type="number" min="1" max="999999" id="fromNo" value="1" required></label><label>Son numara<input id="toNo" type="number" min="1" max="999999" value="120" required></label></div>
 <details id="photoBook"><summary>📸 İsteğe bağlı: İçindekiler fotoğrafından konu planı</summary>
 <label>Kapak (isteğe bağlı)<input id="coverPhoto" type="file" accept="image/*"></label>
 <label>İçindekiler (en fazla 8 fotoğraf)<input id="contentsPhoto" type="file" accept="image/*" multiple></label>
@@ -379,20 +387,37 @@ textarea{min-height:98px;resize:vertical}
 </form></section>
 <section id="dailyFlowSection"><div class="dfHead"><h2 id="dailyFlowHeading">⏰ Saatli Günlük Rutinim</h2><span id="dfEndBadge" class="dfEndPill" hidden></span></div><p id="dailyFlowDesc" class="small">Esnek saatler, tek tıkla şimdiye kaydırma ve enerjine göre küçülen DEHB dostu günlük akış.</p><div id="dailyFlowBox"></div></section>
 <section id="weeklyBoardSection" class="wbSection"></section>
-<section><h2>Kitaplarım ve rutinlerim</h2><div id="myPlans"></div><button type="button" id="resetAllTasksBtn" class="resetTasksBtn">🧹 Eski görevleri temizle ve baştan hazırla</button></section>
+<section id="myPlansSection"><div class="line myPlansHead"><h2 id="myPlansHeading">Kaynaklarım</h2><button type="button" id="addPlanInTabBtn" class="primary">＋ Kaynak ekle</button></div><div id="myPlans"></div><button type="button" id="resetAllTasksBtn" class="resetTasksBtn">🧹 Eski görevleri temizle ve baştan hazırla</button></section>
 </div>
 <div id="archive" hidden><section><div class="line"><h2>Soru arşivim</h2><button id="addMistake">＋ Soru ekle</button></div>
 <form id="mistakeForm" hidden>
-<label>Soru fotoğrafı<input type="file" id="qFile" accept="image/*"></label><div id="qPreview"></div><button type="button" id="scanQPhoto" hidden>Fotoğraftan metni al</button><p id="qPhotoMsg" role="status"></p><label>Durum<select id="typeQ"><option>Yanlış</option><option>Boş</option></select></label>
+<label>Soru fotoğrafı<input type="file" id="qFile" accept="image/*"></label><div id="qPreview"></div><button type="button" id="scanQPhoto" hidden>Fotoğraftan metni al</button><p id="qPhotoMsg" role="status"></p><label>Durum<select id="typeQ"><option>Yanlış</option><option>Boş</option></select></label><label>Hata türü<select id="errorTypeQ"><option value="bilgi_eksigi">Bilgi eksiği</option><option value="dikkat">Dikkat hatası</option><option value="zaman">Zaman yönetimi</option><option value="yorum">Yorum / Okuma</option><option value="diger">Diğer</option></select></label>
 <label>Ders ve konu<input id="topicQ" required maxlength="90"></label>
 <label>Kitap, sayfa ve soru numarası<input id="sourceQ" required list="sources" maxlength="140"></label><datalist id="sources"></datalist>
 <label>Soru veya takıldığım yer<textarea id="noteQ" maxlength="1500"></textarea></label>
 <label>Çözüm ve ipucu<textarea id="solutionQ" maxlength="1500"></textarea></label>
 <label>Tekrar tarihi<input id="dueQ" type="date" required min="1900-01-01" max="2200-12-31"></label>
 <button id="qSave" class="primary">Kaydet</button><button type="button" hidden id="clearQPhoto">Fotoğrafı kaldır</button><button id="dismissQ" type="button">Vazgeç</button></form>
-<input type="search" id="searchQ" aria-label="Arşivde ara" placeholder="Ders, kitap veya konu ara">
+<input type="search" id="searchQ" aria-label="Arşivde ara" placeholder="Ders, kitap, konu veya kaynak ara">
+<div class="archiveFilterRow">
 <select id="filterQ" aria-label="Soru filtresi"><option>Tümü</option><option>Tekrar zamanı</option><option>Yanlış</option><option>Boş</option><option>Çözüldü</option></select>
-<div id="questions"></div></section></div>
+<select id="filterErrorQ" aria-label="Hata türü filtresi"><option value="all">Tüm hata türleri</option><option value="bilgi_eksigi">Bilgi eksiği</option><option value="dikkat">Dikkat hatası</option><option value="zaman">Zaman yönetimi</option><option value="yorum">Yorum / Okuma</option><option value="diger">Diğer</option></select>
+</div>
+<div class="line" style="margin:6px 0 10px"><button type="button" id="syncReviewTasksBtn" class="wide">📋 Tekrar görevlerini bugüne ekle (Arşiv + Kartlar)</button></div>
+<div id="questions"></div>
+<details id="mockExamDet" class="gardenAreaDet" style="margin-top:12px">
+ <summary>📊 Deneme sonuçları & konu eksikleri</summary>
+ <form id="mockExamForm" class="dpForm" style="margin-top:8px">
+  <div class="line">
+   <label>Deneme adı<input id="mockNameIn" type="text" maxlength="60" placeholder="Örn. TYT Deneme #4" required></label>
+   <label>Net<input id="mockNetIn" type="number" step="0.25" min="0" max="120" placeholder="72.5"></label>
+  </div>
+  <label>Eksik konular (virgülle ayır)<input id="mockWeakIn" type="text" maxlength="200" placeholder="Örn. Optik, Paragraf, Türev" required></label>
+  <button type="submit" class="primary">Denemeyi kaydet & öneri üret</button>
+ </form>
+ <div id="mockGapsBox" style="margin-top:8px"></div>
+</details>
+</section></div>
 <div id="backup" hidden><section><h2>Kayıt ve yedek</h2><p>İlerlemen bu iPhone’a kaydedilir. Başka cihaza taşımak için fotoğrafları içeren yedeği Dosyalar’a kaydet.</p><div id="backupAcctInfo" class="acctProfileCard" hidden></div><button type="button" id="backupAcctBtn" class="wide">👤 Hesap yönetimi</button><button type="button" id="backupFeedbackBtn" class="wide" style="margin-top:8px">💌 İstek & Şikayet Kutusu</button>
 <button id="retrySave">Kaydı yeniden dene</button>
 <p id="syncInfo"></p>
@@ -420,7 +445,7 @@ textarea{min-height:98px;resize:vertical}
 <button class="primary" id="watch"></button>
 <div class="line"><button id="lap">Tur kaydet</button><button id="clearWatch">Sıfırla</button></div>
 <ol id="laps"></ol><p class="small" id="watchHint">Kronometre, görev ve gün değiştirsen de sen durdurana kadar çalışır.</p></section>
-<section id="soundscapeCard"><h2 id="soundscapeHeading">🎧 Odak Sesleri (Çevrimdışı)</h2><div id="soundscapeBox" class="soundGrid"></div><div class="soundVolRow"><span>🔊</span><input type="range" id="ambVol" min="0.05" max="0.85" step="0.05" value="0.35" aria-label="Ortam sesi seviyesi"><button type="button" id="ambStop" class="link">Durdur</button></div><p class="small" id="soundscapeHint">İnternet olmadan çalışır. Çalışırken yumuşak bir arka plan sesi açar.</p>
+<section id="soundscapeCard" hidden data-frozen-feature="true"><h2 id="soundscapeHeading">🎧 Odak Sesleri (Çevrimdışı)</h2><div id="soundscapeBox" class="soundGrid"></div><div class="soundVolRow"><span>🔊</span><input type="range" id="ambVol" min="0.05" max="0.85" step="0.05" value="0.35" aria-label="Ortam sesi seviyesi"><button type="button" id="ambStop" class="link">Durdur</button></div><p class="small" id="soundscapeHint">İnternet olmadan çalışır. Çalışırken yumuşak bir arka plan sesi açar.</p>
 <div class="mixerWrap"><div class="mixerHead"><h3 id="mixerHeading">🎛️ Çok Katmanlı Ses Mikseri</h3><button type="button" id="mixerStopBtn" class="link">🔇 Tümünü sustur</button></div><div id="mixerBox" class="mixerGrid"></div></div>
 <div class="musicCorner">
  <h3 id="musicHeading" style="font-size:15px;margin:14px 0 4px">🎵 Çalışma Müziği Köşesi</h3>
@@ -457,31 +482,119 @@ textarea{min-height:98px;resize:vertical}
 </div>
 </section>
 </div>
-<div id="levels" hidden><section id="livePreviewSection" class="livePreviewCard"><div class="livePreviewHead"><h2 id="livePreviewTitle">🌿 Canlı Bahçe Önizleme</h2><span id="liveSkyBadge" class="skyBadge">☀️ Gündüz</span></div><div class="livePreviewStage"><canvas id="previewGarden" width="1200" height="525"></canvas></div><div id="showcaseBar" class="showcaseBar"></div></section><section><h2 id="statsHeading">Odak ve ilerleme özeti</h2><div id="statsSummary"></div></section><section id="weeklySection"><h2 id="weeklyHeading">📊 Haftalık Özet & Bekleyen Tekrarlar</h2><div id="weeklySummary"></div></section><section><h2 id="customizeHeading">Tema ve Yol Arkadaşım</h2><div id="customizeBox"></div></section><section id="decorSection"><h2 id="decorHeading">🌸 Bahçe Dekorasyonu & Kedi Stili</h2><div id="decorBox"></div></section><section id="wardrobeSection"><h2 id="wardrobeHeading">👗 Kedi Gardırobu & Kombinlerim</h2><div id="wardrobeBox"></div></section><section id="signSection"><h2 id="signHeading">🪵 Bahçe Tabelası (İsteğe Bağlı Slogan)</h2><p class="small" id="signDesc">Bahçenin köşesine eğlenceli bir kamyon arkası sloganı veya kendi sözünü asabilirsin.</p><div id="signBox"></div></section><section id="capsuleSection"><h2 id="capsuleHeading">🎰 Sürpriz Kapsül & Nadir Koleksiyon</h2><p id="capsuleDesc" class="small"></p><div id="capsuleBox"></div></section><section id="missionsSection"><h2 id="missionsHeading">🏆 Haftalık Görevler & Rozetler</h2><div id="missionsBox"></div></section><section id="greenhouseSection"><h2 id="greenhouseHeading">🌷 Nadir Çiçek Serası</h2><div id="greenhouseBox"></div></section><section><h2 id="workshopHeading">Fiyonk atölyesi</h2><p id="levelIntro"></p>
+<div id="levels" hidden><section id="livePreviewSection" class="livePreviewCard"><div class="livePreviewHead"><h2 id="livePreviewTitle">🌿 Canlı Bahçe Önizleme</h2><span id="liveSkyBadge" class="skyBadge">☀️ Gündüz</span></div><div class="livePreviewStage"><canvas id="previewGarden" width="1200" height="525"></canvas></div><div id="showcaseBar" class="showcaseBar"></div></section><section><h2 id="statsHeading">Odak ve ilerleme özeti</h2><div id="statsSummary"></div></section><details id="personalAnalyticsDet" class="gardenAreaDet"><summary>📈 Kişisel çalışma analizi</summary><div id="personalAnalyticsBox"></div></details><section id="weeklySection"><h2 id="weeklyHeading">📊 Haftalık Özet & Bekleyen Tekrarlar</h2><div id="weeklySummary"></div></section><section><h2 id="customizeHeading">Tema ve Yol Arkadaşım</h2><div id="customizeBox"></div></section><section id="decorSection"><h2 id="decorHeading">🌸 Bahçe Dekorasyonu & Kedi Stili</h2><div id="decorBox"></div></section><section id="wardrobeSection"><h2 id="wardrobeHeading">👗 Kedi Gardırobu & Kombinlerim</h2><div id="wardrobeBox"></div></section><section id="signSection"><h2 id="signHeading">🪵 Bahçe Tabelası (İsteğe Bağlı Slogan)</h2><p class="small" id="signDesc">Bahçenin köşesine eğlenceli bir kamyon arkası sloganı veya kendi sözünü asabilirsin.</p><div id="signBox"></div></section><section id="capsuleSection" hidden data-frozen-feature="true"><h2 id="capsuleHeading">🎰 Sürpriz Kapsül & Nadir Koleksiyon</h2><p id="capsuleDesc" class="small"></p><div id="capsuleBox"></div></section><section id="missionsSection"><h2 id="missionsHeading">🏆 Haftalık Görevler & Rozetler</h2><div id="missionsBox"></div></section><section id="greenhouseSection" hidden data-frozen-feature="true"><h2 id="greenhouseHeading">🌷 Nadir Çiçek Serası</h2><div id="greenhouseBox"></div></section><section><h2 id="workshopHeading">Fiyonk atölyesi</h2><p id="levelIntro"></p>
 <div id="colors"></div></section><section><h2 id="customBowsHeading">Kendi fiyongum</h2><div id="customBows"></div></section><section><h2 id="bouquetsHeading">Haftalık buketlerim</h2><div id="bouquets"></div></section>
-<section id="earnSection"><h2 id="earnHeading">Puan kazan</h2><p id="earnRow1">♥ İlk adım veya bir görev <b>+10 XP</b></p><p id="earnRow2">🎁 İlk kez açtığın günlük paket <b>+20 XP</b></p><p id="earnRow3">🌷 Bir kartı ilk kez bildiğinde <b>+5 XP</b></p>
+<section id="earnSection"><h2 id="earnHeading">Puan kazan</h2><p id="earnRow1">♥ İlk adım veya bir görev <b>+10 XP</b></p><p id="earnRow2" hidden data-frozen-feature="true"></p><p id="earnRow3">🌷 Bir kartı ilk kez bildiğinde <b>+5 XP</b></p>
 <p class="small" id="earnNoteText">Her 50 XP bir seviye. İşaretini geri aldığında görev puanı geri alınır. Açtığın renkler sende kalır.</p></section></div>
-<div id="home">
+<div id="home" class="homeStage2">
 <div id="giftBanner" hidden><span id="giftBannerText"></span><button type="button" id="giftBannerOpen">Aç</button></div>
 <div id="letterBanner" hidden><span id="letterBannerText"></span><button type="button" id="letterBannerOpen">Aç</button></div>
 <div id="buddyBanner" hidden><span id="buddyBannerText"></span><button type="button" id="buddyBannerLeave">Ayrıl</button></div>
 <div id="welcomeBack" hidden><span id="welcomeBackText"></span><button type="button" id="welcomeBackClose" aria-label="Kapat">✕</button></div>
-<div id="goalBanner" class="goalBanner"><span id="goalBannerText"></span><button type="button" id="goalEditBtn" class="link">🎯 Hedef ekle</button></div>
-<form id="goalForm" class="goalForm" hidden><input id="goalTitleIn" type="text" maxlength="40" placeholder="Hedef adı (ör. YKS 2027)"><input id="goalDateIn" type="date" min="2025-01-01" max="2035-12-31"><button type="submit" class="primary">Kaydet</button><button type="button" id="goalClearBtn" class="link">Temizle</button></form>
-<nav><button id="prev" aria-label="Önceki gün">‹</button><select aria-label="Gün seç" id="date"></select><button id="next" aria-label="Sonraki gün">›</button></nav>
-<div id="timeBlindBar" class="tbBar"></div>
-<section id="focus"><div id="scene"><canvas id="garden" width="1200" height="525" role="img" aria-label="Çiçeklerin arasında kitap okuyan pembe fiyonklu kedi"></canvas><div class="line"><small id="day"></small><small id="score"></small></div><button id="resumeBud" class="plantTag" hidden></button><span id="flowerDone" role="status" hidden aria-label="Bir çiçek açtı">🌷</span><div id="progress"><div id="bar"></div></div>
-</div><small id="label"></small><h2 id="name"></h2><p id="hint"></p><div class="heroPostponeRow"><button type="button" id="splitBtn" class="link" hidden>✂️ Küçük adımlara böl</button><button type="button" id="postponeCurBtn" class="link" hidden>↪ Yarına ertele</button></div><div id="microBox" hidden></div><div id='dayPhoto'></div><div id="energyBar"><span id="energyLabel">Bugün pilim:</span><button type="button" data-energy="high">⚡ Yüksek</button><button type="button" data-energy="medium">🌤️ Orta</button><button type="button" data-energy="low">🪫 Düşük</button></div><div id="moodBar" class="moodBar"></div><div id="miniControls"><button id="tiny" class="primary">2 dakika başla</button><button type="button" id="warm5Btn" class="wide">⚡ 5 dk Isınma</button><button type="button" id="decideBtn" class="wide">🎲 Karar veremiyorum, seç!</button></div><div id="gardenPlay">
 
-<div class="petline"><span id="petText"></span> <button id="petMore" hidden>5 dakika daha</button><button id="petRest" hidden>Bugünlük yeter</button></div><div id="petCareBar" class="petCareBar"></div>
-<details id="gameMenu"><summary>🎀 Bahçede oyna</summary>
-<div class="gameGrid"><button id="calm">Sade odak</button><button id="lowEnergy">🔋 Sadece 1 Şey</button><button id="motion">Hareketi kapat</button><button id="deal">🎴 Hangisi önce?</button><button id="fog">🌦️ Bugün biraz sisliyim</button><button id="bookmark">🌱 Burada bırak</button><button id="bubbleOpen">🫧 Aklıma geldi</button><button id="songOpen">🎵 Bir şarkılık görev</button><button id="dopamineOpen">✨ Dopamin menüsü</button><button id="letterOpen">💌 Zaman Kapsülü</button><button id="postcardBtn">📸 Kartpostal indir</button><button id="petToggle"></button><button id="soundToggle"></button></div>
-</details>
-<div id="gameBox" hidden></div></div>
-<button type="button" id="quickLowEnergy" class="link">🔋 Sadece 1 Şey</button><div id="visModeHome" class="visModeBar"><button type="button" data-vis="pie">🥧 Pasta</button><button type="button" data-vis="hourglass">⏳ Kum Saati</button><button type="button" data-vis="ring">⭕ Halka</button><button type="button" id="bigTimerOpenHome" class="visBigBtn" title="Tam ekran görsel sayaç">📺 Büyük</button></div><div id="clockWrap" class="clockWrapVis"><canvas id="homeVisCanvas" class="homeVisCanvas" width="116" height="116" aria-hidden="true"></canvas><svg id="timeRing" viewBox="0 0 40 40" aria-hidden="true"><circle class="ringBg" cx="20" cy="20" r="16"/><circle id="ringArc" class="ringFg" cx="20" cy="20" r="16" stroke-dasharray="100.53" stroke-dashoffset="0"/></svg><div class="clockReadout"><div class="clockLine"><span id="timerBud" aria-hidden="true">🌱</span><div id="clock"></div></div><div id="phaseBadgeHome" class="phaseBadge"></div></div></div><div id="endClock" class="small"></div><div id="pomoDots" aria-live="polite"></div><div id="careCard" hidden><button type="button" id="careWater">💧 Su içtim</button><button type="button" id="careStretch">🙆 Esnedim</button><button type="button" id="careDopamine">🎲 Mola ödülü</button><button type="button" id="careBreak">☕ 5 dk Mola</button></div><div id="bodyDoubleBar" class="bdBar" hidden><span class="bdPulse"><span class="bdDot"></span><span id="bodyDoubleText"></span></span><button type="button" id="bodyDoubleMute" class="bdMuteBtn">🤫</button></div><div id="parkCloudWrap" class="cloudWrap"></div><div id="focusCamWrap" class="camCard"></div><div id="focusTools"><button id="focusNote">Balon notu</button><button id="timeTools">Süre araçları</button></div>
-<button id="start" class="link">▶ 5 dakika başla</button><button id="finish" class="wide"></button><button class="link" id="swap">Başka görev seç ↻</button><button class="link" id="reset">Sayacı sıfırla</button><div id="status" role="status"></div></section>
-<div id="homeSide" class="homeSide"><section id="dailyPlannerCard" class="dpCard"></section><section class="line"><div><div id="hearts"></div><b id="left"></b></div><button id="gift"></button></section><details><summary id="summary"></summary><div id="list"></div><button type="button" id="carryOver" class="wide" hidden>Kalanları bugüne taşı 🌱</button><p class="small">Kesir, kalan işin bugünkü parçası. Yüzde, kitapta ulaşacağın yaklaşık düzey. İlk adım isteğe bağlı. Gün değiştirince sayaç duraklar.</p></details><div id="prideStarCard" class="prideCard"></div><details><summary id="collection"></summary><div class="album" id="album"></div><p class="small">Bir günü seçerek geri dönebilirsin. Ara verirsen topladığın fiyonklar sende kalır.</p></details></div>
-</div><p id="save" class="small"></p></main>
+<!-- BLOK 1: GÜN DURUMU & GERİ AL (Paket B) -->
+<div id="fbDayStateBanner" class="fbDayStateBanner" hidden></div>
+<div id="fbUndoBar" class="fbUndoBar" hidden role="status" aria-live="polite"></div>
+
+<!-- BLOK 2: ODAK KARTI (Birincil Odak) -->
+<section id="focus" class="focusCardStage2">
+ <!-- 1. Tarih ve kısa bağlam -->
+ <div class="focusTopMeta">
+  <nav class="dayNavCompact"><button id="prev" aria-label="Önceki gün">‹</button><select aria-label="Gün seç" id="date"></select><button id="next" aria-label="Sonraki gün">›</button></nav>
+  <small id="label" class="focusCtxLabel"></small>
+ </div>
+ <!-- 2. Sıradaki görev adı -->
+ <h2 id="name" class="focusTaskTitle"></h2>
+ <!-- 3. Tek satırlık kısa açıklama -->
+ <p id="hint" class="focusTaskHint"></p>
+ <!-- 5. Birincil CTA: 2 dakika başla / Odağa başla (Tek baskın CTA) -->
+ <div id="miniControls" class="primaryCtaWrap"><button id="tiny" class="primary primaryCtaBtn">▶ 2 dakika başla</button></div>
+ <div id="emptyDayActions" class="emptyDayActions" hidden>
+  <button type="button" id="emptyAddTaskBtn" class="primary primaryCtaBtn">＋ İlk görevini ekle</button>
+  <button type="button" id="emptyFreeFocusBtn" class="emptyDaySecondaryLink">⏱ Serbest odak oturumu</button>
+ </div>
+
+ <div class="heroPostponeRow"><button type="button" id="splitBtn" class="link" hidden>✂️ Küçük adımlara böl</button><button type="button" id="postponeCurBtn" class="link" hidden>↪ Yarına ertele</button></div>
+ <div id="microBox" hidden></div><div id="dayPhoto"></div>
+
+ <!-- Kompakt Göreve Bağlı Sayaç -->
+ <div id="clockWrap" class="clockWrapVis" role="button" tabindex="0" aria-label="Büyük görsel sayacı aç"><canvas id="homeVisCanvas" class="homeVisCanvas" width="116" height="116" aria-hidden="true"></canvas><svg id="timeRing" viewBox="0 0 40 40" aria-hidden="true"><circle class="ringBg" cx="20" cy="20" r="16"/><circle id="ringArc" class="ringFg" cx="20" cy="20" r="16" stroke-dasharray="100.53" stroke-dashoffset="0"/></svg><div class="clockReadout"><div class="clockLine"><span id="timerBud" aria-hidden="true">🌱</span><div id="clock"></div></div><div id="phaseBadgeHome" class="phaseBadge"></div><div id="endClock" class="small"></div></div></div>
+ <div id="pomoDots" aria-live="polite"></div>
+ <div id="bodyDoubleBar" class="bdBar" hidden><span class="bdPulse"><span class="bdDot"></span><span id="bodyDoubleText"></span></span><button type="button" id="bodyDoubleMute" class="bdMuteBtn" aria-label="Vücut ikizi sesini değiştir">🤫</button></div>
+ <div id="careCard" hidden><button type="button" id="careWater">💧 Su içtim</button><button type="button" id="careStretch">🙆 Esnedim</button><button type="button" id="careBreak">☕ 5 dk Mola</button></div>
+
+ <div class="focusMainActions">
+  <button id="finish" class="wide finishMainBtn"></button>
+  <div class="focusSubLinks">
+   <button id="start" class="link">▶ Odağa başla</button>
+   <button class="link" id="swap">Başka görev ↻</button>
+   <button class="link" id="reset">Sıfırla</button>
+   <button type="button" id="bigTimerOpenHome" class="link">📺 Büyük sayaç</button>
+  </div>
+ </div>
+ <div id="status" role="status"></div>
+
+ <!-- "Başlamak zor geliyorsa" — Paket B: Görev akışına bütünleşik 3 seçenek -->
+ <details id="stuckDrawer" class="stuckDrawer">
+  <summary id="stuckSummary">🫧 Başlamak zor geliyorsa</summary>
+  <div class="stuckGrid3">
+   <button type="button" id="stuckTwoMinBtn" class="stuckOptBtn">⏱ 2 dakikalık başlangıç</button>
+   <button type="button" id="stuckSplitBtn" class="stuckOptBtn">✂️ Küçük adımlara böl</button>
+   <button type="button" id="stuckBodyDoubleBtn" class="stuckOptBtn">🪞 Body doubling</button>
+  </div>
+ </details>
+ <details id="moreFocusOpts" class="moreFocusOpts">
+   <summary id="moreFocusSummary">Diğer odak ayarları</summary>
+   <div id="focusCamWrap" class="camCard camInlineCard"></div>
+   <div id="visModeHome" class="visModeBar"><button type="button" data-vis="pie">🥧 Pasta</button><button type="button" data-vis="hourglass">⏳ Kum Saati</button><button type="button" data-vis="ring">⭕ Halka</button></div>
+   <div id="energyBar"><span id="energyLabel">Bugün pilim:</span><button type="button" data-energy="high">⚡ Yüksek</button><button type="button" data-energy="medium">🌤️ Orta</button><button type="button" data-energy="low">🪫 Düşük</button></div>
+   <div id="moodBar" class="moodBar"></div>
+   <div class="moreRowBtns"><button type="button" id="decideBtn" class="wide">🎲 Bana bir görev seç</button><button type="button" id="quickLowEnergy" class="wide">🪫 Bugünü hafiflet</button><button type="button" id="warm5Btn" class="wide">⚡ 5 dk Isınma</button><button id="focusNote" class="wide">🫧 Balon notu</button><button id="timeTools" class="wide">🎧 Odak sesleri & kronometre</button></div>
+   <div id="parkCloudWrap" class="cloudWrap"></div>
+   <div id="gardenPlay">
+    <div class="petline"><span id="petText"></span> <button id="petMore" hidden>5 dakika daha</button><button id="petRest" hidden>Bugünlük yeter</button></div>
+    <div id="petCareBar" class="petCareBar"></div>
+    <details id="gameMenu"><summary>🎀 Bahçe araçları</summary>
+     <div class="gameGrid"><button id="calm">Sade odak</button><button id="lowEnergy">🔋 Sadece 1 Şey</button><button id="motion">Hareketi kapat</button><button id="deal">🎴 Hangisi önce?</button><button id="fog">🌦️ Bugün biraz sisliyim</button><button id="bookmark">🌱 Burada bırak</button><button id="bubbleOpen">🫧 Aklıma geldi</button><button id="postcardBtn">📸 Kartpostal indir</button><button id="petToggle"></button><button id="soundToggle"></button></div>
+    </details>
+    <div id="gameBox" hidden></div>
+   </div>
+ </details>
+</section>
+
+<!-- BLOK 3: BUGÜNKÜ GÖREVLER VE ÖDÜL İLERLEMESİ -->
+<div id="homeSide" class="homeSide">
+ <section id="todayTasksCard" class="todayTasksCard">
+  <details id="todayTasksDet" open>
+   <summary id="summary"></summary>
+   <form id="homeQuickAddForm" class="homeQuickAdd"><input id="homeQuickAddIn" type="text" maxlength="80" placeholder="Bugüne hızlı görev ekle (örn. Matematik 25dk)..." aria-label="Bugüne hızlı görev ekle"><button type="submit" class="primary">＋</button></form>
+   <div id="list"></div>
+   <button type="button" id="carryOver" class="wide" hidden>Kalanları bugüne taşı 🌱</button>
+  </details>
+ </section>
+ <section id="todayGardenPreview" class="todayGardenPreviewCard">
+  <div class="todayGardenPreviewHead">
+   <span class="todayGardenPreviewTitle">🌿 Bahçem</span>
+   <button type="button" id="openFullGardenBtn" class="link todayGardenOpenBtn">Tam boy aç →</button>
+  </div>
+  <div id="scene" class="sceneCompact"><canvas id="garden" width="1200" height="525" role="img" aria-label="Çiçeklerin arasında kitap okuyan pembe fiyonklu kedi"></canvas><div class="line"><small id="day"></small><small id="score"></small></div><button id="resumeBud" class="plantTag" hidden></button><span id="flowerDone" role="status" hidden aria-label="Bir çiçek açtı">🌷</span><div id="progress"><div id="bar"></div></div></div>
+ </section>
+ <section class="line rewardCardStage2"><div><div id="hearts"></div><b id="left"></b></div><button id="gift" hidden></button></section>
+ <details id="timeCompassDet" class="timeCompassDet">
+  <summary>🧭 Zaman pusulası</summary>
+  <section id="timeBlindBar" class="tbBar compassCard tbBarSecondary" aria-label="Zaman Pusulası"></section>
+ </details>
+ <details id="homeExtraDetails" class="homeExtraDetails">
+  <summary id="homeExtraSummary">✨ Hedef sayacı, fiyonk koleksiyonu ve diğer araçlar</summary>
+  <div id="goalBanner" class="goalBanner"><span id="goalBannerText"></span><button type="button" id="goalEditBtn" class="link">🎯 Hedef ekle</button></div>
+  <form id="goalForm" class="goalForm" hidden><input id="goalTitleIn" type="text" maxlength="40" placeholder="Hedef adı (ör. YKS 2027)"><input id="goalDateIn" type="date" min="2025-01-01" max="2035-12-31"><button type="submit" class="primary">Kaydet</button><button type="button" id="goalClearBtn" class="link">Temizle</button></form>
+  <section id="dailyPlannerCard" class="dpCard"></section>
+  <div id="prideStarCard" class="prideCard"></div>
+  <details><summary id="collection"></summary><div class="album" id="album"></div><p class="small">Bir günü seçerek geri dönebilirsin. Ara verirsen topladığın fiyonklar sende kalır.</p></details>
+ </details>
+</div>
+</div>
+<p id="save" class="small"></p></main>
 <dialog id="prize" aria-labelledby="win"><div class="icon" id="sticker"></div><h2 id="win"></h2><p id="reward"></p><button id="back" class="primary">Bahçeme dön</button></dialog><button id="oneUndo" hidden>Görev tamamlandı · Geri al ↩</button><button type="button" id="infoFab" class="infoFab" aria-label="Kullanım rehberi" title="Kullanım rehberi">i</button>
 <dialog id="guideDlg" class="guideDlg" aria-labelledby="guideTitle">
  <div class="guideTop"><span id="guideStepCount" class="guideStepCount">1 / 8</span><span id="guideTag" class="guideTag"></span><button type="button" id="guideSkipBtn" class="link">Atla ✕</button></div>
@@ -493,9 +606,28 @@ textarea{min-height:98px;resize:vertical}
  <div class="guideActions"><button type="button" id="guidePrevBtn" class="wide">← Geri</button><button type="button" id="guideNextBtn" class="primary">İleri →</button></div>
 </dialog>
 <dialog id="bigTimerDlg" class="bigTimerDlg" aria-labelledby="bigTimerTask"><div class="bigTop"><span id="bigTimerTask" class="bigTask"></span><button type="button" id="bigTimerClose" class="link">✕</button></div><div id="visModeBig" class="visModeBar"><button type="button" data-vis="pie">🥧 Pasta</button><button type="button" data-vis="hourglass">⏳ Kum Saati</button><button type="button" data-vis="ring">⭕ Halka</button></div><div class="bigStage"><canvas id="bigVisCanvas" class="bigVisCanvas" width="260" height="260" aria-hidden="true"></canvas><svg id="bigRingSvg" class="bigRingSvg" viewBox="0 0 180 180" aria-hidden="true"><circle class="studioRingBg" cx="90" cy="90" r="78"/><circle id="bigRingArc" class="studioRingFg" cx="90" cy="90" r="78" stroke-dasharray="490.09" stroke-dashoffset="0"/></svg></div><div id="bigTimerDigits" class="bigDigits"></div><div id="bigTimerPhase" class="phaseBadge phaseBadgeCenter"></div><div id="bigTimerEnd" class="small bigEnd"></div><div class="bigActions"><button type="button" id="bigTimerToggle" class="primary"></button><button type="button" id="bigTimerReset" class="wide"></button></div></dialog>
+<dialog id="profileMenuDlg" class="profileMenuDlg" aria-labelledby="profileMenuTitle">
+ <div class="pmHead"><strong id="profileMenuTitle">👤 Profil ve Ayarlar</strong><button type="button" id="profileMenuClose" class="link" aria-label="Kapat">✕</button></div>
+ <div class="pmList">
+  <button id="acctBtn" type="button" class="pmItem">👤 Giriş / Hesap aç</button>
+  <button id="pmBackupBtn" type="button" class="pmItem">💾 Yedek indir / geri yükle</button>
+  <button id="socialBtn" type="button" class="pmItem">👥 Sosyal</button>
+  <button id="langBtn" type="button" class="pmItem" aria-label="Language / Dil">🌐 TR</button>
+  <button id="pmGuideBtn" type="button" class="pmItem">📖 Kullanım rehberi</button>
+  <button id="feedbackBtn" type="button" class="pmItem">💌 İstek / Şikayet</button>
+ </div>
+</dialog>
 <div id="pop" aria-live="polite"></div>
-<script src="device.js"></script>
-<script src="garden-modules.js?v=47"></script>
+<script>
+window.FIYONK_BUILD_META=Object.freeze({version:'0.39.0-rc.5-final-release-readiness',stage:'final-release-readiness',channel:'rc-preview',productionDeployAllowed:false,autoCutoverAllowed:false,cloudWritesBlocked:true});
+(function(){try{var ch=window.FIYONK_BUILD_META.channel;if(ch==='rc-preview'||ch==='alpha-preview'){var dev=new URLSearchParams(location.search).get('dev');if(dev==='idb-selftest'){location.replace('./idb-selftest.html');}else if(dev==='test-center'){location.replace('./rc-test-center.html');}}}catch(_){}})();
+</script>
+<script src="device.js?v=67"></script>
+<script src="garden-modules.js?v=67"></script>
+<script src="garden-data-arch.js?v=67"></script>
+<script src="garden-adhd-engine.js?v=67"></script>
+<script src="garden-yks-engine.js?v=67"></script>
+<script src="garden-app-bridge.js?v=67"></script>
 <script>
 (async function init(){
 
@@ -979,19 +1111,19 @@ function paintGarden(hearts,won,complete,phase=0){
 }
 const days=[];let baseDays=[]
 const $=id=>document.getElementById(id)
-const key='garden-mobile-v1'
+const key='fiyonk-rc-0390rc5:garden-mobile-v1'
 const icons=['🍓','🍒','🌷','🌼','🌙','⭐','🦋','🎀','👑']
 const icon=i=>icons[Math.floor(i/5)%icons.length]
 const duration=300000
 const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'})
-let lang=localStorage.getItem('fiyonk-lang')||'tr',themeName=localStorage.getItem('fiyonk-theme')||'rose',fontName=localStorage.getItem('fiyonk-font')||'rounded'
+let lang=localStorage.getItem('fiyonk-rc-0390rc5:lang')||'tr',themeName=localStorage.getItem('fiyonk-rc-0390rc5:theme')||'rose',fontName=localStorage.getItem('fiyonk-rc-0390rc5:font')||'rounded'
 const T=()=>window.GardenI18n?.[lang==='en'?'en':'tr']||{}
-function applyTheme(name){themeName=name||'rose';document.documentElement.dataset.theme=themeName;try{localStorage.setItem('fiyonk-theme',themeName)}catch{}}
-function applyFont(name){fontName=name||'rounded';document.documentElement.dataset.font=fontName;try{localStorage.setItem('fiyonk-font',fontName)}catch{}}
+function applyTheme(name){themeName=name||'rose';document.documentElement.dataset.theme=themeName;try{localStorage.setItem('fiyonk-rc-0390rc5:theme',themeName)}catch{}}
+function applyFont(name){fontName=name||'rounded';document.documentElement.dataset.font=fontName;try{localStorage.setItem('fiyonk-rc-0390rc5:font',fontName)}catch{}}
 let index=Math.max(0,days.findIndex(d=>d.date===today))
 let all={}, toast, damaged=false, readable=true
 const within=(v,limit)=>Number.isInteger(v)&&v>=0&&v<limit
-const localKey='garden4-cache'
+const localKey='fiyonk-rc-0390rc5:garden4-cache'
 let writing=false,ready=false,dirty=false,lastSnapshot='',importing=false,configured=false
 const emptyPlan=()=>({plans:[],questions:[],dates:[],calm:false})
 let planner=emptyPlan()
@@ -1027,7 +1159,7 @@ function valid(s){
  list(s.tools.cards)&&s.tools.cards.every(c=>c&&(!c.photo||/^[a-f0-9]{64}$/.test(c.photo))&&[c.id,c.q,c.a,c.subject].every(str))&&list(s.tools.earned)&&
  Object.values(s.progress).every(v=>v&&list(v.done)&&v.done.every(Number.isInteger))
 }
-const journalKey='garden-mobile-pending'
+const journalKey='fiyonk-rc-0390rc5:garden-mobile-pending'
 function checkState(s){
  const dates=s?.baseDays
  return Array.isArray(dates)&&dates.length<=3660&&dates.every(d=>d&&typeof d.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d.date)&&typeof d.title==='string'&&typeof d.first==='string'&&typeof d.reward==='string'&&Array.isArray(d.tasks)&&d.tasks.every(t=>Array.isArray(t)&&t.length===2&&t.every(v=>typeof v==='string')))&&new Set(dates.map(d=>d.date)).size===dates.length&&valid(s)
@@ -1051,6 +1183,7 @@ async function flush(){
   }
   try{localStorage.removeItem(journalKey)}catch{}
   statusText(T().saved||'✓ Kaydedildi')
+  try{if(window.GardenAppDataBridge){window.GardenAppDataBridge.onLegacySaved(snapshot(),window.__fiyonkPendingMutationHint||null);}else if(window.FIYONK_BUILD_META&&(window.FIYONK_BUILD_META.channel==='rc-preview'||window.FIYONK_BUILD_META.channel==='alpha-preview')&&window.FIYONK_BUILD_META.productionDeployAllowed===false&&window.GardenTaskShadowRunner&&window.GardenTaskShadowRunner.isEnabled()){window.GardenTaskShadowRunner.notifyLegacySaved({mutationHint:window.__fiyonkPendingMutationHint||null,stateProvider:function(){return snapshot()}});}window.__fiyonkPendingMutationHint=null;}catch(_shadowNotifyErr){}
  }catch{dirty=true;statusText(T().savePending||'Kayıt bekliyor · Yeniden dene',true)}
  finally{writing=false}
 }
@@ -1139,6 +1272,8 @@ function offset(s,n){return iso(new Date(Date.parse(s)+n*86400000))}
 function weekDay(d){return (new Date(d).getUTCDay()+6)%7}
 function dateDiff(a,b){return Math.round((Date.parse(b)-Date.parse(a))/86400000)}
 function pretty(d){return new Date(d).toLocaleDateString(lang==='en'?'en-US':'tr-TR',{day:'numeric',month:'long',weekday:'long',timeZone:'UTC'})}
+function prettyShort(d){if(!d)return '';return new Date(d).toLocaleDateString(lang==='en'?'en-US':'tr-TR',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}
+function prettyMonthYear(d){if(!d)return '';return new Date(d).toLocaleDateString(lang==='en'?'en-US':'tr-TR',{month:'long',year:'numeric',timeZone:'UTC'})}
 function unique(){return crypto.randomUUID()}
 function entries(p){
  const dates=[]
@@ -1266,7 +1401,7 @@ function tick(){
  const d=data()
  if(d.end){
   d.remaining=Math.max(0,d.end-Date.now())
-  if(!d.remaining){d.end=0;tools.focusMinutes=(tools.focusMinutes||0)+Math.max(1,Math.round((d.total||duration)/60000));if(!play.pomosToday||play.pomosToday.date!==today)play.pomosToday={date:today,count:0};play.pomosToday.count++;renderPomoDots();window.GardenAudio?.chime(play.sound!==false);message(lang==='en'?'Time is up ♥':'Süre doldu ♥');if(typeof onFocusBreakOpenCloud==='function')onFocusBreakOpenCloud();save()}
+  if(!d.remaining){d.end=0;const sessMins=Math.max(1,Math.round((d.total||duration)/60000));tools.focusMinutes=(tools.focusMinutes||0)+sessMins;if(typeof finalizeFocusSession==='function')finalizeFocusSession('timer_completed',d.total||duration);if(window.GardenFocusCam?.isActive())window.GardenFocusCam.stop('timer_done');if(!play.pomosToday||play.pomosToday.date!==today)play.pomosToday={date:today,count:0};play.pomosToday.count++;renderPomoDots();window.GardenAudio?.chime(play.sound!==false);message(lang==='en'?'Time is up ♥':'Süre doldu ♥');if(typeof onFocusBreakOpenCloud==='function')onFocusBreakOpenCloud();save()}
  }
  const working=!!d.end&&tab==='home'
  if($('app').classList.toggle('working',working)!==lastWorking){
@@ -1275,17 +1410,19 @@ function tick(){
  const seconds=Math.ceil(d.remaining/1000)
  const idle=d.remaining===(d.total||duration)&&!d.end
  $('clock').textContent=idle?'':Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')
- const ec=$('endClock');if(ec){if(d.pick<0||!seconds)ec.textContent='';else{const mins=Math.max(1,Math.round(d.remaining/60000));const endTs=d.end||(Date.now()+d.remaining);const hm=new Date(endTs).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});ec.textContent=d.end?('🕒 '+(T().finishRunningPre||'Tahmini bitiş: ')+hm):('🕒 '+(lang==='en'?mins+' min session · ends ~'+hm:mins+' dk oturum · ~'+hm+' bitiş'))}}
+ const ec=$('endClock');if(ec){if(d.pick<0||!seconds)ec.textContent='';else{const mins=Math.max(1,Math.round(d.remaining/60000));const endTs=d.end||(Date.now()+d.remaining);const hm=new Date(endTs).toLocaleTimeString(lang==='en'?'en-GB':'tr-TR',{hour:'2-digit',minute:'2-digit',hour12:false});ec.textContent=d.end?('🕒 '+(T().finishRunningPre||'Tahmini bitiş: ')+hm):('🕒 '+(lang==='en'?mins+' min session · ends ~'+hm:mins+' dk oturum · ~'+hm+' bitiş'))}}
  const arc=$('ringArc'),bud=$('timerBud'),sArc=$('studioRingArc');const totalMs=d.total||duration,ratio=idle?0:1-Math.min(1,d.remaining/totalMs);if(arc){arc.style.strokeDashoffset=String(100.53*ratio);if(bud)bud.textContent=ratio>.85?'🌸':ratio>.45?'🌷':'🌱'}if(sArc){sArc.style.strokeDashoffset=String(490.09*ratio)}if(typeof renderVisualTimers==='function')renderVisualTimers(1-ratio,totalMs,!!d.end,idle,seconds)
  $('careCard').hidden=seconds>0||idle
- $('start').textContent=d.end?(T().timerPause||'Ⅱ  Duraklat'):!seconds?(T().timerNew||'▶  Yeni tur başlat'):idle?(lang==='en'?'▶  Start '+format(d.total||duration,true):'▶  '+format(d.total||duration,true)+' başla'):(T().timerResume||'▶  Devam et')
+ $('start').textContent=d.end?(T().timerPause||'Ⅱ  Duraklat'):!seconds?(T().timerNew||'▶  Yeni tur başlat'):idle?(lang==='en'?'▶  Start '+format(d.total||duration,true):'▶  '+format(d.total||duration,true)+' başla'):(T().timerResume||'▶  Devam et');if($('tiny')){$('tiny').textContent=d.end?(lang==='en'?'Ⅱ Pause focus':'Ⅱ Odağı duraklat'):idle?(lang==='en'?'▶ Start 2 min':'▶ 2 dakika başla'):(lang==='en'?'▶ Resume focus':'▶ Odağa devam et')}
  $('reset').hidden=idle
  $('status').textContent=!seconds?(T().timerDoneStatus||'Süre bitti. Mola verebilir veya yeni tur başlatabilirsin.'):''
  syncTools();refreshPet()
- $('tiny').hidden=d.pick<0||!!d.end
- $('tiny').textContent=(!idle&&seconds>0)?(lang==='en'?'Continue focus':'Odağa devam et'):(lang==='en'?'2 min start':'2 dakika başla')
- $('start').hidden=tab==='home'&&!d.end
- if(d.end)$('start').hidden=false
+ const _isEmptyDay=tasks().length===1&&!d.end&&idle;
+ $('tiny').hidden=_isEmptyDay;
+ if($('miniControls'))$('miniControls').hidden=_isEmptyDay;
+ if($('emptyDayActions'))$('emptyDayActions').hidden=!_isEmptyDay;
+ $('tiny').textContent=d.end?(lang==='en'?'Ⅱ Pause focus':'Ⅱ Odağı duraklat'):(!idle&&seconds>0)?(lang==='en'?'▶ Resume focus':'▶ Odağa devam et'):(lang==='en'?'▶ Start 2 min':'▶ 2 dakika başla')
+ $('start').hidden=true
  if(typeof updateBodyDouble==='function')updateBodyDouble(working)
 
 }
@@ -1306,7 +1443,7 @@ function mark(j){
  const d=data(),pos=d.done.indexOf(j)
  if(pos<0){
   d.done.push(j)
-  if(j===d.pick&&d.end){d.end=0;d.remaining=d.total||duration}
+  if(j===d.pick&&d.end){if(typeof finalizeFocusSession==='function')finalizeFocusSession('task_completed');d.end=0;d.remaining=d.total||duration}
   const flower=$('flowerDone');flower.hidden=false;flower.classList.remove('opening');void flower.offsetWidth;flower.classList.add('opening')
   undoTask({date:dayKey(),id:taskId(j)})
   celebrate(d.done.length===3?22:14)
@@ -1362,10 +1499,11 @@ function render(){
   $('hint').textContent=T().freeHint||'Takvimden kitap veya rutin ekleyebilirsin.'
   $('label').textContent=lang==='en'?'FREE DAY':'SERBEST GÜN'
  }
- $('left').textContent=d.gift?(T().bowYours||'Fiyonk senin'):hearts>=3?(T().giftReady||'Paket hazır!'):(3-hearts)+' '+(T().heartsLeft||'kalp kaldı')
+ $('left').textContent=d.gift?(T().bowYours||'Fiyonk senin'):hearts>=3?(lang==='en'?'3 / 3 hearts complete ✨':'3 / 3 kalp tamamlandı ✨'):(lang==='en'?hearts+' / 3 hearts today':'Bugün '+hearts+' / 3 kalp')
  $('hearts').textContent='♥'.repeat(Math.min(3,hearts))+'♡'.repeat(Math.max(0,3-hearts))
- $('gift').disabled=hearts<3&&!d.gift
- $('gift').textContent=d.gift?(T().seeReward||'Ödülümü gör ')+icon(index):hearts>=3?(T().openGift||'🎁 Sürprizi aç'):(T().giftLocked||'🎁  3 kalpte açılır')
+ $('gift').hidden=!d.gift
+ $('gift').disabled=!d.gift
+ if(d.gift)$('gift').textContent=(T().seeReward||'Ödülümü gör ')+icon(index)
  $('summary').textContent=(T().tasksSummary||'Günün görevleri')+'  ·  '+n+' / '+(t.length-1)
  const curDate=days[index].date,curRows=rows(curDate)
  const pBtn=$('postponeCurBtn')
@@ -1373,9 +1511,43 @@ function render(){
   const canPostpone=pick>0&&curRows[pick-1]&&!d.done.includes(pick)
   pBtn.hidden=!canPostpone
   pBtn.textContent=lang==='en'?'↪ Postpone to tomorrow':'↪ Yarına ertele'
-  pBtn.onclick=()=>{if(curRows[pick-1])postponeTaskTo(curDate,curRows[pick-1],offset(curDate,1))}
+  pBtn.onclick=()=>{if(curRows[pick-1]){const _r=curRows[pick-1];const _to=offset(curDate,1);postponeTaskTo(curDate,_r,_to);try{if(window.GardenAppDataBridge&&window.GardenUXController){window.GardenAppDataBridge.recordUndoableAction('Görev yarına ertelendi',{kind:'date_moves',moves:[{taskId:_r.id||_r.title,fromDate:curDate,toDate:_to}]});window.GardenUXController.showUndoBar('Görev yarına ertelendi',()=>{postponeTaskTo(_to,_r,curDate)})}}catch(_){}}}
  }
+ try{
+  if(window.GardenAppDataBridge && window.GardenUXController){
+   if(!window.GardenAppDataBridge.isWired()){
+    window.GardenAppDataBridge.init({
+     getRawState: ()=>snapshot(),
+     onSave: ()=>changed(),
+     onRender: ()=>render(),
+     getCurrentDate: ()=>days[index]?.date,
+     isLowEnergy: ()=>document.body.classList.contains('lowEnergy')||!!play.lowEnergy,
+     toggleLowEnergy: ()=>{const lb=$('lowEnergy');if(lb)lb.click()}
+    });
+   }
+   const _daySum=window.GardenAppDataBridge.getUnifiedDaySummary(curDate,snapshot(),{lowEnergy:!!play.lowEnergy});
+   window.GardenUXController.renderDayStateBanner(_daySum,{
+    onFocusQuickAdd: ()=>{const q=$('homeQuickAddIn');if(q){const det=$('todayTasksDet');if(det)det.open=true;q.focus()}},
+    onRedistribute: ()=>{
+     const _st=snapshot();
+     const _eLvl=play.lowEnergy?'low':(play.energy||'medium');const _capMin=window.GardenYKSEngine?window.GardenYKSEngine.getCanonicalDailyCapacityMin(_st,{energy:_eLvl}):120;const _r=window.GardenAppDataBridge.redistributeExcessTasks(_st,curDate,{availableMinutes:_capMin,energy:_eLvl});
+     if(_r&&_r.noCapacityFound){
+      message(_r.message||'Uygun kapasiteli gün bulunamadı; plan değiştirilmedi.');
+      return;
+     }
+     if(_r&&_r.movedCount>0){
+      changed();render();
+      window.GardenUXController.showUndoBar(_r.movedCount+' görev sonraki günlere dağıtıldı',()=>{window.GardenAppDataBridge.undoLastAction()});
+     }
+    },
+    onToggleLowEnergy: ()=>{const lb=$('lowEnergy');if(lb)lb.click()}
+   });
+   if(typeof window.GardenUXController.renderPersonalAnalyticsCard==='function'){window.GardenUXController.renderPersonalAnalyticsCard(snapshot())}
+  }
+ }catch(err){window.GardenDiagnostics?.recordError('render.bridge',err)}
  const list=$('list')
+ const todayCard=$('todayTasksCard')
+ if(todayCard)todayCard.hidden=t.length===1
  list.parentElement.hidden=t.length===1
  list.replaceChildren()
  t.forEach(([name,desc],j)=>{
@@ -1442,11 +1614,16 @@ $('start').onclick=()=>{
  window.GardenAudio?.unlock()
  const d=data()
  tick()
- if(d.end)d.end=0
- else{
+ if(d.end){
+  d.end=0
+  if(typeof pauseFocusSession==='function')pauseFocusSession()
+  if(window.GardenFocusCam?.isActive())window.GardenFocusCam.stop('paused')
+ }else{
   if(!d.remaining)d.remaining=d.total||duration
   closePlay();d.petRested=false;remember();showBud()
   d.end=Date.now()+d.remaining
+  if(typeof beginFocusSession==='function')beginFocusSession(d.total||duration)
+  if(typeof maybeAutoStartFocusCam==='function')maybeAutoStartFocusCam()
  }
  tick()
  save()
@@ -1454,8 +1631,10 @@ $('start').onclick=()=>{
 }
 $('reset').onclick=()=>{
  const d=data()
+ if(typeof finalizeFocusSession==='function')finalizeFocusSession('stopped')
  d.remaining=d.total||duration
  d.end=0
+ if(window.GardenFocusCam?.isActive())window.GardenFocusCam.stop('reset')
  tick()
  save()
  try{window.GardenSocial?.updatePresence({focusUntil:null})}catch{}
@@ -1495,7 +1674,7 @@ function cue(el,name){
 }
 function showPage(id){
  const switched=tab!==id
- if(tab==='home'&&id!=='home'&&sceneMode==='song')closePlay()
+ if(tab==='home'&&id!=='home'&&sceneMode==='song')closePlay();if(switched&&id!=='home'&&window.GardenFocusCam?.isActive())window.GardenFocusCam.stop('nav_away')
  tab=id
  $('backup').hidden=id!=='backup'
  if(id==='plan'){selected=days[index].date;displayCalendar();displayPlans();if(typeof renderDailyFlow==='function')renderDailyFlow();if(typeof renderWeeklyBoard==='function')renderWeeklyBoard()}
@@ -1641,6 +1820,8 @@ function browse(){
  filter.hidden=!cards.length
  $('study').disabled=!cards.length
  $('again').disabled=!hard.length
+ $('study').textContent=(lang==='en'?'Shuffle & study':'Karıştır ve çalış')+' ('+cards.length+')'
+ $('again').textContent=(lang==='en'?'Review hard cards':'Tekrar edilecekler')+' ('+hard.length+')'
  $('library').replaceChildren()
  for(const c of cards){
   const div=document.createElement('div')
@@ -1758,6 +1939,11 @@ function dayRow(date){
 function displayCalendar(){
  const area=$('calendar')
  $('when').value=selected
+ const trBanner=$('calSelectedDateTr')
+ if(trBanner){
+  const fullTr=new Date(selected).toLocaleDateString(lang==='en'?'en-US':'tr-TR',{day:'numeric',month:'long',year:'numeric',weekday:'long',timeZone:'UTC'})
+  trBanner.textContent=(view==='month'?prettyMonthYear(selected)+' · ':'')+fullTr
+ }
  area.replaceChildren()
  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)))
  if(view==='day')area.append(dayRow(selected))
@@ -1843,6 +2029,10 @@ function openPlan(isBook,p){
  if($('modeBookBtn'))$('modeBookBtn').setAttribute('aria-pressed',String(!!book))
  if($('modeRoutineBtn'))$('modeRoutineBtn').setAttribute('aria-pressed',String(!book))
  if($('planModeSwitch'))$('planModeSwitch').hidden=!!p
+ if(typeof setPlanSubTab==='function'){
+  const wantTab=book?'resources':'routines'
+  if(activePlanSubTab!==wantTab)setPlanSubTab(wantTab,{keepForm:true})
+ }
  if($('planQuickWrap'))$('planQuickWrap').hidden=!!p
  renderPlanQuickTemplates()
  preview()
@@ -1893,8 +2083,8 @@ if($('daysQuickBox'))$('daysQuickBox').querySelectorAll('[data-wk]').forEach(b=>
  })
  preview()
 })
-$('addBook').onclick=()=>openPlan(true)
-$('addRoutine').onclick=()=>openPlan(false)
+$('addBook').onclick=()=>{setPlanSubTab('resources',{keepForm:true});openPlan(true)}
+$('addRoutine').onclick=()=>{setPlanSubTab('routines',{keepForm:true});openPlan(false)}
 $('planCancel').onclick=()=>someClose()
 function someClose(){cancelReader();editingPlan=null;$('make').hidden=true}
 $('planForm').oninput=preview
@@ -1905,6 +2095,12 @@ $('planForm').onsubmit=e=>{
  if(!value||!value.name){if(value&&!value.name)$('previewPlan').textContent='Adını yaz.';return}
  if(editingPlan&&!confirm('Plan yeniden dağıtılacak. Tarihi veya içeriği değişen görevler yeniden açılır. Kaydetsin mi?'))return
  if(!editingPlan)value.id=unique()
+ if(value.book){
+  value.examTrack=$('examTrack')?.value||'TYT'
+  value.resourceType=$('resourceType')?.value||'kitap'
+  value.completedUnits=Number(editingPlan?.completedUnits||0)
+ }
+ value.revision=Number(editingPlan?.revision||0)+1
  selected=value.begin
  modify(()=>{
   if(editingPlan)Object.assign(editingPlan,value)
@@ -1914,12 +2110,45 @@ $('planForm').onsubmit=e=>{
  $('myPlans').scrollIntoView()
  message('Plan takvimde!')
 }
+let activePlanSubTab='calendar'
+function setPlanSubTab(mode,opts){
+ activePlanSubTab=(mode==='resources'||mode==='routines')?mode:'calendar'
+ const subTabs=document.querySelectorAll('#planSubTabs [data-plantab]')
+ subTabs.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.plantab===activePlanSubTab)))
+ const cal=$('planCalendarSection'),wb=$('weeklyBoardSection'),mp=$('myPlansSection'),df=$('dailyFlowSection'),mk=$('make')
+ if(cal)cal.hidden=(activePlanSubTab!=='calendar')
+ if(wb)wb.hidden=(activePlanSubTab!=='calendar')
+ if(mp)mp.hidden=(activePlanSubTab==='calendar')
+ if(df)df.hidden=(activePlanSubTab!=='routines')
+ if(mk&&!(opts&&opts.keepForm)){editingPlan=null;mk.hidden=true}
+ const head=$('myPlansHeading'),addBtn=$('addPlanInTabBtn')
+ if(head)head.textContent=activePlanSubTab==='routines'?(lang==='en'?'My Routines':'Rutinlerim'):(lang==='en'?'My Resources':'Kaynaklarım')
+ if(addBtn){
+  addBtn.textContent=activePlanSubTab==='routines'?(lang==='en'?'＋ Add routine':'＋ Rutin ekle'):(lang==='en'?'＋ Add resource':'＋ Kaynak ekle')
+  addBtn.onclick=()=>openPlan(activePlanSubTab!=='routines')
+ }
+ displayPlans()
+}
+window.__fiyonkSetPlanSubTab=setPlanSubTab
 function displayPlans(){
  const container=$('myPlans')
  container.replaceChildren()
- if(!planner.plans.length)container.append(elem('p',(T().noPlans||'İlk kitabını veya rutinini ekleyerek başla.'),'small'))
  $('sources').replaceChildren()
- for(const p of planner.plans){
+ for(const p of planner.plans){if(p.book)$('sources').append(new Option(p.name,p.name))}
+ const filteredPlans=activePlanSubTab==='resources'
+  ?planner.plans.filter(p=>!!p.book)
+  :activePlanSubTab==='routines'
+   ?planner.plans.filter(p=>!p.book)
+   :planner.plans
+ if(!filteredPlans.length){
+  const emptyMsg=activePlanSubTab==='resources'
+   ?(lang==='en'?'No resources yet. Tap "+ Add resource" to add your first book or question bank.':'Henüz kaynak eklenmedi. İlk kaynağını eklemek için "＋ Kaynak ekle" butonuna dokun.')
+   :activePlanSubTab==='routines'
+    ?(lang==='en'?'No routines yet. Tap "+ Add routine" to create a daily habit.':'Henüz rutin eklenmedi. Günlük bir rutin oluşturmak için "＋ Rutin ekle" butonuna dokun.')
+    :(T().noPlans||'İlk kitabını veya rutinini ekleyerek başla.')
+  container.append(elem('p',emptyMsg,'small'))
+ }
+ for(const p of filteredPlans){
   const box=elem('div',undefined,'entry')
   const tasks=entries(p),list=elem('details')
   let count=0
@@ -1930,13 +2159,35 @@ function displayPlans(){
    list.append(button((isDone?'✓ ':'')+pretty(item.date)+' · '+item.detail,()=>visit(item.date,item.id),'wide'))
   })
   list.prepend(elem('summary',count+' / '+tasks.length+' '+(T().daysDist||'gün · Dağılımı gör')))
-  box.append(elem('strong',(p.book?'📚 ':'🌷 ')+p.name),elem('small',p.begin+' – '+p.end),list,button(T().editBtn||'Düzenle',()=>openPlan(p.book,p)),button(T().deleteBtn||'Sil',()=>{
+  let yksMetaEl=null,replanBtn=null
+  if(p.book&&window.GardenYKSEngine){
+   try{
+    const m=window.GardenYKSEngine.computeResourceMetrics(p,snapshot(),today)
+    const statusTxt=m.capacityStatus==='completed'?'✓ Tamamlandı':m.capacityStatus==='behind'?'⚠️ Geride':m.capacityStatus==='tight'?'⚡ Yoğun':'🌿 Yolunda'
+    yksMetaEl=elem('div',`${m.examTrack} · ${m.resourceType} · %${m.progressPct} (${m.completedUnits}/${m.totalUnits} ${m.unit}) · Kalan: ${m.remainingUnits} · Günlük yük: ~${m.dailyWorkloadUnits} ${m.unit} (~${m.dailyWorkloadMin} dk) · ${statusTxt}`,'small yksMetricRow')
+    replanBtn=button('📈 İlerleme & Yeniden Planla',()=>{
+     const rawIn=prompt(`${p.name} için tamamlanan toplam ${m.unit} sayısı (0–${m.totalUnits}):`,String(m.completedUnits))
+     if(rawIn===null)return
+     const nextDone=Math.max(0,Math.min(m.totalUnits,Number(rawIn)||0))
+     const rep=window.GardenYKSEngine.replanFutureTasksForResource({planner,play},p.id,nextDone,{todayIso:today})
+     if(rep&&rep.ok){
+      p.completedUnits=nextDone
+      changed();displayPlans();render()
+      message(`İlerleme kaydedildi (${nextDone}/${m.totalUnits}). Geçmiş tamamlananlar korundu.`)
+     }
+    })
+   }catch(err){window.GardenDiagnostics?.recordError('plan.computeResourceMetrics',err)}
+  }
+  box.append(elem('strong',(p.book?'📚 ':'🌷 ')+p.name),elem('small',prettyShort(p.begin)+' – '+prettyShort(p.end)))
+  if(yksMetaEl)box.append(yksMetaEl)
+  box.append(list)
+  if(replanBtn)box.append(replanBtn)
+  box.append(button(T().editBtn||'Düzenle',()=>openPlan(p.book,p)),button(T().deleteBtn||'Sil',()=>{
    if(confirm('Bu plan ve görevleri takvimden silinsin mi?')){
     if(editingPlan===p)someClose()
     modify(()=>planner.plans=planner.plans.filter(x=>x!==p))
    }
   }))
-  if(p.book)$('sources').append(new Option(p.name,p.name))
   container.append(box)
  }
 }
@@ -1957,7 +2208,7 @@ $('addMistake').onclick=()=>showQ()
 $('dismissQ').onclick=()=>{$('mistakeForm').hidden=true;editingQ=null;resetQPhoto()}
 $('mistakeForm').onsubmit=async e=>{
  e.preventDefault()
- const q={topic:$('topicQ').value.trim(),source:$('sourceQ').value.trim(),note:$('noteQ').value.trim(),solution:$('solutionQ').value.trim(),type:$('typeQ').value,due:$('dueQ').value}
+ const q={topic:$('topicQ').value.trim(),source:$('sourceQ').value.trim(),note:$('noteQ').value.trim(),solution:$('solutionQ').value.trim(),type:$('typeQ').value,errorType:$('errorTypeQ')?.value||'bilgi_eksigi',due:$('dueQ').value}
  if($('qSave').disabled)return
  const run=qRun
  if(pendingPhoto){
@@ -1985,8 +2236,10 @@ function displayQuestions(){
  for(const q of [...planner.questions].sort((a,b)=>a.due.localeCompare(b.due))){
   if(![q.topic,q.note,q.solution,q.source].join(' ').toLocaleLowerCase('tr').includes(term))continue
   if(filter!=='Tümü'&&!(filter==='Tekrar zamanı'?q.due<=today&&!q.solved:filter==='Çözüldü'?q.solved:!q.solved&&filter===q.type))continue
+  const errF=$('filterErrorQ')?.value||'all';
+  if(errF!=='all'&&(q.errorType||'bilgi_eksigi')!==errF)continue
   const box=elem('div',undefined,'entry')
-  box.append(elem('small',(q.solved?(T().solvedTag||'✓ Çözüldü'):q.type)+' · '+q.due),elem('strong',q.topic),elem('p',q.source),elem('p',q.note))
+  box.append(elem('small',(q.solved?(T().solvedTag||'✓ Çözüldü'):q.type)+' · '+prettyShort(q.due)),elem('strong',q.topic),elem('p',q.source),elem('p',q.note))
   if(q.photo)box.append(photoAt(q.photo,q.topic))
   if(q.solution){
    const info=elem('details')
@@ -2012,9 +2265,73 @@ function displayQuestions(){
   holder.append(box)
  }
  if(!holder.children.length)holder.append(elem('p',T().noQuestions||'Burada henüz soru yok.','small'))
+ const hasAnyQ=planner.questions.length>0
+ if($('searchQ'))$('searchQ').disabled=!hasAnyQ
+ if($('filterQ'))$('filterQ').disabled=!hasAnyQ
+ if($('filterErrorQ'))$('filterErrorQ').disabled=!hasAnyQ
+ const syncBtn=$('syncReviewTasksBtn')
+ if(syncBtn){
+  let dueCount=0
+  try{
+   if(window.GardenYKSEngine){
+    dueCount=window.GardenYKSEngine.buildDeduplicatedReviewTasks({planner,play,tools},today).reviewTasks.length
+   }else{
+    dueCount=planner.questions.filter(q=>!q.solved&&q.due<=today).length+tools.cards.filter(c=>c.hard||(c.nextDue&&c.nextDue<=today)).length
+   }
+  }catch(_){dueCount=0}
+  syncBtn.disabled=dueCount===0
+  syncBtn.textContent=dueCount>0
+   ?(lang==='en'?'📋 Add due reviews to today ('+dueCount+')':'📋 Tekrar görevlerini bugüne ekle ('+dueCount+')')
+   :(lang==='en'?'📋 No due reviews for today (0)':'📋 Bugüne eklenecek tekrar yok (0)')
+ }
 }
 $('filterQ').onchange=displayQuestions
 $('searchQ').oninput=displayQuestions
+if($('filterErrorQ'))$('filterErrorQ').onchange=displayQuestions
+if($('syncReviewTasksBtn'))$('syncReviewTasksBtn').onclick=()=>{
+ try{
+  if(!window.GardenYKSEngine)return
+  const rev=window.GardenYKSEngine.buildDeduplicatedReviewTasks({planner,play,tools},today)
+  if(!rev.reviewTasks.length){message('Bugün için yeni tekrar görevi yok (zaten eklendi veya bekleyen yok).');return}
+  if(!play.dailyTasks)play.dailyTasks={}
+  if(!Array.isArray(play.dailyTasks[today]))play.dailyTasks[today]=[]
+  for(const rt of rev.reviewTasks){
+   play.dailyTasks[today].push({id:rt.id,reviewKey:rt.reviewKey,name:rt.title,detail:rt.sourceSystem==='archive'?'Arşiv Tekrarı':'Kart Tekrarı',mins:rt.durationMin,prio:true,slot:'',revision:1})
+  }
+  changed();render()
+  message(rev.reviewTasks.length+' tekilleştirilmiş tekrar görevi bugüne eklendi 📋')
+ }catch(err){window.GardenDiagnostics?.recordError('archive.syncReviewTasks',err)}
+}
+function renderMockGaps(){
+ const box=$('mockGapsBox');if(!box||!window.GardenYKSEngine)return
+ const yks=window.GardenYKSEngine.ensureYksState({planner,play})
+ const gaps=window.GardenYKSEngine.analyzeMockExamGaps(yks.mockExams)
+ box.replaceChildren()
+ if(!gaps.priorityTopics.length){box.append(elem('p','Henüz kayıtlı deneme eksiği yok.','small'));return}
+ for(const g of gaps.priorityTopics.slice(0,6)){
+  const row=elem('div',undefined,'paRow')
+  row.append(elem('span',`${g.topic} (${g.frequency}x) · ${g.recommendedAction}`))
+  const addB=button('＋ Bugüne ekle',()=>{
+   if(!play.dailyTasks)play.dailyTasks={}
+   if(!Array.isArray(play.dailyTasks[today]))play.dailyTasks[today]=[]
+   const rk='mockgap:'+g.topic.toLocaleLowerCase('tr')+':'+today
+   if(play.dailyTasks[today].some(x=>x.reviewKey===rk)){message('Bu konu önerisi zaten bugüne eklendi.');return}
+   play.dailyTasks[today].push({id:rk,reviewKey:rk,name:'Deneme eksiği: '+g.topic,detail:'20 dk tekrar + 15 soru',mins:25,prio:true,slot:'',revision:1})
+   changed();render();message(g.topic+' bugünkü görevlere eklendi 🌷')
+  })
+  row.append(addB);box.append(row)
+ }
+}
+if($('mockExamForm'))$('mockExamForm').onsubmit=e=>{
+ e.preventDefault()
+ try{
+  const yks=window.GardenYKSEngine.ensureYksState({planner,play})
+  const weak=($('mockWeakIn').value||'').split(',').map(s=>s.trim()).filter(Boolean)
+  yks.mockExams.push({id:unique(),date:today,name:$('mockNameIn').value.trim(),net:Number($('mockNetIn').value||0),weakTopics:weak})
+  $('mockNameIn').value='';$('mockNetIn').value='';$('mockWeakIn').value=''
+  changed();renderMockGaps();message('Deneme kaydedildi, konu önerileri güncellendi 📊')
+ }catch(err){window.GardenDiagnostics?.recordError('archive.mockExamSubmit',err)}
+}
 function calm(){
  $('app').classList.toggle('calm',planner.calm)
  $('calm').setAttribute('aria-pressed',String(!!planner.calm))
@@ -2023,11 +2340,11 @@ function calm(){
 $('calm').onclick=()=>{planner.calm=!planner.calm;calm();changed()}
 $('tiny').onclick=()=>{
  const d=data()
- if(d.end)return
+ if(d.end){ $('start').click();return }
  if(d.remaining>0&&d.remaining!==(d.total||duration)){ $('start').click();return }
  configure(120)
  $('start').click()
- message('İki dakika • İlk küçük adımı dene')
+ message(lang==='en'?'Two minutes • Try just the first tiny step':'İki dakika • İlk küçük adımı dene')
 }
 $('sync').onclick=()=>showPage(tab==='backup'?'home':'backup')
 $('backupBack').onclick=()=>showPage('home')
@@ -2037,6 +2354,10 @@ play.thoughts ||= []
 play.bows ||= []
 play.micro ||= {}
 play.dopamine ||= []
+try{
+ if(window.GardenAdaptiveADHD)window.GardenAdaptiveADHD.recoverHalfFinishedSession({play},{nowMs:Date.now()});
+ if(typeof renderMockGaps==='function')renderMockGaps();
+}catch(err){window.GardenDiagnostics?.recordError('init.recoveryAndGaps',err)}
 let microOpen=false
 function microKey(){const t=activeTask();return t?budKey(t.date,t.id):null}
 function renderMicro(){
@@ -2058,7 +2379,7 @@ function pickDopamine(){
  if(!pool.length)return
  message('✨ '+pool[Math.floor(Math.random()*pool.length)])
 }
-$('careDopamine').onclick=pickDopamine
+if($('careDopamine'))$('careDopamine').onclick=pickDopamine
 function dopaminePanel(){
  openPlay('dopamine')
  gameBox.append(elem('strong',T().dopamineTitle||'✨ Sağlıklı Mola & Dopamin Menüsü'))
@@ -2074,7 +2395,7 @@ function dopaminePanel(){
  base.forEach(item=>{const row=elem('div',undefined,'dopRow');row.append(elem('span',item));gameBox.append(row)})
  gameBox.append(button(lang==='en'?'Close':'Kapat',closePlay))
 }
-$('dopamineOpen').onclick=dopaminePanel
+if($('dopamineOpen'))$('dopamineOpen').onclick=dopaminePanel
 document.querySelectorAll('[data-energy]').forEach(btn=>btn.onclick=()=>{
  const lvl=btn.dataset.energy;play.energy=lvl;if(typeof renderDailyPlanner==='function')renderDailyPlanner()
  document.querySelectorAll('[data-energy]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.energy===lvl)))
@@ -2144,7 +2465,7 @@ function refreshPet(){
 if(play.lang)lang=play.lang;else play.lang=lang
 if(play.theme)applyTheme(play.theme);else applyTheme(themeName)
 if(play.font)applyFont(play.font);else applyFont(fontName)
-function lowEnergyToggle(){ $('app').classList.toggle('low-energy',!!play.lowEnergy);const txt=play.lowEnergy?(T().lowEnergyOn||'🔋 Sadece 1 Şey: Açık'):(T().lowEnergyOff||'🔋 Sadece 1 Şey');$('lowEnergy').textContent=txt;$('lowEnergy').setAttribute('aria-pressed',String(!!play.lowEnergy));if($('quickLowEnergy')){$('quickLowEnergy').textContent=txt;$('quickLowEnergy').setAttribute('aria-pressed',String(!!play.lowEnergy))} }
+function lowEnergyToggle(){ $('app').classList.toggle('low-energy',!!play.lowEnergy);const txt=play.lowEnergy?(T().lowEnergyOn||'🔋 Sadece 1 Şey: Açık'):(T().lowEnergyOff||'🔋 Sadece 1 Şey');$('lowEnergy').textContent=txt;$('lowEnergy').setAttribute('aria-pressed',String(!!play.lowEnergy));if($('quickLowEnergy')){$('quickLowEnergy').textContent=play.lowEnergy?(lang==='en'?'⚡ Normal mode':'⚡ Normal mod'):(lang==='en'?'🪫 Lighten today':'🪫 Bugünü hafiflet');$('quickLowEnergy').setAttribute('aria-pressed',String(!!play.lowEnergy))} }
 $('lowEnergy').onclick=$('quickLowEnergy').onclick=()=>{play.lowEnergy=!play.lowEnergy;lowEnergyToggle();changed()}
 $('careWater').onclick=()=>message(lang==='en'?'Hydrated! 💧':'Harika, su candır! 💧')
 $('careStretch').onclick=()=>message(lang==='en'?'Nice stretch! 🙆':'Omuzlar rahatladı! 🙆')
@@ -2162,7 +2483,7 @@ function postponeTaskTo(fromDate,rObj,toDate){
    if(!play.dailyTasks)play.dailyTasks={}
    play.dailyTasks[fromDate]=(play.dailyTasks[fromDate]||[]).filter(x=>x.id!==rObj.dailyTask.id)
    if(!Array.isArray(play.dailyTasks[toDate]))play.dailyTasks[toDate]=[]
-   play.dailyTasks[toDate].push({...rObj.dailyTask,id:'dt_'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)})
+   play.dailyTasks[toDate].push({...rObj.dailyTask,revision:Number(rObj.dailyTask.revision||0)+1})
   }else{
    if(!play.skipped)play.skipped={}
    if(!Array.isArray(play.skipped[fromDate]))play.skipped[fromDate]=[]
@@ -2316,7 +2637,7 @@ document.querySelectorAll('[data-fbcat]').forEach(b=>b.onclick=()=>{
 })
 function fbMeta(){
  const u=window.GardenAccounts?.current()?.username
- return 'v0.32.0 · lang='+lang+' · theme='+themeName+(u?' · @'+u:'')
+ return 'v0.37.0-rc.1-package-c-adaptive-adhd · lang='+lang+' · theme='+themeName+(u?' · @'+u:'')
 }
 if($('fbCopyBtn'))$('fbCopyBtn').onclick=async()=>{
  if(!window.GardenFeedback)return
@@ -2345,7 +2666,7 @@ if($('fbForm'))$('fbForm').onsubmit=async e=>{
  $('fbTitle').value='';$('fbBody').value=''
  $('fbMsg').textContent=T().feedbackSentGh||'İletim sayfası açıldı 💗'
 }
- const h2s=[['#backup h2',t.backupTitle],['#backup p',t.backupDesc],['#plan section:first-child h2',t.calTitle],['#plan section:last-child h2',t.myPlansTitle],['#archive h2',t.archiveTitle],['#timerHeading',t.timerTitle],['#watchHeading',t.watchTitle],['#soundscapeHeading',t.soundscapeTitle],['#weeklyHeading',t.weeklyTitle],['#soundscapeHint',t.soundscapeHint],['#ambStop',t.soundscapeStop],['#warm5Btn',t.warmUp5m],['#decideBtn',t.decideBtn],['#careBreak',t.break5m],['#cards h2',t.cardsTitle],['#statsHeading',t.statsTitle],['#customizeHeading',t.customizeTitle],['#decorHeading',t.decorHeading],['#capsuleHeading',t.capsuleHeading],['#capsuleDesc',t.capsuleDesc],['#letterOpen',t.letterBtn],['#postcardBtn',t.postcardBtn],['#musicHeading',t.musicHeading],['#musicHint',t.musicHint],['#musicSaveBtn',t.musicSave],['#musicClearBtn',t.musicClear],['#wardrobeHeading',t.wardrobeHeading],['#workshopHeading',t.workshopTitle],['#customBowsHeading',t.customBowsTitle],['#bouquetsHeading',t.bouquetsTitle],['#earnHeading',t.earnTitle],['#photoBook summary',t.photoPlanSummary],['#scanBook',t.scanBookBtn],['#planCancel',t.planCancel],['#custom button',t.setBtn]]
+ const h2s=[['#backup h2',t.backupTitle],['#backup p',t.backupDesc],['#plan section:first-child h2',t.calTitle],['#archive h2',t.archiveTitle],['#timerHeading',t.timerTitle],['#watchHeading',t.watchTitle],['#soundscapeHeading',t.soundscapeTitle],['#weeklyHeading',t.weeklyTitle],['#soundscapeHint',t.soundscapeHint],['#ambStop',t.soundscapeStop],['#warm5Btn',t.warmUp5m],['#decideBtn',t.decideBtn],['#careBreak',t.break5m],['#cards h2',t.cardsTitle],['#statsHeading',t.statsTitle],['#customizeHeading',t.customizeTitle],['#decorHeading',t.decorHeading],['#capsuleHeading',t.capsuleHeading],['#capsuleDesc',t.capsuleDesc],['#letterOpen',t.letterBtn],['#postcardBtn',t.postcardBtn],['#musicHeading',t.musicHeading],['#musicHint',t.musicHint],['#musicSaveBtn',t.musicSave],['#musicClearBtn',t.musicClear],['#wardrobeHeading',t.wardrobeHeading],['#workshopHeading',t.workshopTitle],['#customBowsHeading',t.customBowsTitle],['#bouquetsHeading',t.bouquetsTitle],['#earnHeading',t.earnTitle],['#photoBook summary',t.photoPlanSummary],['#scanBook',t.scanBookBtn],['#planCancel',t.planCancel],['#custom button',t.setBtn]]
  if($('earnRow1')?.firstChild)$('earnRow1').firstChild.textContent=t.earn1;if($('earnRow2')?.firstChild)$('earnRow2').firstChild.textContent=t.earn2;if($('earnRow3')?.firstChild)$('earnRow3').firstChild.textContent=t.earn3;if($('earnNoteText'))$('earnNoteText').textContent=t.earnNote
  h2s.push(['#timerHint',t.timerHint],['#watchHint',t.watchHint],['#home details:nth-of-type(1) p.small',t.tasksHint],['#home details:nth-of-type(2) p.small',t.collectionHint],['#backup p.small',t.backupNote])
  h2s.forEach(([sel,val])=>{const el=document.querySelector(sel);if(el&&val)el.textContent=val})
@@ -2401,7 +2722,7 @@ if($('fbForm'))$('fbForm').onsubmit=async e=>{
  if($('letterBannerOpen'))$('letterBannerOpen').textContent=lang==='en'?'Open':'Aç'
  if($('buddyBannerLeave'))$('buddyBannerLeave').textContent=lang==='en'?'Leave':'Ayrıl'
  if($('splitBtn'))$('splitBtn').textContent=lang==='en'?'✂️ Break into small steps':'✂️ Küçük adımlara böl'
- if($('quickLowEnergy'))$('quickLowEnergy').textContent=lang==='en'?'🔋 Just 1 Thing':'🔋 Sadece 1 Şey'
+ if($('quickLowEnergy'))$('quickLowEnergy').textContent=lang==='en'?'🪫 Lighten today':'🪫 Bugünü hafiflet';if($('stuckSummary'))$('stuckSummary').textContent=lang==='en'?'🫧 Hard to get started?':'🫧 Başlamak zor geliyorsa';if($('stuckBodyDoubleBtn'))$('stuckBodyDoubleBtn').textContent=lang==='en'?'🪞 Body doubling':'🪞 Body doubling';if($('decideBtn'))$('decideBtn').textContent=lang==='en'?'🎲 Pick a task for me':'🎲 Bana bir görev seç';if($('moreFocusSummary'))$('moreFocusSummary').textContent=lang==='en'?'More focus options':'Diğer odak ayarları';if($('homeExtraSummary'))$('homeExtraSummary').textContent=lang==='en'?'✨ Goal countdown, bow collection & more':'✨ Hedef sayacı, fiyonk koleksiyonu ve diğer araçlar';if($('homeQuickAddIn'))$('homeQuickAddIn').placeholder=lang==='en'?'Quick add for today (e.g. Math 25m)...':'Bugüne hızlı görev ekle (örn. Matematik 25dk)...';if($('profileMenuTitle'))$('profileMenuTitle').textContent=lang==='en'?'👤 Profile & Settings':'👤 Profil ve Ayarlar';if($('pmBackupBtn'))$('pmBackupBtn').textContent=lang==='en'?'💾 Backup & Restore':'💾 Yedek indir / geri yükle';if($('pmGuideBtn'))$('pmGuideBtn').textContent=lang==='en'?'📖 Guide':'📖 Kullanım rehberi'
  if(typeof renderGoalCountdown==='function')renderGoalCountdown()
  if(typeof renderMoodBar==='function')renderMoodBar()
  if(typeof renderPetCare==='function')renderPetCare()
@@ -2413,7 +2734,7 @@ if($('fbForm'))$('fbForm').onsubmit=async e=>{
  $('planSubmit').textContent=editingPlan?t.planSubmitSave:t.planSubmitAdd
  calm();motion();soundToggle();lowEnergyToggle()
 }
-$('langBtn').onclick=()=>{lang=lang==='tr'?'en':'tr';play.lang=lang;try{localStorage.setItem('fiyonk-lang',lang)}catch{};applyLang();statusText(dirty?T().savePending:T().saved,dirty);render();displayCalendar();displayPlans();displayQuestions();displayCards();studio();renderDecor();renderWardrobe();renderCapsule();renderPetCare();renderMusic();checkDueLetters();browse();if(typeof renderWeekly==='function')renderWeekly();changed()}
+$('langBtn').onclick=()=>{lang=lang==='tr'?'en':'tr';play.lang=lang;try{localStorage.setItem('fiyonk-rc-0390rc5:lang',lang)}catch{};applyLang();statusText(dirty?T().savePending:T().saved,dirty);render();displayCalendar();displayPlans();displayQuestions();(typeof displayCards==="function"&&displayCards());studio();renderDecor();renderWardrobe();renderCapsule();renderPetCare();renderMusic();checkDueLetters();browse();if(typeof renderWeekly==='function')renderWeekly();changed()}
 if(play.sound===undefined)play.sound=true
 function soundToggle(){$('soundToggle').textContent=play.sound?(lang==='en'?'🔔 Sound alert: On':'🔔 Sesli uyarı: Açık'):(lang==='en'?'🔕 Sound alert: Off':'🔕 Sesli uyarı: Kapalı');$('soundToggle').setAttribute('aria-pressed',String(!!play.sound))}
 soundToggle()
@@ -2501,7 +2822,7 @@ function songPanel(){
 }
 function finishSong(){if(sceneMode!=='song'||tab!=='home')return;player.pause();songEnded=true;songPanel()}
 player.onended=finishSong
-$('songOpen').onclick=songPanel
+if($('songOpen'))$('songOpen').onclick=songPanel
 function undoTask(t){
  clearTimeout(undoTimeout)
  undoEntry=t
@@ -4201,234 +4522,636 @@ function renderPrideStar(){
   card.append(list)
  }
 }
-let camSens='balanced',camConf=100,camRem=15
+/* ============================================================
+   v0.37.0-rc.1-package-c-adaptive-adhd (Stage 2) — Hardened Focus Camera + Unified Zaman Pusulası
+   + Task-Linked Session Adapter + Clean Profile Menu Wiring
+   ============================================================ */
+function getFocusCamPref(){
+ const p=play.focusCamPref&&typeof play.focusCamPref==='object'?play.focusCamPref:{}
+ return {
+  enabled:!!p.enabled,
+  thresholdSec:Math.max(8,Number(p.thresholdSec)||15),
+  sensitivity:(p.sensitivity==='relaxed'||p.sensitivity==='strict')?p.sensitivity:'balanced',
+  stillEnabled:!!p.stillEnabled,
+  stillLimitSec:Math.max(60,Number(p.stillLimitSec)||90),
+  showPreview:!!p.showPreview
+ }
+}
+function saveFocusCamPref(patch){
+ const cur=getFocusCamPref()
+ play.focusCamPref={
+  enabled:patch.enabled!==undefined?!!patch.enabled:cur.enabled,
+  thresholdSec:patch.thresholdSec!==undefined?Math.max(8,Number(patch.thresholdSec)||15):cur.thresholdSec,
+  sensitivity:patch.sensitivity!==undefined?patch.sensitivity:cur.sensitivity,
+  stillEnabled:patch.stillEnabled!==undefined?!!patch.stillEnabled:cur.stillEnabled,
+  stillLimitSec:patch.stillLimitSec!==undefined?Math.max(60,Number(patch.stillLimitSec)||90):cur.stillLimitSec,
+  showPreview:patch.showPreview!==undefined?!!patch.showPreview:cur.showPreview
+ }
+ // NEVER persist active state, permission result, frames, or calibration arrays!
+ changed()
+}
+
+let camUiPhase='off',camUiSignal='off',camUiReason='',camPrivacyOpen=false,camOptsOpen=false
+let camVideoRef=null
+
+function camStatusText(phase,signal,reason){
+ if(phase==='requesting')return lang==='en'?'Waiting for camera permission...':'Kamera izni bekleniyor...'
+ if(phase==='calibrating')return lang==='en'?'Calibrating...':'Kalibre ediliyor'
+ if(phase==='watching'){
+  if(signal==='away'||signal==='away_drifting')return lang==='en'?'Not in frame for a moment':'Bir süredir kadrajda değilsin'
+  if(signal==='still_alert')return lang==='en'?'No movement detected for a while — still here?':'Uzun süre hareket algılanmadı, hâlâ burada mısın?'
+  if(signal==='unstable')return lang==='en'?'Image unstable':'Görüntü kararsız'
+  return lang==='en'?'I can see you':'Seni görüyorum'
+ }
+ if(phase==='interrupted'){
+  if(reason==='background')return lang==='en'?'Camera stopped in background — restart':'Kamera arka planda durduruldu — yeniden başlat'
+  return lang==='en'?'Camera stream ended — restart':'Kamera akışı kesildi — yeniden başlat'
+ }
+ if(phase==='error'){
+  if(reason==='denied')return lang==='en'?'Camera permission denied — timer keeps working':'Kamera izni verilmedi — sayacın normal çalışmaya devam ediyor'
+  if(reason==='unsupported')return lang==='en'?'Camera unavailable on this browser':'Kamera bu tarayıcıda kullanılamıyor'
+  return lang==='en'?'Camera could not start':'Kamera başlatılamadı'
+ }
+ return lang==='en'?'Camera stopped':'Kamera durduruldu'
+}
+
+function activateBodyDoublingFallback(){
+ play.bodyDoubleMuted=false
+ const bar=$('bodyDoubleBar')
+ if(bar){
+  bar.hidden=false
+  const txtEl=$('bodyDoubleText')
+  if(txtEl)txtEl.textContent=lang==='en'?'🪞 Body doubling active — quiet company while you work':'🪞 Body doubling açık — çalışırken sessizce yanındayım'
+ }
+ changed()
+ message(lang==='en'?'Switched to Body doubling 🪞':'Body doubling eşlik moduna geçildi 🪞')
+}
+
+async function startFocusCamSession(){
+ if(!window.GardenFocusCam)return
+ const pref=getFocusCamPref()
+ if(!camVideoRef){
+  camVideoRef=document.createElement('video')
+  camVideoRef.autoplay=true;camVideoRef.muted=true;camVideoRef.playsInline=true
+  camVideoRef.className='camVideo'
+ }
+ camAlertKind=''
+ const res=await GardenFocusCam.start(camVideoRef,{
+  sensitivity:pref.sensitivity,
+  thresholdSec:pref.thresholdSec,
+  stillEnabled:pref.stillEnabled,
+  stillLimitSec:pref.stillLimitSec,
+  onState:(st)=>{
+   camUiPhase=st.phase;camUiSignal=st.signal;camUiReason=st.reason||''
+   const stEl=$('camStateText')
+   if(stEl)stEl.textContent=camStatusText(st.phase,st.signal,st.reason)
+   // Announce via aria-live ONLY on meaningful transitions (never every 500ms!)
+   if(st.meaningfulChange){
+    const live=$('camAriaLive')
+    if(live)live.textContent=camStatusText(st.phase,st.signal,st.reason)
+    renderFocusCam()
+   }
+  },
+  onAlert:(kind)=>{
+   camAlertKind=kind
+   try{window.GardenAudio?.nudge?.(play.sound!==false)}catch{}
+   try{if(navigator.vibrate)navigator.vibrate([120,70,120])}catch{}
+   renderFocusCam()
+  }
+ })
+ if(!res.ok&&res.reason!=='busy'&&res.reason!=='cancelled'){
+  camUiPhase='error';camUiReason=res.reason||'error'
+  renderFocusCam()
+ }
+}
+
+function maybeAutoStartFocusCam(){
+ const pref=getFocusCamPref()
+ if(pref.enabled&&window.GardenFocusCam&&!GardenFocusCam.isActive()&&GardenFocusCam.getPhase()!=='requesting'){
+  startFocusCamSession()
+ }
+}
+
 function renderFocusCam(){
  const wrap=$('focusCamWrap');if(!wrap||!window.GardenFocusCam)return
- const isOn=GardenFocusCam.isActive()
+ const pref=getFocusCamPref()
+ const phase=GardenFocusCam.getPhase?GardenFocusCam.getPhase():(GardenFocusCam.isActive()?'watching':'off')
+ camUiPhase=phase
+ const isLive=phase==='calibrating'||phase==='watching'
+ const isReq=phase==='requesting'
  wrap.replaceChildren()
- const head=elem('div',undefined,'camHead')
- head.append(
-  elem('strong',lang==='en'?'🎥 Focus Buddy Cam (Body-Doubling)':'🎥 Kamera Odak Gözcüsü (Vücut İkizi)'),
-  button(camExpanded||isOn?(lang==='en'?'Hide':'Gizle'):(lang==='en'?'Open':'Aç'),()=>{
-   if(isOn)GardenFocusCam.stop()
-   camExpanded=!camExpanded;camAlertKind='';renderFocusCam()
-  },'link')
- )
- wrap.append(head)
- if(!camExpanded&&!isOn){
-  wrap.append(elem('div',lang==='en'?'🔒 100% on-device · smart face & presence detection with gentle chime':'🔒 %100 cihazda · yüz/konum takibi ile kalkınca veya dalınca nazikçe uyarır','camPriv'))
-  return
- }
- wrap.append(elem('div',lang==='en'?'🔒 100% on-device: never recorded, never saved, never uploaded.':'🔒 %100 cihazda çalışır: görüntü kaydedilmez, hiçbir yere gönderilmez.','camPriv'))
- const ctrls=elem('div',undefined,'camControls')
- const mSel=elem('select')
- for(const [v,tr,en] of [['both','Kalkınca + dalınca','Away + zoned out'],['away','Sadece masadan kalkınca','Only when leaving desk']]){
-  const o=elem('option',lang==='en'?en:tr);o.value=v;if(v===camMode)o.selected=true;mSel.append(o)
- }
- mSel.onchange=()=>{camMode=mSel.value;GardenFocusCam.setOptions({mode:camMode})}
 
- const sSel=elem('select')
- for(const [v,tr,en] of [['relaxed','Hassasiyet: Yumuşak','Sensitivity: Relaxed'],['balanced','Hassasiyet: Dengeli','Sensitivity: Balanced'],['strict','Hassasiyet: Sıkı','Sensitivity: Strict']]){
-  const o=elem('option',lang==='en'?en:tr);o.value=v;if(v===camSens)o.selected=true;sSel.append(o)
- }
- sSel.onchange=()=>{camSens=sSel.value;GardenFocusCam.setOptions({sensitivity:camSens})}
+ // Accessible live region (updated only on meaningful state transitions)
+ const live=elem('span','','srOnly');live.id='camAriaLive';live.setAttribute('aria-live','polite')
+ wrap.append(live)
 
- const tSel=elem('select')
- for(const sec of [10,15,25,45]){
-  const o=elem('option',sec+(lang==='en'?'s delay':' sn bekle'));o.value=String(sec);if(sec===camThresh)o.selected=true;tSel.append(o)
- }
- tSel.onchange=()=>{camThresh=Number(tSel.value);GardenFocusCam.setOptions({thresholdSec:camThresh})}
-
- const testBtn=button(lang==='en'?'🔔 Test sound':'🔔 Sesi test et',()=>{
+ // Main inline mod-switch row (NOT a second big CTA)
+ const row=elem('div',undefined,'camSwitchRow')
+ const toggleBtn=document.createElement('button')
+ toggleBtn.type='button';toggleBtn.className='camToggleSwitch'
+ toggleBtn.disabled=isReq
+ toggleBtn.setAttribute('aria-pressed',String(pref.enabled||isLive))
+ toggleBtn.setAttribute('aria-label',lang==='en'?'Focus Camera toggle':'Kamera Gözcüsü anahtarı')
+ toggleBtn.textContent=lang==='en'
+  ?('🎥 Focus Camera: '+(isReq?'Waiting...':(pref.enabled||isLive)?'On':'Off'))
+  :('🎥 Kamera Gözcüsü: '+(isReq?'İzin bekleniyor...':(pref.enabled||isLive)?'Açık':'Kapalı'))
+ toggleBtn.onclick=()=>{
   window.GardenAudio?.unlock?.()
-  window.GardenAudio?.nudge?.(true)
-  message(lang==='en'?'This is your gentle focus chime 🔔':'Uyarı zilin böyle çalacak 🔔')
- })
-
- const stage=elem('div',undefined,'camStage'+(camAlertKind?' is-alert':isOn?' is-watching':''))
- stage.hidden=!isOn
- const vid=elem('video',undefined,'camVideo');vid.muted=true;vid.playsInline=true
- const pill=elem('span','','camStatusPill')
- const meterWrap=elem('div');meterWrap.hidden=!isOn
- const meterRow=elem('div',undefined,'camMeterRow')
- const meterLbl=elem('span',''),meterPct=elem('span','')
- meterRow.append(meterLbl,meterPct)
- const meterTrack=elem('div',undefined,'camMeterTrack')
- const meterFill=elem('span',undefined,'camMeterFill');meterFill.style.width='100%'
- meterTrack.append(meterFill)
- meterWrap.append(meterRow,meterTrack)
-
- const updateCamHud=(st)=>{
-  camStatus=st.status;camConf=st.confidence??100;camRem=st.remaining??camThresh
-  if(camStatus==='calibrating'){
-   pill.textContent=lang==='en'?'⏳ Calibrating desk (sit normally)...':'⏳ Masa konumu ayarlanıyor (normal otur)...'
-   meterLbl.textContent=lang==='en'?'Calibrating...':'Kalibre ediliyor...'
-  }else if(camStatus==='drifting'){
-   pill.textContent=lang==='en'?'👀 Away · chime in '+camRem+'s':'👀 Uzaklaştın · '+camRem+' sn sonra uyarı'
-   meterLbl.textContent=lang==='en'?'Left frame — waiting '+camRem+'s':'Kadrajdan çıktın — '+camRem+' sn'
-  }else if(camStatus==='still'){
-   pill.textContent=lang==='en'?'💭 Very still · nudge in '+camRem+'s':'💭 Hareketsizsin · '+camRem+' sn'
-   meterLbl.textContent=lang==='en'?'Possible zoning out...':'Dalmış olabilirsin...'
-  }else if(camStatus==='away'){
-   pill.textContent=lang==='en'?'🔔 Hey! Back to desk?':'🔔 Hey! Masaya dönelim mi?'
-   meterLbl.textContent=lang==='en'?'Away alert triggered':'Masadan ayrılma uyarısı'
-  }else if(camStatus==='zoned'){
-   pill.textContent=lang==='en'?'🔔 Zoned out?':'🔔 Daldın mı?'
-   meterLbl.textContent=lang==='en'?'Zone-out nudge triggered':'Dalma uyarısı verildi'
-  }else{
-   pill.textContent=lang==='en'?'🟢 At desk · watching gently':'🟢 Masadasın · nazikçe eşlik ediyor'
-   meterLbl.textContent=lang==='en'?'Desk presence':'Masa varlığı'
-  }
-  meterPct.textContent=Math.max(0,Math.min(100,camConf))+'%'
-  meterFill.style.width=Math.max(6,Math.min(100,camConf))+'%'
-  meterFill.className='camMeterFill'+((camStatus==='drifting'||camStatus==='away'||camStatus==='zoned')?' is-warn':'')
-  stage.className='camStage'+(camStatus==='away'||camStatus==='zoned'?' is-alert':camStatus==='drifting'?' is-drifting':st.active?' is-watching':'')
- }
- pill.textContent=lang==='en'?'🟢 Ready':'🟢 Hazır'
- stage.append(vid,pill)
-
- const startBtn=button(isOn?(lang==='en'?'⏹ Stop Cam':'⏹ Kamerayı Kapat'):(lang==='en'?'🎥 Start Focus Cam':'🎥 Gözcüyü Başlat'),async()=>{
-  window.GardenAudio?.unlock?.()
-  if(GardenFocusCam.isActive()){
-   GardenFocusCam.stop();camStatus='off';camAlertKind='';renderFocusCam();return
-  }
-  stage.hidden=false;meterWrap.hidden=false
-  const res=await GardenFocusCam.start(vid,{
-   mode:camMode,
-   sensitivity:camSens,
-   thresholdSec:camThresh,
-   onState:updateCamHud,
-   onAlert:kind=>{
-    camAlertKind=kind
-    try{window.GardenAudio?.nudge?.(true)}catch{}
-    const msg=kind==='away'
-     ?(lang==='en'?'👀 Left your desk? Come back for 2 cozy minutes 🌷':'👀 Masadan mı kalktın? Hadi 2 dakika geri dönelim 🌷')
-     :(lang==='en'?'👀 Zoned out for a bit? Gentle tap back to focus ✨':'👀 Biraz daldın mı? Nazikçe odağa geri dönelim ✨')
-    message(msg)
-    const ab=$('camAlertBanner')
-    if(ab){ab.hidden=false;$('camAlertTxt').textContent=msg}
-   }
-  })
-  if(!res.ok){
-   stage.hidden=true;meterWrap.hidden=true
-   message(res.reason==='denied'
-    ?(lang==='en'?'Camera permission denied. Allow camera in browser settings to use Focus Cam.':'Kamera izni verilmedi. Gözcüyü kullanmak için tarayıcıdan kamera izni vermelisin.')
-    :(lang==='en'?'Camera is not available on this device/browser.':'Bu cihazda veya tarayıcıda kamera başlatılamadı.'))
+  if(isLive){
+   GardenFocusCam.stop('user')
+   saveFocusCamPref({enabled:false})
+   camAlertKind='';renderFocusCam()
    return
   }
-  startBtn.textContent=lang==='en'?'⏹ Stop Cam':'⏹ Kamerayı Kapat'
-  calBtn.hidden=false
- },isOn?'':'primary')
+  const next=!pref.enabled
+  saveFocusCamPref({enabled:next})
+  if(next&&data().end){
+   startFocusCamSession()
+  }else{
+   renderFocusCam()
+   if(next)message(lang==='en'?'Focus Camera armed — starts when you tap Start Focus 🎥':'Kamera Gözcüsü hazır — Odağa başla dediğinde birlikte açılacak 🎥')
+  }
+ }
 
- const calBtn=button(lang==='en'?'🎯 Recalibrate seat':'🎯 Konumu yenile',()=>{
-  GardenFocusCam.recalibrate();camAlertKind=''
-  const ab=$('camAlertBanner');if(ab)ab.hidden=true
-  message(lang==='en'?'Recalibrating your desk position... ✓':'Masa konumun yeniden ayarlanıyor... ✓')
- })
- calBtn.hidden=!isOn
+ const rightCtrls=elem('div',undefined,'camRowRight')
+ const privBtn=button('?',()=>{camPrivacyOpen=!camPrivacyOpen;renderFocusCam()},'camIconBtn')
+ privBtn.setAttribute('aria-label',lang==='en'?'Camera privacy info':'Kamera gizlilik açıklaması')
+ privBtn.setAttribute('aria-expanded',String(camPrivacyOpen))
+ const optBtn=button('⚙️',()=>{camOptsOpen=!camOptsOpen;renderFocusCam()},'camIconBtn')
+ optBtn.setAttribute('aria-label',lang==='en'?'Camera settings':'Kamera ayarları')
+ optBtn.setAttribute('aria-expanded',String(camOptsOpen))
+ rightCtrls.append(optBtn,privBtn)
+ row.append(toggleBtn,rightCtrls)
+ wrap.append(row)
 
- ctrls.append(mSel,sSel,tSel,testBtn,startBtn,calBtn)
- wrap.append(ctrls,stage,meterWrap)
+ // Privacy explanation (1-tap accessible)
+ if(camPrivacyOpen){
+  wrap.append(elem('div',lang==='en'
+   ?'🔒 Runs 100% on your device. No photos or videos are recorded, saved to storage, or uploaded to the cloud. Stopping or leaving this tab immediately turns off the camera.'
+   :'🔒 %100 cihazında çalışır. Hiçbir fotoğraf veya video kaydedilmez, yerel depolamaya yazılmaz ve buluta gönderilmez. Durdurduğunda veya sekmeden ayrıldığında kamera anında kapanır.','camPrivacyBox'))
+ }
 
- const alertBox=elem('div',undefined,'camAlertBox');alertBox.id='camAlertBanner';alertBox.hidden=!camAlertKind
- const alertTxt=elem('span','','');alertTxt.id='camAlertTxt'
- const okBtn=button(lang==='en'?'✓ Back in focus':'✓ Buradayım',()=>{
-  GardenFocusCam.recalibrate();camAlertKind='';alertBox.hidden=true
- })
- alertBox.append(alertTxt,okBtn)
- wrap.append(alertBox)
+ // State-specific UI:
+ // 1) Requesting permission
+ if(isReq){
+  wrap.append(elem('div',lang==='en'
+   ?'⏳ Waiting for browser camera permission. Even if you decline, your timer keeps working normally.'
+   :'⏳ Tarayıcı kamera izni bekleniyor. İzin vermesen de sayacın normal şekilde çalışmaya devam eder.','camInfoNote'))
+ }
+
+ // 2) Active (calibrating or watching): always show non-recording calm indicator!
+ if(isLive){
+  const liveBar=elem('div',undefined,'camActiveBar')
+  const badge=elem('span',undefined,'camActiveBadge')
+  badge.append(elem('span',undefined,'camCalmDot'),elem('span',lang==='en'?'Camera on · not recording':'Kamera açık · görüntü kaydedilmiyor'))
+  const stTxt=elem('span',camStatusText(phase,camUiSignal,camUiReason),'camStateTxt');stTxt.id='camStateText'
+  liveBar.append(badge,stTxt)
+  wrap.append(liveBar)
+
+  // Preview collapsed by default; user can expand if desired
+  const previewRow=elem('div',undefined,'camLiveActs')
+  const prevToggle=button(pref.showPreview?(lang==='en'?'🙈 Hide preview':'🙈 Önizlemeyi gizle'):(lang==='en'?'👁️ Show preview':'👁️ Önizlemeyi göster'),()=>{
+   saveFocusCamPref({showPreview:!pref.showPreview});renderFocusCam()
+  },'dpMiniBtn')
+  const recalBtn=button(lang==='en'?'🎯 Recalibrate':'🎯 Konumu yenile',()=>{
+   GardenFocusCam.recalibrate();camAlertKind='';renderFocusCam()
+  },'dpMiniBtn')
+  const stopBtn=button(lang==='en'?'⏹ Stop camera':'⏹ Kamerayı durdur',()=>{
+   GardenFocusCam.stop('user');camAlertKind='';renderFocusCam()
+  },'dpMiniBtn')
+  previewRow.append(prevToggle,recalBtn,stopBtn)
+  wrap.append(previewRow)
+
+  if(pref.showPreview&&camVideoRef){
+   const stage=elem('div',undefined,'camStage')
+   stage.append(camVideoRef)
+   wrap.append(stage)
+  }
+
+  // Honest alert banner (no pseudoscientific "zoned out detected")
+  if(camAlertKind){
+   const ab=elem('div',undefined,'camAlertBanner')
+   const msg=camAlertKind==='still_alert'
+    ?(lang==='en'?'🫧 No movement detected for a while — are you still here?':'🫧 Uzun süre hareket algılanmadı, hâlâ burada mısın?')
+    :(lang==='en'?'🌸 You have been out of frame for a bit — ready to return?':'🌸 Bir süredir kadrajda değilsin — devam edelim mi?')
+   ab.append(
+    elem('span',msg),
+    button(lang==='en'?'✓ I’m here':'✓ Buradayım',()=>{GardenFocusCam.recalibrate();camAlertKind='';renderFocusCam()},'dpLightenBtn')
+   )
+   wrap.append(ab)
+  }
+ }
+
+ // 3) Interrupted (background / screen lock / track ended) — NEVER auto-restarts silently!
+ if(phase==='interrupted'){
+  const box=elem('div',undefined,'camFallbackBox')
+  box.append(elem('div',camStatusText(phase,camUiSignal,camUiReason),'camFallbackTxt'))
+  const acts=elem('div',undefined,'camFallbackActs')
+  acts.append(
+   button(lang==='en'?'🔄 Restart camera':'🔄 Kamerayı yeniden başlat',()=>startFocusCamSession(),'dpLightenBtn'),
+   button(lang==='en'?'🪞 Use Body doubling':'🪞 Body doubling ile devam et',activateBodyDoublingFallback,'dpMiniBtn')
+  )
+  box.append(acts)
+  wrap.append(box)
+ }
+
+ // 4) Error / Denied / Unsupported — calm fallback to Body doubling
+ if(phase==='error'){
+  const box=elem('div',undefined,'camFallbackBox')
+  box.append(elem('div',camStatusText(phase,camUiSignal,camUiReason),'camFallbackTxt'))
+  const acts=elem('div',undefined,'camFallbackActs')
+  if(camUiReason!=='unsupported'){
+   acts.append(button(lang==='en'?'🔄 Try again':'🔄 Tekrar dene',()=>startFocusCamSession(),'dpMiniBtn'))
+  }
+  acts.append(button(lang==='en'?'🪞 Continue with Body doubling':'🪞 Body doubling ile devam et',activateBodyDoublingFallback,'dpLightenBtn'))
+  box.append(acts)
+  wrap.append(box)
+ }
+
+ // Optional compact settings drawer (only preferences saved)
+ if(camOptsOpen){
+  const cfg=elem('div',undefined,'camSettingsBox')
+  const r1=elem('div',undefined,'camCfgRow')
+  r1.append(elem('label',lang==='en'?'Out-of-frame delay:':'Kadrajdan ayrılma eşiği:'))
+  const tSel=elem('select')
+  for(const sec of [10,15,25,40]){
+   const o=elem('option',sec+(lang==='en'?' sec':' sn'));o.value=String(sec);o.selected=pref.thresholdSec===sec;tSel.append(o)
+  }
+  tSel.onchange=()=>{saveFocusCamPref({thresholdSec:Number(tSel.value)});GardenFocusCam.setOptions({thresholdSec:Number(tSel.value)})}
+  r1.append(tSel)
+
+  const r2=elem('div',undefined,'camCfgRow')
+  r2.append(elem('label',lang==='en'?'Sensitivity:':'Hassasiyet:'))
+  const sSel=elem('select')
+  for(const [v,tr,en] of [['relaxed','Yumuşak','Relaxed'],['balanced','Dengeli','Balanced'],['strict','Hassas','Strict']]){
+   const o=elem('option',lang==='en'?en:tr);o.value=v;o.selected=pref.sensitivity===v;sSel.append(o)
+  }
+  sSel.onchange=()=>{saveFocusCamPref({sensitivity:sSel.value});GardenFocusCam.setOptions({sensitivity:sSel.value})}
+  r2.append(sSel)
+
+  // Separate optional inactivity reminder (default OFF, min 60s)
+  const r3=elem('div',undefined,'camCfgRow')
+  const stillLbl=document.createElement('label');stillLbl.className='camCheckLbl'
+  const stillChk=document.createElement('input');stillChk.type='checkbox';stillChk.checked=pref.stillEnabled
+  stillChk.onchange=()=>{
+   saveFocusCamPref({stillEnabled:stillChk.checked})
+   GardenFocusCam.setOptions({stillEnabled:stillChk.checked})
+   renderFocusCam()
+  }
+  stillLbl.append(stillChk,elem('span',lang==='en'?'Remind if no movement for a long time (optional)':'Uzun süre hareketsiz kalınca hatırlat (isteğe bağlı)'))
+  r3.append(stillLbl)
+  cfg.append(r1,r2,r3)
+
+  if(pref.stillEnabled){
+   const r4=elem('div',undefined,'camCfgRow')
+   r4.append(elem('label',lang==='en'?'Inactivity reminder delay:':'Hareketsizlik süresi:'))
+   const stSel=elem('select')
+   for(const sec of [60,90,120,180]){
+    const o=elem('option',sec+(lang==='en'?' sec':' sn'));o.value=String(sec);o.selected=pref.stillLimitSec===sec;stSel.append(o)
+   }
+   stSel.onchange=()=>{saveFocusCamPref({stillLimitSec:Number(stSel.value)});GardenFocusCam.setOptions({stillLimitSec:Number(stSel.value)})}
+   r4.append(stSel)
+   cfg.append(r4)
+  }
+  wrap.append(cfg)
+ }
 }
-window.addEventListener('pagehide',()=>{try{window.GardenFocusCam?.stop()}catch{}})
-let dpMins=25,dpSlot='',dpPrio=false,dpEnergy='medium',dpShowDetails=false,dpNowOnly=false,dpDumpOpen=false,dpBulkOpen=false,tbChimeTimer=null
+window.addEventListener('pagehide',()=>{if(typeof finalizeFocusSession==='function'&&activeFocusSess&&!activeFocusSess.recorded){finalizeFocusSession('interrupted');try{save()}catch{}}try{window.GardenFocusCam?.stop('pagehide')}catch{}})
+
+// Task-Linked Session Adapter (read-only over existing schemas — never mutates old task records!)
+const FOCUS_SESSION_STATS_MIN_SEC = 30
+const FOCUS_SESSION_MAX_RAW = 1000
+const FOCUS_VALID_REASONS = new Set(['timer_completed','task_completed','stopped','interrupted','discarded'])
+let activeFocusSess = null
+
+function normalizeFocusReason(reason){
+ if(reason==='completed')return 'timer_completed'
+ if(reason==='abandoned')return 'task_completed'
+ return FOCUS_VALID_REASONS.has(reason)?reason:'timer_completed'
+}
+function migrateFocusSessions(targetPlay){
+ const p=targetPlay||play
+ if(!p||typeof p!=='object')return
+ if(Array.isArray(p.focusSessions)){
+  for(const s of p.focusSessions){
+   if(!s||typeof s!=='object')continue
+   s.completionReason=normalizeFocusReason(s.completionReason)
+   if(typeof s.durationSec!=='number'||!Number.isFinite(s.durationSec)){
+    s.durationSec=Math.max(0,Math.round((Number(s.mins)||0)*60))
+   }
+   if(typeof s.eligibleForStats!=='boolean'){
+    s.eligibleForStats=s.durationSec>=FOCUS_SESSION_STATS_MIN_SEC&&s.completionReason!=='discarded'
+   }
+   if(!s.titleSnapshot&&s.taskName)s.titleSnapshot=String(s.taskName)
+   if(typeof s.taskId!=='string'||!s.taskId.trim())s.taskId=null
+  }
+ }
+}
+function getCurrentTaskLink(){
+ const d=data()
+ const curDate=days[index]?.date||today
+ const curRows=rows(curDate)
+ const rObj=d.pick>0?curRows[d.pick-1]:null
+ const realId=(rObj&&typeof rObj.id==='string'&&rObj.id.trim())?rObj.id.trim():null
+ const tType=rObj?(rObj.kind||rObj.type||(rObj.bookId?'book':(rObj.routineId?'routine':'custom'))):'free'
+ return {
+  taskId:realId,
+  taskType:String(tType),
+  titleSnapshot:String(rObj&&rObj.name?rObj.name:($('name')?.textContent||'')).trim(),
+  date:curDate
+ }
+}
+function beginFocusSession(plannedMs){
+ const nowMs=Date.now()
+ if(activeFocusSess&&!activeFocusSess.recorded){
+  activeFocusSess.segmentStart=nowMs
+  try{
+   if(window.GardenAdaptiveADHD){
+    window.GardenAdaptiveADHD.resumeFocusSession({play},{sessionId:activeFocusSess.id,nowMs})
+   }
+  }catch(err){window.GardenDiagnostics?.recordError('timer.resumeFocusSession',err)}
+  return activeFocusSess
+ }
+ const link=getCurrentTaskLink()
+ activeFocusSess={
+  id:'fs_'+nowMs+'_'+Math.random().toString(36).slice(2,7),
+  taskId:link.taskId,
+  taskType:link.taskType,
+  titleSnapshot:link.titleSnapshot,
+  startedAt:nowMs,
+  segmentStart:nowMs,
+  accumulatedMs:0,
+  plannedMs:Number(plannedMs)||0,
+  recorded:false
+ }
+ try{
+  if(window.GardenAdaptiveADHD){
+   window.GardenAdaptiveADHD.startFocusSession({play},{
+    sessionId:activeFocusSess.id,
+    taskId:activeFocusSess.taskId,
+    title:activeFocusSess.titleSnapshot,
+    taskType:activeFocusSess.taskType,
+    estimatedMin:activeFocusSess.plannedMs?Math.max(1,Math.round(activeFocusSess.plannedMs/60000)):null,
+    date:today,
+    nowMs
+   })
+  }
+ }catch(err){window.GardenDiagnostics?.recordError('timer.startFocusSession',err)}
+ return activeFocusSess
+}
+function pauseFocusSession(){
+ if(!activeFocusSess||activeFocusSess.recorded||!activeFocusSess.segmentStart)return
+ activeFocusSess.accumulatedMs+=Math.max(0,Date.now()-activeFocusSess.segmentStart)
+ activeFocusSess.segmentStart=0
+ try{if(window.GardenAdaptiveADHD)window.GardenAdaptiveADHD.pauseFocusSession({play},{sessionId:activeFocusSess?.id,nowMs:Date.now()})}catch(err){window.GardenDiagnostics?.recordError('timer.pauseFocusSession',err)}
+}
+function rollupFocusSessionsIfNeeded(){
+ if(!Array.isArray(play.focusSessions))return
+ if(play.focusSessions.length<=FOCUS_SESSION_MAX_RAW)return
+ if(!play.focusSessionMonthly||typeof play.focusSessionMonthly!=='object')play.focusSessionMonthly={}
+ // Deterministic & idempotent: splice overflowed oldest sessions out of raw array once
+ const overflow=play.focusSessions.splice(0,play.focusSessions.length-FOCUS_SESSION_MAX_RAW)
+ for(const s of overflow){
+  if(!s||typeof s!=='object')continue
+  const ts=Number(s.endedAt||s.startedAt)||Date.now()
+  const dt=new Date(ts)
+  const ym=dt.getUTCFullYear()+'-'+String(dt.getUTCMonth()+1).padStart(2,'0')
+  const bucket=play.focusSessionMonthly[ym]||(play.focusSessionMonthly[ym]={count:0,completedCount:0,excludedCount:0,totalSec:0,byType:{}})
+  const sec=Math.max(0,Number(s.durationSec)||0)
+  const reason=normalizeFocusReason(s.completionReason)
+  const eligible=(typeof s.eligibleForStats==='boolean')?s.eligibleForStats:(sec>=FOCUS_SESSION_STATS_MIN_SEC&&reason!=='discarded')
+  if(!eligible){
+   bucket.excludedCount=(bucket.excludedCount||0)+1
+   continue
+  }
+  bucket.count=(bucket.count||0)+1
+  if(reason==='timer_completed'||reason==='task_completed'){
+   bucket.completedCount=(bucket.completedCount||0)+1
+  }
+  bucket.totalSec=(bucket.totalSec||0)+sec
+  const kt=s.taskType||'custom'
+  bucket.byType[kt]=(bucket.byType[kt]||0)+sec
+ }
+}
+function finalizeFocusSession(completionReason,fallbackTotalMs){
+ const nowMs=Date.now()
+ const reason=normalizeFocusReason(completionReason)
+ let sess=activeFocusSess
+ if(!sess){
+  if(reason!=='timer_completed'||!fallbackTotalMs)return null
+  const link=getCurrentTaskLink()
+  const estMs=Math.max(0,Number(fallbackTotalMs)||0)
+  sess={
+   id:'fs_'+(nowMs-estMs)+'_'+Math.random().toString(36).slice(2,7),
+   taskId:link.taskId,
+   taskType:link.taskType,
+   titleSnapshot:link.titleSnapshot,
+   startedAt:nowMs-estMs,
+   segmentStart:0,
+   accumulatedMs:estMs,
+   plannedMs:estMs,
+   recorded:false
+  }
+ }
+ if(sess.recorded)return null
+ if(sess.segmentStart){
+  sess.accumulatedMs+=Math.max(0,nowMs-sess.segmentStart)
+  sess.segmentStart=0
+ }
+ const durationSec=Math.max(0,Math.round(sess.accumulatedMs/1000))
+ sess.recorded=true
+ activeFocusSess=null
+ // 0s never-started session is not saved; 1-29s IS saved with eligibleForStats:false
+ if(durationSec<=0)return null
+ const eligibleForStats=(durationSec>=FOCUS_SESSION_STATS_MIN_SEC&&reason!=='discarded')
+ if(!Array.isArray(play.focusSessions))play.focusSessions=[]
+ if(play.focusSessions.some(x=>x&&((x.id&&x.id===sess.id)||(x.startedAt===sess.startedAt&&x.endedAt===nowMs))))return null
+ const entry={
+  id:sess.id,
+  taskId:sess.taskId,
+  taskType:sess.taskType,
+  titleSnapshot:sess.titleSnapshot,
+  startedAt:sess.startedAt,
+  endedAt:nowMs,
+  durationSec,
+  completionReason:reason,
+  eligibleForStats
+ }
+ play.focusSessions.push(entry)
+ rollupFocusSessionsIfNeeded()
+ try{
+  if(window.GardenAdaptiveADHD){
+   const _completed=(reason==='timer_completed'||reason==='task_completed');
+   window.GardenAdaptiveADHD.finishFocusSession({play},{
+    sessionId:entry.id,
+    nowMs,
+    completed:_completed,
+    completionReason:reason,
+    overrideActiveMin:Math.max(1,Math.round(durationSec/60))
+   })
+  }
+ }catch(err){window.GardenDiagnostics?.recordError('timer.finalizeFocusSession',err)}
+ return entry
+}
+function recordFocusSession(mins){
+ return finalizeFocusSession('timer_completed',(Number(mins)||0)*60000)
+}
+
+// ============================================================
+// ZAMAN PUSULASI (Unified Time Blindness Compass + Drift-Free Chime)
+// ============================================================
+let dpMins=25,dpSlot='',dpPrio=false,dpEnergy='medium',dpShowDetails=false,dpNowOnly=false,dpDumpOpen=false,dpBulkOpen=false
+let tbChimeTimer=null,tbNextChimeAt=0
+
+function computeAnchorTargetAt(hh,mm,nowMs){
+ const base=new Date(nowMs)
+ const t=new Date(base.getFullYear(),base.getMonth(),base.getDate(),hh,mm,0,0)
+ if(t.getTime()<=nowMs)t.setDate(t.getDate()+1)
+ return t.getTime()
+}
+function resolveAnchor(source,nowMs){
+ const now=Number.isFinite(Number(nowMs))?Number(nowMs):Date.now()
+ // Priority order:
+ // 1) play.nextAnchor (real v0.32.0 & v0.33.x structure: { time, label, setAt, targetAt? })
+ // 2) play.targetTime (defensive fallback only if play.nextAnchor is absent)
+ let anc=null,srcKind='nextAnchor'
+ if(source&&typeof source==='object'&&('nextAnchor' in source||'targetTime' in source)){
+  if(source.nextAnchor&&typeof source.nextAnchor==='object'&&source.nextAnchor.time){
+   anc=source.nextAnchor;srcKind='nextAnchor'
+  }else if(source.targetTime&&typeof source.targetTime==='string'){
+   anc={time:source.targetTime,label:source.targetLabel||'',setAt:source.targetSetAt||now}
+   srcKind='targetTime'
+  }
+ }else if(source&&typeof source==='object'&&source.time){
+  anc=source;srcKind='nextAnchor'
+ }
+ if(!anc||!anc.time)return null
+ let targetAt=Number(anc.targetAt)||0
+ const setAt=Number.isFinite(Number(anc.setAt))&&Number(anc.setAt)>0?Number(anc.setAt):now
+ if(!targetAt){
+  const parts=String(anc.time).split(':').map(Number)
+  if(parts.length===2&&Number.isFinite(parts[0])&&Number.isFinite(parts[1])&&parts[0]>=0&&parts[0]<=23&&parts[1]>=0&&parts[1]<=59){
+   const ref=new Date(setAt)
+   const t=new Date(ref.getFullYear(),ref.getMonth(),ref.getDate(),parts[0],parts[1],0,0)
+   if(t.getTime()<=setAt)t.setDate(t.getDate()+1)
+   targetAt=t.getTime()
+  }
+ }
+ if(!targetAt||!Number.isFinite(targetAt))return null
+ const diffMs=targetAt-now
+ const expired=diffMs<=0
+ const stale=expired&&(now-targetAt>24*3600000)
+ return {time:String(anc.time),label:String(anc.label||''),targetAt,setAt,expired,stale,source:srcKind}
+}
+function computeDayCompassMetrics(nowMs,rawWakeMin,rawSleepMin){
+ const now=new Date(Number.isFinite(Number(nowMs))?Number(nowMs):Date.now())
+ const nowMin=now.getHours()*60+now.getMinutes()
+ const wRaw=Number(rawWakeMin),sRaw=Number(rawSleepMin)
+ const wakeMin=Number.isFinite(wRaw)?((Math.round(wRaw)%1440)+1440)%1440:420
+ let sleepMin=Number.isFinite(sRaw)?Math.round(sRaw):1410
+ // Normalize sleepMin into wakeMin..wakeMin+1440 (handles 00:00=0/1440, 00:30=30/1470, 01:00=60/1500, and wake===sleep)
+ let normSleep=sleepMin
+ if(normSleep<0)normSleep=((normSleep%1440)+1440)%1440
+ if(normSleep<=wakeMin)normSleep+=1440
+ const span=Math.max(60,normSleep-wakeMin)
+ // Map current clock minute onto the active day window [wakeMin, normSleep]
+ let effNow=nowMin
+ if(normSleep>1440&&nowMin<(normSleep-1440)+180&&nowMin<wakeMin){
+  effNow=nowMin+1440
+ }
+ const rawPct=((effNow-wakeMin)/span)*100
+ const pct=Number.isFinite(rawPct)?Math.max(0,Math.min(100,Math.round(rawPct))):0
+ const remSleep=Math.max(0,Math.round(normSleep-effNow))
+ return {wakeMin,normSleep,effNow,span,pct,remSleep,beforeWake:effNow<wakeMin,pastSleep:effNow>=normSleep}
+}
+
 function setupTimeChime(){
  if(tbChimeTimer){clearInterval(tbChimeTimer);tbChimeTimer=null}
  const mins=Number(play.timeChimeMin)||0
- if(!mins)return
+ if(!mins){tbNextChimeAt=0;return}
+ const stepMs=mins*60000
+ tbNextChimeAt=Date.now()+stepMs
  tbChimeTimer=setInterval(()=>{
-  const hm=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})
-  try{window.GardenAudio?.chime?.(play.sound!==false)}catch{}
-  message(lang==='en'?'⏳ '+mins+'m passed · It is '+hm:'⏳ '+mins+' dk geçti · Saat şu an '+hm)
-  renderTimeBlindBar()
- },mins*60000)
+  if(document.hidden)return
+  const nowMs=Date.now()
+  if(nowMs>=tbNextChimeAt){
+   // Never fire missed chimes back-to-back; schedule next single future slot
+   tbNextChimeAt=nowMs+stepMs
+   const hm=new Date(nowMs).toLocaleTimeString(lang==='en'?'en-GB':'tr-TR',{hour:'2-digit',minute:'2-digit',hour12:false})
+   try{window.GardenAudio?.chime?.(play.sound!==false)}catch{}
+   message(lang==='en'?'⏳ '+mins+'m passed · It is '+hm:'⏳ '+mins+' dk geçti · Saat şu an '+hm)
+   renderTimeBlindBar()
+  }
+ },15000)
 }
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden){
+  const mins=Number(play.timeChimeMin)||0
+  if(mins)tbNextChimeAt=Date.now()+mins*60000
+  if(typeof renderTimeBlindBar==='function')renderTimeBlindBar()
+  if(typeof tick==='function')tick()
+ }
+})
+
+function formatClockMin(totalMin){
+ const m=((totalMin%1440)+1440)%1440
+ return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')
+}
+function formatDurMin(mins){
+ const m=Math.max(0,Math.round(mins))
+ const h=Math.floor(m/60),r=m%60
+ if(lang==='en')return h>0?(r>0?h+'h '+r+'m':h+'h'):(r+'m')
+ return h>0?(r>0?h+' sa '+r+' dk':h+' sa'):(r+' dk')
+}
+
 function renderTimeBlindBar(){
  const bar=$('timeBlindBar');if(!bar)return
- const now=new Date(),nowMin=now.getHours()*60+now.getMinutes()
- const wakeMin=420,sleepMin=Number(play.sleepMin)||1410 // 07:00 -> 23:30 (or 24:00/24:30/25:00)
- const effNow=nowMin<240?nowMin+1440:nowMin
- const span=Math.max(120,sleepMin-wakeMin)
- const pct=Math.max(0,Math.min(100,Math.round(((effNow-wakeMin)/span)*100)))
- const remSleep=Math.max(0,sleepMin-effNow)
- const remH=Math.floor(remSleep/60),remM=remSleep%60
- const hm=now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})
+ const nowMs=Date.now(),now=new Date(nowMs)
+ const mtr=computeDayCompassMetrics(nowMs,play.wakeMin,play.sleepMin)
+ const wakeMin=mtr.wakeMin,normSleep=mtr.normSleep,effNow=mtr.effNow,span=mtr.span,pct=mtr.pct,remSleep=mtr.remSleep
+ const hm=now.toLocaleTimeString(lang==='en'?'en-US':'tr-TR',{hour:'2-digit',minute:'2-digit',hour12:lang==='en'})
  const chimeMin=Number(play.timeChimeMin)||0
- const sleepClockH=Math.floor((sleepMin%1440)/60),sleepClockM=sleepMin%60
- const sleepStr=String(sleepClockH).padStart(2,'0')+':'+String(sleepClockM).padStart(2,'0')
+ const wakeStr=formatClockMin(wakeMin),sleepStr=formatClockMin(normSleep)
  const skyIcon=now.getHours()<11?'🌅':now.getHours()<17?'☀️':now.getHours()<21?'🌇':'🌙'
- const phaseName=lang==='en'
-  ?(now.getHours()<12?'Morning':now.getHours()<17?'Afternoon':now.getHours()<21?'Evening':'Night')
-  :(now.getHours()<12?'Sabah':now.getHours()<17?'Öğle':now.getHours()<21?'Akşamüstü':'Gece')
+ const isOpen=!!play.compassOpen
+ const rawAnc=resolveAnchor(play,nowMs)
+ const anc=(rawAnc&&!rawAnc.stale)?rawAnc:null
 
  bar.replaceChildren()
- // Top row: live time + bedtime selector + chime + Big Screen launcher
- const top=elem('div',undefined,'tbTop')
- top.append(elem('span',skyIcon+' '+(lang==='en'?'Now ':'Şu an ')+hm+' · '+phaseName+' ('+(lang==='en'?pct+'%':'%'+pct)+')'))
- const right=elem('div',undefined,'tbTopRight')
 
- const sleepBtn=button('🛏️ '+(lang==='en'?'Bed ':'Uyku ')+sleepStr,()=>{
-  const seq=[1350,1380,1410,1440,1470,1500] // 22:30, 23:00, 23:30, 00:00, 00:30, 01:00
-  const idx=seq.indexOf(sleepMin)
-  play.sleepMin=seq[(idx+1)%seq.length];changed();renderTimeBlindBar()
- },'tbChipBtn')
- right.append(sleepBtn)
+ // COMPACT VIEW (320px & 390px safe: 2 crisp lines, >=44px toggle)
+ try{
+  if(window.GardenAdaptiveADHD && window.GardenUXController){
+   const _curD=days[index]?.date;
+   const _tl=window.GardenAdaptiveADHD.computeVisualTimeline(snapshot(),{date:_curD,tasks:rows(_curD)||[],sleepMin:normSleep});
+   setTimeout(()=>{try{window.GardenUXController.renderTimelineSummaryIntoCompass(_tl)}catch(_){}},0);
+  }
+ }catch(_pkgCTlErr){}
+ const headRow1=elem('div',undefined,'tbTopLine1')
+ headRow1.append(elem('span',skyIcon+' '+hm+' · '+(lang==='en'?pct+'% of your active day':'Aktif gününün %'+pct+'’i geçti'),'tbNowText'))
 
- const chimeBtn=button(chimeMin?('🔔 '+(lang==='en'?chimeMin+'m':chimeMin+' dk')):(lang==='en'?'🔕 Chime':'🔕 Çan'),()=>{
-  window.GardenAudio?.unlock?.()
-  const seq=[0,15,30,60]
-  const next=seq[(seq.indexOf(chimeMin)+1)%seq.length]
-  play.timeChimeMin=next;setupTimeChime();changed();renderTimeBlindBar()
-  if(next)message(lang==='en'?'Gentle chime every '+next+' min while open 🔔':'Açıkken her '+next+' dk’da yumuşak zaman çanı çalacak 🔔')
- },'tbChipBtn')
- chimeBtn.setAttribute('aria-pressed',String(chimeMin>0))
- right.append(chimeBtn)
+ const headRow2=elem('div',undefined,'tbTopLine2')
+ const chimeBadge=elem('span',chimeMin?('🔔 '+(lang==='en'?chimeMin+'m':chimeMin+' dk')):(lang==='en'?'🔕 Chime off':'🔕 Çan kapalı'),'tbChimeBadge'+(chimeMin?' isOn':''))
+ const expBtn=button(isOpen?(lang==='en'?'▴ Less':'▴ Daralt'):(lang==='en'?'▾ Details':'▾ Detaylar'),()=>{
+  play.compassOpen=!play.compassOpen;changed();renderTimeBlindBar()
+ },'tbExpandBtn')
+ expBtn.setAttribute('aria-expanded',String(isOpen))
+ headRow2.append(chimeBadge,expBtn)
 
- const anc=play.nextAnchor&&play.nextAnchor.time?play.nextAnchor:null
- const ancBtn=button(anc?('📌 '+anc.time):(lang==='en'?'📌 Target':'📌 Hedef Saat'),()=>{
-  const defTime=anc?.time||new Date(Date.now()+60*60000).toTimeString().slice(0,5)
-  const tVal=prompt(lang==='en'?'Target clock time (HH:MM, leave blank to clear):':'Hedef saat (SS:DD, silmek için boş bırak):',defTime)
-  if(tVal===null)return
-  const clean=tVal.trim()
-  if(!clean){delete play.nextAnchor;changed();renderTimeBlindBar();return}
-  if(!/^\d{1,2}:\d{2}$/.test(clean)){message(lang==='en'?'Use HH:MM format (e.g. 20:30)':'SS:DD biçiminde yaz (örn. 20:30)');return}
-  const [hh,mm]=clean.split(':').map(Number)
-  if(hh>23||mm>59){message(lang==='en'?'Invalid clock time':'Geçersiz saat');return}
-  const norm=String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')
-  const lbl=prompt(lang==='en'?'What is at '+norm+'? (optional)':'Saat '+norm+' için kısa not (isteğe bağlı):',anc?.label||'')
-  play.nextAnchor={time:norm,label:(lbl||'').trim(),setAt:Date.now()}
-  changed();renderTimeBlindBar()
-  message(lang==='en'?'Target countdown pinned for '+norm+' 📌':norm+' için hedef geri sayımı sabitlendi 📌')
- },'tbChipBtn')
- ancBtn.setAttribute('aria-pressed',String(!!anc))
- right.append(ancBtn)
- const bigBtn=button('📺 '+(lang==='en'?'Big Timer':'Büyük Sayaç'),()=>{if(typeof openBigTimer==='function')openBigTimer()},'tbChipBtn tbBigLaunch')
- right.append(bigBtn)
- top.append(right)
-
- // Visual 4-zone Sky Track with proportional daylight zones + dimmed elapsed veil + glowing orb
+ // Sky progress strip over wakeMin -> normSleep
  const skyWrap=elem('div',undefined,'tbSkyWrap')
  const track=elem('div',undefined,'tbSkyTrack')
  const zones=[
-  {key:'morn',cls:'tbZ-morn',from:420,to:720,lbl:lang==='en'?'🌅 Morn':'🌅 Sabah'},
-  {key:'noon',cls:'tbZ-noon',from:720,to:1020,lbl:lang==='en'?'☀️ Day':'☀️ Öğle'},
-  {key:'eve',cls:'tbZ-eve',from:1020,to:1260,lbl:lang==='en'?'🌇 Eve':'🌇 Akşam'},
-  {key:'night',cls:'tbZ-night',from:1260,to:sleepMin,lbl:lang==='en'?'🌙 Night':'🌙 Gece'}
+  {cls:'tbZ-morn',from:wakeMin,to:Math.max(wakeMin,720)},
+  {cls:'tbZ-noon',from:Math.max(wakeMin,720),to:Math.max(wakeMin,1020)},
+  {cls:'tbZ-eve',from:Math.max(wakeMin,1020),to:Math.max(wakeMin,1260)},
+  {cls:'tbZ-night',from:Math.max(wakeMin,1260),to:normSleep}
  ]
  zones.forEach(z=>{
-  const zSpan=Math.max(0,Math.min(z.to,sleepMin)-Math.max(z.from,wakeMin))
+  const zSpan=Math.max(0,Math.min(z.to,normSleep)-Math.max(z.from,wakeMin))
   if(zSpan<=0)return
   const seg=elem('div',undefined,'tbZone '+z.cls)
   seg.style.flexGrow=String(zSpan)
-  seg.append(elem('span',z.lbl,'tbZoneLbl'))
   track.append(seg)
  })
  const veil=elem('div',undefined,'tbPastVeil');veil.style.width=pct+'%'
@@ -4436,9 +5159,45 @@ function renderTimeBlindBar(){
  track.append(veil,orb)
  skyWrap.append(track)
 
- // Tangible Remaining-Hours Visual Blocks (each square = 1 full hour left before bedtime)
+ // Single Priority Countdown Line (Target Clock if set, else Bedtime countdown — exact math!)
+ const prioLine=elem('div',undefined,'tbPrioLine')
+ if(anc){
+  const diffMin=Math.round((anc.targetAt-nowMs)/60000)
+  const ancTxt=diffMin<=0
+   ?(lang==='en'?'⏰ Target reached ('+anc.time+')':'⏰ Hedef saate ulaşıldı ('+anc.time+')')
+   :(lang==='en'?'📌 '+(anc.label?anc.label+' · ':'')+formatDurMin(diffMin)+' left → '+anc.time:'📌 '+(anc.label?anc.label+' · ':'')+formatDurMin(diffMin)+' kaldı → '+anc.time)
+  prioLine.append(elem('span',ancTxt,'tbPrioTxt'))
+ }else{
+  const sleepTxt=remSleep>0
+   ?(lang==='en'?'🌙 '+formatDurMin(remSleep)+' until bedtime ('+sleepStr+')':'🌙 Uyku saatine '+formatDurMin(remSleep)+' ('+sleepStr+')')
+   :(lang==='en'?'🌙 Wind-down time':'🌙 Dinlenme vakti')
+  prioLine.append(elem('span',sleepTxt,'tbPrioTxt'))
+ }
+
+ bar.append(headRow1,headRow2,skyWrap,prioLine)
+
+ // EXPANDED VIEW — LAZY RENDERED ONLY WHEN isOpen === true!
+ if(!isOpen)return
+
+ const expBox=elem('div',undefined,'tbExpandedBox')
+
+ // 1) Wake & Sleep settings + Remaining Hour Blocks
+ const schedRow=elem('div',undefined,'tbSchedRow')
+ const wakeBtn=button('🌅 '+(lang==='en'?'Start ':'Başlangıç ')+wakeStr,()=>{
+  const seq=[360,390,420,450,480,540,600] // 06:00, 06:30, 07:00, 07:30, 08:00, 09:00, 10:00
+  const idx=seq.indexOf(wakeMin)
+  play.wakeMin=seq[(idx+1)%seq.length];changed();renderTimeBlindBar()
+ },'tbChipBtn')
+ const sleepBtn=button('🛏️ '+(lang==='en'?'Bed ':'Uyku ')+sleepStr,()=>{
+  const seq=[1320,1350,1380,1410,1440,1470,1500] // 22:00 .. 01:00
+  const idx=seq.indexOf(normSleep)
+  play.sleepMin=seq[(idx+1)%seq.length];changed();renderTimeBlindBar()
+ },'tbChipBtn')
+ schedRow.append(wakeBtn,sleepBtn)
+
  const blocksRow=elem('div',undefined,'tbBlocksRow')
  const blocksWrap=elem('div',undefined,'tbHourBlocks')
+ const remH=Math.floor(remSleep/60),remM=remSleep%60
  const fullH=Math.min(16,remH)
  for(let i=0;i<fullH;i++){
   const b=elem('span',undefined,'tbHrBlk')
@@ -4448,64 +5207,89 @@ function renderTimeBlindBar(){
  if(remM>=10){
   const part=elem('span',undefined,'tbHrBlk tbHrPart')
   part.style.setProperty('--part',Math.round((remM/60)*100)+'%')
-  part.title=remM+(lang==='en'?' min':' dk')
   blocksWrap.append(part)
  }
- const sleepTxt=remSleep>0
-  ?(lang==='en'?'🌙 '+remH+'h '+remM+'m left before '+sleepStr:'🌙 '+sleepStr+' uykusuna '+remH+' sa '+remM+' dk')
-  :(lang==='en'?'🌙 Wind-down time':'🌙 Dinlenme vakti')
- blocksRow.append(blocksWrap,elem('span',sleepTxt,'tbSleepLbl'))
+ blocksRow.append(blocksWrap,elem('span',remSleep>0?formatDurMin(remSleep)+(lang==='en'?' left':' kaldı'):(lang==='en'?'Wind-down':'Dinlenme'),'tbSleepLbl'))
 
- // Visual Horizon Chips ("Start now -> finish at HH:MM" with mini pie slices)
+ // 2) Target Clock (absolute targetAt)
+ const ancRow=elem('div',undefined,'tbAncRow')
+ const ancBtn=button(anc?(lang==='en'?'📌 Edit target ('+anc.time+')':'📌 Hedef saati düzenle ('+anc.time+')'):(lang==='en'?'📌 Set target clock':'📌 Hedef saat kur'),()=>{
+  const defTime=anc?.time||new Date(Date.now()+60*60000).toTimeString().slice(0,5)
+  const tVal=prompt(lang==='en'?'Target clock time (HH:MM, leave blank to clear):':'Hedef saat (SS:DD, silmek için boş bırak):',defTime)
+  if(tVal===null)return
+  const clean=tVal.trim()
+  if(!clean){delete play.nextAnchor;changed();renderTimeBlindBar();return}
+  if(!/^\d{1,2}:\d{2}$/.test(clean)){message(lang==='en'?'Use HH:MM format (e.g. 20:30)':'SS:DD biçiminde yaz (örn. 20:30)');return}
+  const [hh,mm]=clean.split(':').map(Number)
+  if(hh>23||mm>59){message(lang==='en'?'Invalid clock time':'Geçersiz saat');return}
+  const norm=String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')
+  const lbl=prompt(lang==='en'?'Short note for '+norm+' (optional):':'Saat '+norm+' için kısa not (isteğe bağlı):',anc?.label||'')
+  const setAt=Date.now()
+  play.nextAnchor={time:norm,label:(lbl||'').trim(),setAt,targetAt:computeAnchorTargetAt(hh,mm,setAt)}
+  changed();renderTimeBlindBar()
+ },'tbChipBtn')
+ ancRow.append(ancBtn)
+ if(anc){
+  ancRow.append(button('✕',()=>{delete play.nextAnchor;changed();renderTimeBlindBar()},'tbAncClear'))
+ }
+
+ // 3) Time Chime chips + honest iOS background note
+ const chimeRow=elem('div',undefined,'tbChimeRow')
+ chimeRow.append(elem('span',lang==='en'?'🔔 Chime (while open):':'🔔 Zaman çanı (açıkken):','tbHorTitle'))
+ for(const cm of [0,15,30,60]){
+  const cb=button(cm===0?(lang==='en'?'Off':'Kapalı'):(cm+(lang==='en'?'m':' dk')),()=>{
+   window.GardenAudio?.unlock?.()
+   play.timeChimeMin=cm;setupTimeChime();changed();renderTimeBlindBar()
+  },'tbChipBtn')
+  cb.setAttribute('aria-pressed',String(chimeMin===cm))
+  chimeRow.append(cb)
+ }
+
+ // 4) Existing 15 / 25 / 45 min visual mini-pie horizon chips + Big Visual Timer button
  const horRow=elem('div',undefined,'tbHorizonRow')
  horRow.append(elem('span',lang==='en'?'If you start now:':'Şimdi başlasan:','tbHorTitle'))
- const slices=[
-  {m:15,c:'#58b787'},
-  {m:25,c:'#e59a38'},
-  {m:45,c:'#e0637d'}
- ]
- slices.forEach(s=>{
-  const endHm=new Date(Date.now()+s.m*60000).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})
-  const chip=document.createElement('button')
-  chip.type='button';chip.className='tbHorChip'
+ for(const s of [{m:15,c:'#58b787'},{m:25,c:'#e59a38'},{m:45,c:'#e0637d'}]){
+  const endHm=new Date(nowMs+s.m*60000).toLocaleTimeString(lang==='en'?'en-GB':'tr-TR',{hour:'2-digit',minute:'2-digit',hour12:false})
+  const chip=document.createElement('button');chip.type='button';chip.className='tbHorChip'
   if(window.GardenVisualTime?.makeMiniPieSvg)chip.append(window.GardenVisualTime.makeMiniPieSvg(s.m,s.c))
   chip.append(elem('span',(lang==='en'?s.m+'m → ':s.m+' dk → ')+endHm))
-  chip.onclick=()=>{
-   configure(s.m*60)
-   message(lang==='en'?'Timer set to '+s.m+'m (ends ~'+endHm+') ⏳':'Sayaç '+s.m+' dk kuruldu (~'+endHm+' bitiş) ⏳')
-  }
+  chip.onclick=()=>{configure(s.m*60);message(lang==='en'?'Timer set to '+s.m+'m (~'+endHm+') ⏳':'Sayaç '+s.m+' dk kuruldu (~'+endHm+') ⏳')}
   horRow.append(chip)
- })
-
- let ancStrip=null
- if(anc){
-  const [ah,am]=anc.time.split(':').map(Number)
-  const targetMin=ah*60+am
-  let diffMin=targetMin-nowMin
-  if(diffMin<-15)diffMin+=1440
-  const spanMin=Math.max(15,Math.min(240,Math.round(((targetMin*60000)-(new Date(anc.setAt||Date.now()).getHours()*60+new Date(anc.setAt||Date.now()).getMinutes())*60000)/60000)||60))
-  const remRatio=Math.max(0,Math.min(1,diffMin/Math.max(diffMin,spanMin,60)))
-  const band=diffMin<=10?'coral':diffMin<=30?'amber':'green'
-  ancStrip=elem('div',undefined,'tbAnchorStrip tbAnc-'+band)
-  const aTop=elem('div',undefined,'tbAncTop')
-  const remTxt=diffMin<=0
-   ?(lang==='en'?'⏰ Time reached! ('+anc.time+')':'⏰ Hedef saate ulaştın! ('+anc.time+')')
-   :(diffMin>=60
-    ?(lang==='en'?'⏳ '+Math.floor(diffMin/60)+'h '+(diffMin%60)+'m left → '+anc.time:'⏳ '+Math.floor(diffMin/60)+' sa '+(diffMin%60)+' dk kaldı → '+anc.time)
-    :(lang==='en'?'⏳ '+diffMin+' min left → '+anc.time:'⏳ '+diffMin+' dk kaldı → '+anc.time))
-  aTop.append(
-   elem('span','📌 '+(anc.label?anc.label+' · ':'')+remTxt),
-   button('✕',()=>{delete play.nextAnchor;changed();renderTimeBlindBar()},'tbAncClear')
-  )
-  const aTrack=elem('div',undefined,'tbAncTrack')
-  const aFill=elem('div',undefined,'tbAncFill')
-  aFill.style.width=Math.max(4,Math.round(remRatio*100))+'%'
-  aTrack.append(aFill)
-  ancStrip.append(aTop,aTrack)
  }
- bar.append(top,skyWrap,blocksRow)
- if(ancStrip)bar.append(ancStrip)
- bar.append(horRow)
+ const bigBtn=button('📺 '+(lang==='en'?'Big Visual Timer':'Büyük Görsel Sayaç'),()=>{if(typeof openBigTimer==='function')openBigTimer()},'tbChipBtn tbBigLaunch')
+
+ expBox.append(schedRow,blocksRow,ancRow,chimeRow,horRow,bigBtn)
+ bar.append(expBox)
+}
+
+// Wire Clean Profile Menu, Quick Add on Home, and "Başlamak zor geliyorsa" Body Doubling button
+if($('profileMenuBtn'))$('profileMenuBtn').onclick=()=>$('profileMenuDlg')?.showModal?.()
+if($('profileMenuClose'))$('profileMenuClose').onclick=()=>$('profileMenuDlg')?.close?.()
+if($('profileMenuDlg'))$('profileMenuDlg').addEventListener('click',e=>{if(e.target===$('profileMenuDlg'))$('profileMenuDlg').close()})
+if($('pmBackupBtn'))$('pmBackupBtn').onclick=()=>{$('profileMenuDlg')?.close?.();showPage('backup')}
+if($('pmGuideBtn'))$('pmGuideBtn').onclick=()=>{$('profileMenuDlg')?.close?.();if($('infoFab'))$('infoFab').click()}
+;['acctBtn','socialBtn','feedbackBtn'].forEach(id=>{
+ if($(id))$(id).addEventListener('click',()=>$('profileMenuDlg')?.close?.())
+})
+if($('clockWrap')){
+ $('clockWrap').addEventListener('click',()=>{if(typeof openBigTimer==='function')openBigTimer()})
+ $('clockWrap').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(typeof openBigTimer==='function')openBigTimer()}})
+}
+if($('stuckBodyDoubleBtn'))$('stuckBodyDoubleBtn').onclick=()=>activateBodyDoublingFallback()
+if($('homeQuickAddForm'))$('homeQuickAddForm').onsubmit=e=>{
+ e.preventDefault()
+ const inp=$('homeQuickAddIn');if(!inp)return
+ const raw=inp.value.trim();if(!raw)return
+ const parsed=typeof parseQuickLine==='function'?parseQuickLine(raw,25):{name:raw,mins:25}
+ const curDate=days[index]?.date||today
+ if(!play.dailyTasks)play.dailyTasks={}
+ if(!Array.isArray(play.dailyTasks[curDate]))play.dailyTasks[curDate]=[]
+ play.dailyTasks[curDate].push({
+  id:'hq_'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),
+  name:parsed.name,mins:parsed.mins,prio:false,slot:'',energy:'medium',firstStep:''
+ })
+ inp.value='';modify(()=>{});changed();if(typeof renderDailyPlanner==='function')renderDailyPlanner()
+ message(lang==='en'?'Added to today! 🌷':'Bugüne eklendi! 🌷')
 }
 
 function getTimerVisualMode(){
@@ -4551,7 +5335,7 @@ function renderTimeFeelCard(){
   {m:60,c:'#c96480',tag:lang==='en'?'Full hour':'Tam 1 saat'}
  ]
  presets.forEach(p=>{
-  const endHm=new Date(Date.now()+p.m*60000).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})
+  const endHm=new Date(Date.now()+p.m*60000).toLocaleTimeString(lang==='en'?'en-GB':'tr-TR',{hour:'2-digit',minute:'2-digit',hour12:false})
   const btn=document.createElement('button')
   btn.type='button';btn.className='tfItem'
   if(window.GardenVisualTime?.makeMiniPieSvg)btn.append(window.GardenVisualTime.makeMiniPieSvg(p.m,p.c))
@@ -4641,7 +5425,7 @@ function renderVisualTimers(remRatio,totalMs,running,idle,seconds){
   if($('bigTimerTask'))$('bigTimerTask').textContent=taskName
   if($('bigTimerDigits'))$('bigTimerDigits').textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')
   const endTs=d.end||(Date.now()+(d.remaining||0))
-  const endHm=new Date(endTs).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})
+  const endHm=new Date(endTs).toLocaleTimeString(lang==='en'?'en-GB':'tr-TR',{hour:'2-digit',minute:'2-digit',hour12:false})
   if($('bigTimerEnd'))$('bigTimerEnd').textContent=seconds?('🕒 '+(lang==='en'?'Est. finish: ~'+endHm:'Tahmini bitiş: ~'+endHm)):(lang==='en'?'🎉 Time is up!':'🎉 Süre doldu!')
   if($('bigTimerToggle'))$('bigTimerToggle').textContent=d.end?(lang==='en'?'Ⅱ Pause':'Ⅱ Duraklat'):!seconds?(lang==='en'?'▶ New round':'▶ Yeni tur'):(lang==='en'?'▶ Start / Resume':'▶ Başlat / Devam')
   if($('bigTimerReset'))$('bigTimerReset').textContent=lang==='en'?'↺ Reset':'↺ Sıfırla'
@@ -4723,9 +5507,15 @@ function renderDailyPlanner(){
   if(d.done.includes(i+1)){doneCount++;return}
   remMins+=Number(r.dailyTask?.mins)||20
  })
- const estEnd=new Date(Date.now()+remMins*60000).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})
+ const estEnd=new Date(Date.now()+remMins*60000).toLocaleTimeString(lang==='en'?'en-GB':'tr-TR',{hour:'2-digit',minute:'2-digit',hour12:false})
  const energyLvl=play.energy||'medium'
- const capBudget=energyLvl==='high'?180:energyLvl==='low'?60:120
+ const capBudget=window.GardenYKSEngine?window.GardenYKSEngine.getCanonicalDailyCapacityMin({planner,play},{energy:energyLvl}):(energyLvl==='high'?180:energyLvl==='low'?60:120)
+ try{
+  if(window.GardenYKSEngine){
+   const _sp=window.GardenYKSEngine.buildSmartDailyPlan({planner,play},{dateIso:curDate,availableMinutes:capBudget,energy:energyLvl})
+   if(_sp&&_sp.totalNeededMin>0&&remMins===0)remMins=_sp.totalNeededMin
+  }
+ }catch(err){window.GardenDiagnostics?.recordError('dailyPlanner.buildSmartDailyPlan',err)}
  const capPct=Math.min(130,Math.round((remMins/capBudget)*100))
 
  card.replaceChildren()
@@ -4812,7 +5602,18 @@ function renderDailyPlanner(){
   const inp=document.createElement('input');inp.type='text';inp.maxLength=70;inp.value=a.text||''
   inp.placeholder=ancPlaceholders[i]
   inp.onchange=()=>{a.text=inp.value.trim();changed()}
-  row.append(chk,inp)
+  const sel=document.createElement('select');sel.setAttribute('aria-label','Mevcut görevden çapa seç');sel.style.maxWidth='120px'
+  sel.add(new Option(lang==='en'?'Pick task':'Görev seç',''))
+  curRows.forEach((cr,ci)=>{sel.add(new Option((cr.name||'').slice(0,26),String(ci)))})
+  if(a.taskId){const mIdx=curRows.findIndex(cr=>cr.id===a.taskId);if(mIdx>=0)sel.value=String(mIdx)}
+  sel.onchange=()=>{
+   const picked=curRows[Number(sel.value)]
+   if(!picked)return
+   a.taskId=picked.id;a.text=picked.name;inp.value=picked.name
+   if(picked.dailyTask){picked.dailyTask.prio=true;picked.dailyTask.anchor=true;picked.dailyTask.revision=Number(picked.dailyTask.revision||0)+1}
+   changed();renderDailyPlanner()
+  }
+  row.append(chk,inp,sel)
   ancBox.append(row)
  })
 
@@ -5588,7 +6389,7 @@ function renderMissions(){
 
 let guideStep=0
 function markGuideSeen(){
- try{localStorage.setItem(window.GardenGuide?.seenKey||'fiyonk-guide-seen-v1','1')}catch{}
+ try{localStorage.setItem(window.GardenGuide?.seenKey||'fiyonk-rc-0390rc5:fiyonk-guide-seen-v1','1')}catch{}
 }
 function renderGuideStep(){
  if(!window.GardenGuide)return
@@ -5745,7 +6546,7 @@ $('photoBack').onclick=()=>$('largePhoto').close()
 if(existing){
  if(startupNeedPush){const aid=window.GardenAccounts?.currentId();if(aid)GardenAccounts.syncStateNow(aid,snapshot())}
  statusText(T().saved||'✓ Kaydedildi')
- try{if(!localStorage.getItem(window.GardenGuide?.seenKey||'fiyonk-guide-seen-v1'))setTimeout(()=>openGuide(0),380)}catch{}
+ try{if(!localStorage.getItem(window.GardenGuide?.seenKey||'fiyonk-rc-0390rc5:fiyonk-guide-seen-v1'))setTimeout(()=>openGuide(0),380)}catch{}
  const activeDates=days.filter((_,i)=>(all[i]?.done||[]).length>0).map(d=>d.date).sort()
  const lastAct=activeDates.at(-1)
  if(lastAct&&dateDiff(lastAct,today)>=2){
@@ -5768,7 +6569,7 @@ else{
    b.setAttribute('aria-pressed',String((play.pet||'cat')===p.id));wp.append(b)
   }
  }
- document.querySelectorAll('[data-wlang]').forEach(b=>b.onclick=()=>{lang=b.dataset.wlang;play.lang=lang;try{localStorage.setItem('fiyonk-lang',lang)}catch{};applyLang();renderWelcomeOptions();render();displayCalendar();displayPlans();displayQuestions();browse()})
+ document.querySelectorAll('[data-wlang]').forEach(b=>b.onclick=()=>{lang=b.dataset.wlang;play.lang=lang;try{localStorage.setItem('fiyonk-rc-0390rc5:lang',lang)}catch{};applyLang();renderWelcomeOptions();render();displayCalendar();displayPlans();displayQuestions();browse()})
  renderWelcomeOptions()
  $('welcome').showModal()
  $('fresh').onclick=()=>{configured=true;$('welcome').close();changed();showPage('plan');$('addBook').click()}
@@ -5805,9 +6606,28 @@ if ($('name').textContent && $('date').options.length===days.length) {
  document.documentElement.classList.add('ready')
  $('paper').remove()
 }
-if(typeof setupTimeChime==='function')setupTimeChime()
+if(typeof migrateFocusSessions==='function')migrateFocusSessions(play);if(typeof setupTimeChime==='function')setupTimeChime()
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&!window.Capacitor?.isNativePlatform?.()){
- navigator.serviceWorker.register('sw.js').catch(()=>{})
+ let swReloading=false
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!swReloading){swReloading=true;location.reload()}})
+ function showSwUpdateToast(worker){
+  if($('swUpdateBar'))return
+  const bar=elem('div',undefined,'swUpdateBar')
+  bar.id='swUpdateBar';bar.setAttribute('role','status');bar.setAttribute('aria-live','polite')
+  bar.append(elem('span',lang==='en'?'✨ New version ready':'✨ Yeni sürüm hazır'))
+  bar.append(button(lang==='en'?'Reload':'Yenile',()=>{try{worker.postMessage('SKIP_WAITING')}catch{location.reload()}},'primary'))
+  document.body.append(bar)
+ }
+ const __isIsolatedAlphaScope=(location.pathname.includes('/alpha/')||location.hostname==='localhost'||location.hostname==='127.0.0.1');
+ if(__isIsolatedAlphaScope)navigator.serviceWorker.register('sw.js',{scope:'./'}).then(reg=>{
+  if(reg.waiting&&navigator.serviceWorker.controller)showSwUpdateToast(reg.waiting)
+  reg.addEventListener('updatefound',()=>{
+   const nw=reg.installing;if(!nw)return
+   nw.addEventListener('statechange',()=>{
+    if(nw.state==='installed'&&navigator.serviceWorker.controller)showSwUpdateToast(nw)
+   })
+  })
+ }).catch(()=>{})
 }
 })().catch(e=>{
  console.error(e);
@@ -5823,4 +6643,36 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&!window.C
   sec.append(sm,btn);
  }
 })
+</script><script>
+(function(){
+  function bootPaketB(){
+    try{
+      if(window.GardenUXController){
+        window.GardenUXController.markFrozenFeatures();
+        window.GardenUXController.wireIntegratedStuckOptions();
+      }
+      var navBtns = document.querySelectorAll('nav.tabs.tabs5 button[data-page]');
+      navBtns.forEach(function(btn){
+        btn.addEventListener('click', function(){
+          navBtns.forEach(function(b){ b.removeAttribute('aria-current'); });
+          btn.setAttribute('aria-current', 'page');
+        });
+      });
+    }catch(_){}
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootPaketB);
+  else bootPaketB();
+
+window.GardenUXController?.markFrozenFeatures?.()
+try{
+ const _g=(id)=>document.getElementById(id);
+ const _eAdd=_g('emptyAddTaskBtn'),_eFree=_g('emptyFreeFocusBtn'),_openGarden=_g('openFullGardenBtn');
+ if(_eAdd){_eAdd.onclick=()=>{const card=_g('todayTasksCard'),q=_g('homeQuickAddIn'),det=_g('todayTasksDet');if(card)card.hidden=false;if(det){det.hidden=false;det.open=true}if(q){q.focus();q.scrollIntoView({behavior:'smooth',block:'center'})}}}
+ if(_eFree){_eFree.onclick=()=>{const stBtn=_g('start');if(stBtn)stBtn.click()}}
+ if(_openGarden){_openGarden.onclick=()=>{const lvlBtn=document.querySelector('nav.tabs.tabs5 button[data-page="levels"]');if(lvlBtn)lvlBtn.click()}}
+ const _subTabs=document.querySelectorAll('#planSubTabs [data-plantab]');
+ _subTabs.forEach(b=>{b.onclick=()=>{if(typeof window.__fiyonkSetPlanSubTab==='function')window.__fiyonkSetPlanSubTab(b.dataset.plantab)}});
+ if(_subTabs.length&&typeof window.__fiyonkSetPlanSubTab==='function')window.__fiyonkSetPlanSubTab('calendar');
+}catch(err){window.GardenDiagnostics?.recordError('init.pkgDWiring',err)}
+})();
 </script></html>

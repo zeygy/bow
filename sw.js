@@ -1,35 +1,62 @@
-const CACHE = 'fiyonk-v56';
+const CACHE = 'fiyonk-rc-0390rc5-v1';
 const CORE = [
   './',
   './index.html',
-  './garden-motion.css',
-  './garden-modules.js',
-  './device.js',
-  './manifest.webmanifest',
+  './version.json',
+  './idb-selftest.html',
+  './rc-test-center.html',
+  './garden-motion.css?v=67',
+  './garden-modules.js?v=67',
+  './garden-data-arch.js?v=67',
+  './garden-adhd-engine.js?v=67',
+  './garden-yks-engine.js?v=67',
+  './garden-app-bridge.js?v=67',
+  './device.js?v=67',
+  './manifest.webmanifest?v=67',
   './icon-180.png',
   './icon-512.png'
 ];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())
+    caches.open(CACHE).then((c) => c.addAll(CORE))
   );
 });
 
-self.addEventListener('activate', (e) => {
-  e.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
-  );
+self.addEventListener('message', (e) => {
+  if (e && e.data === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
+
+// Alpha SW NEVER deletes stable fiyonk-v* caches OR other alpha preview caches
+self.addEventListener('activate', (e) => {
+  e.waitUntil(self.clients.claim());
+});
+
+function isNavigationRequest(req) {
+  return req.mode === 'navigate' || req.destination === 'document';
+}
+
+function matchCurrentCache(req) {
+  return caches.open(CACHE).then((c) => c.match(req));
+}
+
+function offlineAssetResponse() {
+  return new Response('', {
+    status: 503,
+    statusText: 'Offline Asset Unavailable',
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+  });
+}
 
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
-  const isShell = e.request.mode === 'navigate' || /\.(html|js|css|webmanifest)$/.test(url.pathname) || url.pathname.endsWith('/');
-  if (isShell) {
+
+  // 1) HTML / Document navigations: network-first, fallback ONLY within current alpha CACHE
+  if (isNavigationRequest(e.request)) {
     e.respondWith(
       fetch(e.request).then((res) => {
         if (res && res.ok) {
@@ -37,12 +64,29 @@ self.addEventListener('fetch', (e) => {
           caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
         }
         return res;
-      }).catch(() => caches.match(e.request).then((c) => c || caches.match('./index.html')))
+      }).catch(() => matchCurrentCache(e.request).then((c) => c || matchCurrentCache('./index.html')).then((c) => c || offlineAssetResponse()))
     );
     return;
   }
+
+  // 2) Shell scripts/styles/manifests/json (non-navigation): network-first, current alpha CACHE only, NEVER HTML!
+  const isShellAsset = /\.(js|css|webmanifest|json)$/.test(url.pathname);
+  if (isShellAsset) {
+    e.respondWith(
+      fetch(e.request).then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
+        }
+        return res;
+      }).catch(() => matchCurrentCache(e.request).then((cached) => cached || offlineAssetResponse()))
+    );
+    return;
+  }
+
+  // 3) Static binary/media assets (images, fonts, icons): current alpha CACHE only, NEVER HTML!
   e.respondWith(
-    caches.match(e.request).then((cached) => {
+    matchCurrentCache(e.request).then((cached) => {
       if (cached) return cached;
       return fetch(e.request).then((res) => {
         if (res && res.ok) {
@@ -50,7 +94,7 @@ self.addEventListener('fetch', (e) => {
           caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
         }
         return res;
-      }).catch(() => caches.match('./index.html'));
+      }).catch(() => offlineAssetResponse());
     })
   );
 });
