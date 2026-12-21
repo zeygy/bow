@@ -1,12 +1,12 @@
 // ============================================================
-// FINAL RC (v0.39.0-rc.5-final-release-readiness)
+// FINAL RC (v2.0.0)
 // GardenAdaptiveADHD — Single-Source Focus Session Lifecycle (Start/Pause/Resume/Finish/Reload),
 // Personal Time Perception Training, Adaptive Capacity, Visual Timeline & Analytics.
 // ============================================================
 (function(global){
  'use strict';
 
- const ENGINE_VERSION = '0.39.0-rc.5-final-release-readiness';
+ const ENGINE_VERSION = '2.0.0';
  const MIN_CONFIDENT_SAMPLES = 3;
  const MAX_SAFE_BACKGROUND_MS = 90 * 60 * 1000;
 

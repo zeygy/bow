@@ -1,18 +1,18 @@
-const CACHE = 'fiyonk-rc-0390rc5-v1';
+const CACHE = 'fiyonk-v68';
 const CORE = [
   './',
   './index.html',
   './version.json',
   './idb-selftest.html',
   './rc-test-center.html',
-  './garden-motion.css?v=67',
-  './garden-modules.js?v=67',
-  './garden-data-arch.js?v=67',
-  './garden-adhd-engine.js?v=67',
-  './garden-yks-engine.js?v=67',
-  './garden-app-bridge.js?v=67',
-  './device.js?v=67',
-  './manifest.webmanifest?v=67',
+  './garden-motion.css?v=68',
+  './garden-modules.js?v=68',
+  './garden-data-arch.js?v=68',
+  './garden-adhd-engine.js?v=68',
+  './garden-yks-engine.js?v=68',
+  './garden-app-bridge.js?v=68',
+  './device.js?v=68',
+  './manifest.webmanifest?v=68',
   './icon-180.png',
   './icon-512.png'
 ];
@@ -31,7 +31,11 @@ self.addEventListener('message', (e) => {
 
 // Alpha SW NEVER deletes stable fiyonk-v* caches OR other alpha preview caches
 self.addEventListener('activate', (e) => {
-  e.waitUntil(self.clients.claim());
+  e.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE && (k.startsWith('fiyonk-v') || k.startsWith('fiyonk-rc-'))).map((k) => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  );
 });
 
 function isNavigationRequest(req) {

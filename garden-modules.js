@@ -317,10 +317,10 @@ window.GardenWeekly = {
 
 
 window.GardenCloud = (() => {
-  const ALPHA_BUILD_LOCK = true;
+  const ALPHA_BUILD_LOCK = false;
   const URL = 'https://mfwbdygwalmrsgcalfqi.supabase.co';
   const KEY = 'sb_publishable_oV6UvMyvId4_sae53eJhuQ_wI0LSWgQ';
-  const SESS_KEY = 'fiyonk-rc-0390rc5:fiyonk-sb-session-v1';
+  const SESS_KEY = 'fiyonk-sb-session-v1';
 
   function isAlphaWriteBlocked() {
     if (ALPHA_BUILD_LOCK) return true;
@@ -383,9 +383,9 @@ window.GardenCloud = (() => {
 })();
 
 window.GardenAccounts = (() => {
-  const LIST_KEY = 'fiyonk-rc-0390rc5:fiyonk-accounts-v1';
-  const CUR_KEY = 'fiyonk-rc-0390rc5:fiyonk-current-account-v1';
-  const STATE_PRE = 'fiyonk-rc-0390rc5:fiyonk-state-';
+  const LIST_KEY = 'fiyonk-accounts-v1';
+  const CUR_KEY = 'fiyonk-current-account-v1';
+  const STATE_PRE = 'fiyonk-state-';
   let syncTimer = null;
 
   function readList() {
@@ -657,7 +657,7 @@ window.GardenAccounts = (() => {
 })();
 
 window.GardenFeedback = (() => {
-  const KEY = 'fiyonk-rc-0390rc5:fiyonk-feedback-v1';
+  const KEY = 'fiyonk-feedback-v1';
   const REPO_ISSUES = 'https://github.com/zeygy/bow/issues/new';
   const ENDPOINT = 'supabase';
 
@@ -1843,7 +1843,7 @@ window.GardenMixer = (() => {
 
 /* === v0.23.0 Interactive Onboarding Guide & Garden Sign Slogans === */
 window.GardenGuide = {
-  seenKey: 'fiyonk-rc-0390rc5:fiyonk-guide-seen-v1',
+  seenKey: 'fiyonk-guide-seen-v1',
   steps: [
     {
       icon: '🌷',
@@ -5952,7 +5952,7 @@ window.GardenVisualTime = (function () {
 (function(global){
  'use strict';
 
- const RUNNER_VERSION = '0.39.0-rc.5-final-release-readiness';
+ const RUNNER_VERSION = '2.0.0';
  const DEFAULT_DEBOUNCE_MS = 750;
  const DEFAULT_CHUNK_SIZE = 150;
  const DEFAULT_CHUNK_BUDGET_MS = 10;

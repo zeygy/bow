@@ -1,5 +1,5 @@
 // ============================================================
-// FINAL RC (v0.39.0-rc.5-final-release-readiness)
+// FINAL RC (v2.0.0)
 // GardenDiagnostics + GardenAppDataBridge + GardenUXController
 //
 // - Visible developer diagnostics ring buffer (no silently swallowed integration errors)
@@ -11,7 +11,7 @@
 (function(global){
  'use strict';
 
- const BRIDGE_VERSION = '0.39.0-rc.5-final-release-readiness';
+ const BRIDGE_VERSION = '2.0.0';
  const MAX_UNDO_STACK = 25;
  const MAX_DIAG_ENTRIES = 60;
  const FROZEN_FEATURE_IDS = Object.freeze([

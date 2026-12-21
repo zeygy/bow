@@ -1,5 +1,5 @@
 // ============================================================
-// PAKET A (v0.39.0-rc.5-final-release-readiness): Complete Data Architecture RC
+// PAKET A (v2.0.0): Complete Data Architecture RC
 // Combines Stage 3C-3 & Stage 3C-4+ data architecture under strict feature flags:
 //   1. GardenDataArchFlags     — Feature flags (ALL OFF by default) & non-overridable safety locks
 //   2. GardenOccurrenceEngine  — 45-day rolling occurrence window + Hybrid RewardLedger engine
@@ -16,8 +16,8 @@
 (function(global){
  'use strict';
 
- const RC_VERSION = '0.39.0-rc.5-final-release-readiness';
- const RC_NAMESPACE = 'fiyonk-rc-0390rc5:';
+ const RC_VERSION = '2.0.0';
+ const RC_NAMESPACE = 'fiyonk-arch:';
  const FLAGS_STORAGE_KEY = RC_NAMESPACE + 'flags';
  const POINTER_STORAGE_KEY = RC_NAMESPACE + 'engine-pointer-v1';
  const DEVICE_ID_STORAGE_KEY = RC_NAMESPACE + 'device-id-v1';

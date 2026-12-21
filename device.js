@@ -728,7 +728,7 @@
         constructor() {
           super(...arguments);
           this.DB_VERSION = 1;
-          this.DB_NAME = "fiyonk-rc-0390rc5:Disc";
+          this.DB_NAME = "Disc";
           this._writeCmds = ["add", "put", "delete"];
           this.downloadFile = async (options) => {
             var _a, _b;
@@ -1339,7 +1339,7 @@
       init_esm();
       init_esm2();
       init_esm3();
-      var storageKey = "fiyonk-rc-0390rc5:garden-state-v1";
+      var storageKey = "garden-state-v1";
       var images = /* @__PURE__ */ new Map();
       function file(id) {
         if (!/^[a-f0-9]{64}$/.test(id)) throw Error("Ge\xE7ersiz foto\u011Fraf kimli\u011Fi");

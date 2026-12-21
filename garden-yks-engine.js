@@ -1,5 +1,5 @@
 // ============================================================
-// FINAL RC (v0.39.0-rc.5-final-release-readiness)
+// FINAL RC (v2.0.0)
 // GardenYKSEngine — Canonical YKS Resource Management, Realistic Minute-Capacity
 // Replanning (No Forced Overflow Placement), ADHD-Personalized Duration Planning,
 // Deduplicated Archive/Flashcard Review Engine, Mock-Exam Gap Analysis & TR 24h Format.
@@ -16,7 +16,7 @@
 (function(global){
  'use strict';
 
- const ENGINE_VERSION = '0.39.0-rc.5-final-release-readiness';
+ const ENGINE_VERSION = '2.0.0';
 
  const RESOURCE_TYPES = Object.freeze(['kitap', 'fasikül', 'deneme', 'diğer']);
  const PROGRESS_UNITS = Object.freeze(['sayfa', 'test', 'soru', 'konu']);
