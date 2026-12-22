@@ -554,7 +554,7 @@ button.wide:hover:not(:disabled){
   }
   .appHeader{
     grid-column:1;
-    grid-row:1 / span 8;
+    grid-row:auto;
     position:sticky;
     top:20px;
     display:flex;
@@ -821,7 +821,7 @@ body{
     padding:22px 16px 18px;
     color:var(--sb-ink);
     box-shadow:0 24px 56px -18px rgba(10,18,14,0.38),inset 0 1px 0 rgba(255,255,255,0.10);
-    min-height:calc(100vh - 48px);
+    min-height:0;
     justify-content:space-between;
   }
   .brandMark{
@@ -2830,5 +2830,90 @@ html {
   }
   #planForm, #mistakeForm, #editor, #mockExamForm {
     padding-bottom: 16px;
+  }
+}
+
+
+/* =========================================================================
+   v2.0.1 Desktop Header Fix (overrides legacy 100vh sidebar rule)
+   ========================================================================= */
+@media (min-width: 960px) {
+  main#app {
+    display: block;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 20px 28px 72px;
+  }
+  .appHeader,
+  .appHeader.appHeaderClean {
+    position: static;
+    top: auto;
+    grid-column: auto;
+    grid-row: auto;
+    min-height: 0;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 14px 18px;
+    margin: 0 0 14px 0;
+    border-radius: 22px;
+  }
+  .appHeader .brandRow,
+  .appHeaderClean .brandRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--sb-border, rgba(255,255,255,0.12));
+  }
+  .appHeader .brandMark {
+    order: 0;
+    padding: 0;
+    border-bottom: 0;
+  }
+  .appHeader #syncLine {
+    order: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    border-top: 0;
+    width: auto;
+  }
+  .appHeader nav.tabs.tabs5 {
+    order: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  .appHeader nav.tabs.tabs5 button {
+    justify-content: center;
+    width: 100%;
+    min-height: 42px;
+    padding: 8px 12px;
+    font-size: 13.5px;
+    box-shadow: none;
+  }
+  #home.homeStage2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: 18px;
+    align-items: start;
+  }
+  #home.homeStage2 > #giftBanner,
+  #home.homeStage2 > #letterBanner,
+  #home.homeStage2 > #buddyBanner,
+  #home.homeStage2 > #welcomeBack,
+  #home.homeStage2 > #fbDayStateBanner,
+  #home.homeStage2 > #fbUndoBar {
+    grid-column: 1 / -1;
   }
 }

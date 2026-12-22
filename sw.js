@@ -1,23 +1,24 @@
-const CACHE = 'fiyonk-v68';
+const CACHE = 'fiyonk-v70';
 const CORE = [
   './',
   './index.html',
   './version.json',
   './idb-selftest.html',
   './rc-test-center.html',
-  './garden-motion.css?v=68',
-  './garden-modules.js?v=68',
-  './garden-data-arch.js?v=68',
-  './garden-adhd-engine.js?v=68',
-  './garden-yks-engine.js?v=68',
-  './garden-app-bridge.js?v=68',
-  './device.js?v=68',
-  './manifest.webmanifest?v=68',
+  './garden-motion.css?v=70',
+  './garden-modules.js?v=70',
+  './garden-data-arch.js?v=70',
+  './garden-adhd-engine.js?v=70',
+  './garden-yks-engine.js?v=70',
+  './garden-app-bridge.js?v=70',
+  './device.js?v=70',
+  './manifest.webmanifest?v=70',
   './icon-180.png',
   './icon-512.png'
 ];
 
 self.addEventListener('install', (e) => {
+  self.skipWaiting();
   e.waitUntil(
     caches.open(CACHE).then((c) => c.addAll(CORE))
   );
