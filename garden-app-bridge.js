@@ -132,8 +132,8 @@
    const state = rawState || (typeof hooks.getRawState === 'function' ? hooks.getRawState() : null);
    const o = opts || {};
    const RT = getRT();
-   let items = [];
-   if(RT && state){
+   let items = Array.isArray(o.tasks) ? o.tasks.slice() : [];
+   if(items.length === 0 && RT && state){
     try{
      const uw = RT.unwrapRawState ? RT.unwrapRawState(state) : { state: state };
      const store = RT.normalizeReadOnly(uw.state || state);
@@ -162,12 +162,14 @@
    const done = active.filter(it => it.status === 'done');
    const pending = active.filter(it => it.status !== 'done');
    const lowEnergy = o.lowEnergy !== undefined ? Boolean(o.lowEnergy) : Boolean(typeof hooks.isLowEnergy === 'function' && hooks.isLowEnergy());
+   const playRef = (state && state.state && state.state.play) ? state.state.play : (state && state.play ? state.play : null);
+   const effectiveEnergy = lowEnergy ? 'low' : (o.energy || (playRef && playRef.energy) || 'medium');
 
    const smartPlan = (global.GardenYKSEngine && state)
     ? global.GardenYKSEngine.buildSmartDailyPlan(state, {
        dateIso: isoDate,
        tasks: active,
-       energy: lowEnergy ? 'low' : 'medium',
+       energy: effectiveEnergy,
        availableMinutes: o.availableMinutes
       })
     : null;
@@ -175,7 +177,7 @@
    const capacity = global.GardenAdaptiveADHD
     ? global.GardenAdaptiveADHD.computeDailyCapacity(state, {
        tasks: active,
-       energy: lowEnergy ? 'low' : 'medium',
+       energy: effectiveEnergy,
        availableMinutes: o.availableMinutes
       })
     : null;
@@ -184,7 +186,7 @@
    if(active.length === 0) dayState = 'empty';
    else if(pending.length === 0) dayState = 'completed';
    else if(lowEnergy) dayState = 'low-energy';
-   else if((smartPlan && smartPlan.overloaded) || (capacity && capacity.overplanned) || pending.length >= 6) dayState = 'busy';
+   else if((smartPlan && smartPlan.overloaded) || (capacity && capacity.overplanned)) dayState = 'busy';
 
    let nextMeaningfulTask = null;
    if(pending.length > 0){

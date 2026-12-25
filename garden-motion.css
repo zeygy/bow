@@ -554,7 +554,7 @@ button.wide:hover:not(:disabled){
   }
   .appHeader{
     grid-column:1;
-    grid-row:auto;
+    grid-row:1 / span 8;
     position:sticky;
     top:20px;
     display:flex;
@@ -821,7 +821,7 @@ body{
     padding:22px 16px 18px;
     color:var(--sb-ink);
     box-shadow:0 24px 56px -18px rgba(10,18,14,0.38),inset 0 1px 0 rgba(255,255,255,0.10);
-    min-height:0;
+    min-height:calc(100vh - 48px);
     justify-content:space-between;
   }
   .brandMark{
@@ -2835,85 +2835,382 @@ html {
 
 
 /* =========================================================================
-   v2.0.1 Desktop Header Fix (overrides legacy 100vh sidebar rule)
+   v2.1.0 — Cloud Sync Badge, Garden 3 Sub-Tabs, Unified Stuck Drawer & UX
+   ========================================================================= */
+.appHeaderClean .syncPillClean {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1;
+}
+.appHeaderClean .syncPillClean.is-cloud {
+  background: var(--fb-ok-bg, #edf9f2);
+  border-color: rgba(38, 122, 82, 0.28);
+  color: var(--fb-ok, #267a52);
+}
+.appHeaderClean .syncPillClean.is-syncing {
+  background: var(--fb-warn-bg, #fff8ea);
+  border-color: rgba(154, 91, 19, 0.28);
+  color: var(--fb-warn, #9a5b13);
+}
+.appHeaderClean .syncPillClean.is-guest {
+  background: var(--soft, #fff3f8);
+  border-color: var(--border-subtle, rgba(158, 42, 91, 0.14));
+  color: var(--muted, #765f70);
+}
+@media (max-width: 400px) {
+  .appHeaderClean .syncPillClean {
+    max-width: 132px;
+    font-size: 10.5px;
+    padding: 0 7px;
+  }
+}
+
+.gardenSubTabs {
+  margin-top: 2px;
+  margin-bottom: 12px;
+}
+.gardenSubTabs button {
+  font-size: clamp(11px, 3vw, 13px);
+  padding: 6px 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stuckSectionDivider {
+  height: 1px;
+  background: var(--border-subtle, rgba(158, 42, 91, 0.12));
+  margin: 10px 0 8px;
+}
+.stuckGrid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+@media (max-width: 360px) {
+  .stuckGrid2 {
+    grid-template-columns: 1fr;
+  }
+}
+.stuckDrawer #energyBar {
+  margin: 8px 0 6px;
+}
+.stuckDrawer .stuckOptBtn {
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  line-height: 1.25;
+}
+.compatHiddenBtn {
+  display: none !important;
+}
+
+#customKindWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 6px 0 10px;
+}
+#customKindWrap[hidden] {
+  display: none !important;
+}
+
+#gameBox:not([hidden]) {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--surface, #fff);
+  border: 1.5px solid var(--border-subtle, rgba(158, 42, 91, 0.16));
+}
+
+.dfDateNote {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 6px 0 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--soft, #fff3f8);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--deep, #5d2040);
+}
+.dfMiniBtn.is-edit {
+  min-width: 34px;
+}
+
+
+/* =========================================================================
+   v2.2.0 — Balanced Desktop Layout for Plan, Archive, Forms & Bahçem
+   ========================================================================= */
+@media (min-width: 768px) {
+  #plan,
+  #archive,
+  #cards,
+  #levels,
+  #backup {
+    max-width: 820px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  #make,
+  #mistakeForm,
+  #editor {
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  #planCalendarSection {
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  #myPlans,
+  #questions {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 12px;
+    align-items: start;
+  }
+  #myPlans > p,
+  #questions > p {
+    grid-column: 1 / -1;
+  }
+  .gardenSubTabs {
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+
+/* =========================================================================
+   v2.3.0 — Fix 960px Desktop Header Height Regression + Stuck Drawer Fold
    ========================================================================= */
 @media (min-width: 960px) {
-  main#app {
+  html.ready main#app {
     display: block;
     max-width: 1080px;
     margin: 0 auto;
-    padding: 20px 28px 72px;
+    padding: 16px 24px 64px;
   }
-  .appHeader,
-  .appHeader.appHeaderClean {
-    position: static;
-    top: auto;
-    grid-column: auto;
-    grid-row: auto;
+  html.ready main#app.working {
+    max-width: 740px;
+  }
+  main#app .appHeader.appHeaderClean {
+    position: sticky;
+    top: 10px;
+    z-index: 30;
     min-height: 0;
     height: auto;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
     gap: 10px;
-    padding: 14px 18px;
-    margin: 0 0 14px 0;
-    border-radius: 22px;
+    justify-content: flex-start;
+    padding: 12px 18px;
+    margin: 0 0 14px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--deep, #49223e);
+    border: 1px solid var(--border-subtle, rgba(158, 42, 91, 0.14));
+    box-shadow: 0 6px 20px -10px rgba(36, 14, 20, 0.12);
   }
-  .appHeader .brandRow,
-  .appHeaderClean .brandRow {
+  main#app .appHeader.appHeaderClean .brandRow {
     display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    width: 100%;
     margin: 0;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--sb-border, rgba(255,255,255,0.12));
   }
-  .appHeader .brandMark {
-    order: 0;
+  main#app .appHeader.appHeaderClean .brandMark {
     padding: 0;
     border-bottom: 0;
-  }
-  .appHeader #syncLine {
-    order: 0;
+    gap: 10px;
     display: flex;
     align-items: center;
-    gap: 8px;
+  }
+  main#app .appHeader.appHeaderClean .brandEmblem {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    background: var(--soft, #fdeef4);
+    border: 1px solid var(--border-subtle, rgba(158, 42, 91, 0.14));
+    color: var(--berry, #a02860);
+    box-shadow: none;
+  }
+  main#app .appHeader.appHeaderClean .brandMark h1 {
+    color: var(--deep, #49223e);
+    font-size: 20px;
+    letter-spacing: -0.02em;
     margin: 0;
-    padding: 0;
+  }
+  main#app .appHeader.appHeaderClean #syncLine {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding-top: 0;
+    margin-top: 0;
     border-top: 0;
     width: auto;
   }
-  .appHeader nav.tabs.tabs5 {
-    order: 0;
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 8px;
-    width: 100%;
-    margin: 0;
+  main#app .appHeader.appHeaderClean #syncLine #sync {
+    background: var(--soft, #fff3f8);
+    border: 1px solid var(--border-subtle, rgba(158, 42, 91, 0.16));
+    color: var(--deep, #49223e);
+    min-height: 34px;
+    padding: 4px 12px;
+    max-width: 220px;
+    white-space: nowrap;
+    border-radius: 999px;
+    font-size: 12px;
+  }
+  main#app .appHeader.appHeaderClean #syncLine #sync.is-cloud {
+    background: var(--fb-ok-bg, #edf9f2);
+    border-color: rgba(38, 122, 82, 0.28);
+    color: var(--fb-ok, #267a52);
+  }
+  main#app .appHeader.appHeaderClean #syncLine #sync.is-syncing {
+    background: var(--fb-warn-bg, #fff8ea);
+    border-color: rgba(154, 91, 19, 0.28);
+    color: var(--fb-warn, #9a5b13);
+  }
+  main#app .appHeader.appHeaderClean #syncLine #sync.warn {
+    background: #fff0f2;
+    border-color: rgba(160, 40, 96, 0.35);
+    color: #9e2a5b;
+  }
+  main#app .appHeader.appHeaderClean #syncLine .profileMenuBtn {
+    background: var(--surface, #fff);
+    border: 1px solid var(--border-subtle, rgba(158, 42, 91, 0.18));
+    color: var(--deep, #49223e);
+    min-width: 38px;
+    min-height: 36px;
+    border-radius: 12px;
     padding: 0;
   }
-  .appHeader nav.tabs.tabs5 button {
-    justify-content: center;
-    width: 100%;
-    min-height: 42px;
-    padding: 8px 12px;
-    font-size: 13.5px;
-    box-shadow: none;
+  main#app .appHeader.appHeaderClean #syncLine button:hover {
+    background: var(--soft, #fdeef4);
+    color: var(--deep, #49223e);
+    border-color: var(--border-strong, rgba(158, 42, 91, 0.28));
   }
-  #home.homeStage2 {
+  main#app .appHeader.appHeaderClean .tabs {
     display: grid;
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-    gap: 18px;
-    align-items: start;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    margin: 0;
+    padding: 4px;
+    border-radius: 14px;
+    background: var(--soft, #f7eef2);
+    width: 100%;
   }
-  #home.homeStage2 > #giftBanner,
-  #home.homeStage2 > #letterBanner,
-  #home.homeStage2 > #buddyBanner,
-  #home.homeStage2 > #welcomeBack,
-  #home.homeStage2 > #fbDayStateBanner,
-  #home.homeStage2 > #fbUndoBar {
-    grid-column: 1 / -1;
+  main#app .appHeader.appHeaderClean .tabs button {
+    width: 100%;
+    min-height: 38px;
+    padding: 7px 10px;
+    justify-content: center;
+    border-radius: 11px;
+    color: var(--muted, #6f5568);
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+    font-size: 13.5px;
+    font-weight: 650;
+    gap: 6px;
+  }
+  main#app .appHeader.appHeaderClean .tabs button:hover {
+    background: rgba(255, 255, 255, 0.72);
+    color: var(--deep, #49223e);
+    transform: none;
+  }
+  main#app .appHeader.appHeaderClean .tabs button[aria-pressed="true"] {
+    background: var(--surface, #fff);
+    color: var(--berry, #a02860);
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(158, 42, 91, 0.12);
+  }
+  main#app .appHeader.appHeaderClean .tabs button[aria-pressed="true"]::before {
+    background-color: var(--berry, #a02860);
+  }
+}
+
+.stuckMoreDet {
+  margin-top: 8px;
+  border-top: 1px dashed var(--border-subtle, rgba(158, 42, 91, 0.18));
+  padding-top: 6px;
+}
+.stuckMoreDet > summary {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted, #765f70);
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.movedHintTag {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 11.5px;
+  color: var(--berry, #9e2a5b);
+  font-weight: 600;
+}
+
+
+/* =========================================================================
+   v2.4.0 — Desktop Plan & Garden Single-Column Flow (Zero Empty Grid Gap)
+   ========================================================================= */
+@media (min-width: 768px) {
+  #plan:not([hidden]),
+  #levels:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 860px;
+    margin-left: auto;
+    margin-right: auto;
+    align-items: stretch;
+  }
+  #plan > .planSubTabs,
+  #plan > section,
+  #planCalendarSection,
+  #weeklyBoardSection,
+  #myPlansSection,
+  #dailyFlowSection,
+  #plan > #make,
+  #levels > section,
+  #levels > details {
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+  }
+  #plan > .planSubTabs {
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  #levels > .gardenSubTabs {
+    width: 100%;
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
   }
 }

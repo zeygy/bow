@@ -86,7 +86,7 @@ window.GardenSRS = {
 };
 
 window.GardenStats = {
-  compute({ days, all, tools, plans, entries, rows, complete, today, offset }) {
+  compute({ days, all, tools, plans, entries, rows, complete, today, offset, findTaskStatus }) {
     let tasksDone = 0;
     const activeDates = new Set();
     days.forEach((d, i) => {
@@ -105,6 +105,10 @@ window.GardenStats = {
       const list = entries(p);
       let done = 0;
       list.forEach((item) => {
+        if (typeof findTaskStatus === 'function') {
+          if (findTaskStatus(item.date, item.id, item.legacyId, item.legacyDateId, { fromReplan: !!item.fromReplan, detail: item.detail }).done) done++;
+          return;
+        }
         const j = rows(item.date).findIndex((r) => r.id === item.id);
         if (j >= 0 && complete(item.date, j, item)) done++;
       });
@@ -446,6 +450,14 @@ window.GardenAccounts = (() => {
     const sess = GardenCloud.getSession();
     if (!sess?.access_token || sess.user?.id !== id) return false;
     const nowIso = new Date().toISOString();
+    const emitSync = (st) => {
+      try {
+        if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
+          window.dispatchEvent(new CustomEvent('fiyonk:cloud-sync', { detail: { state: st, at: nowIso } }));
+        }
+      } catch {}
+    };
+    emitSync('syncing');
     try {
       const res = await GardenCloud.req('/rest/v1/garden_states?on_conflict=user_id', {
         method: 'POST',
@@ -453,9 +465,10 @@ window.GardenAccounts = (() => {
         headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
         body: JSON.stringify({ user_id: id, state: stateObj, updated_at: nowIso })
       });
-      if (res.ok) { setLocalMeta(id, nowIso); pendingSync = null; }
+      if (res.ok) { setLocalMeta(id, nowIso); pendingSync = null; emitSync('synced'); }
+      else { emitSync('offline'); }
       return res.ok;
-    } catch { return false; }
+    } catch { emitSync('offline'); return false; }
   }
   if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     const flushPending = () => {
@@ -1042,7 +1055,7 @@ window.GardenI18n = {
     saving: 'Saving…',
     savePending: 'Save pending · Retry',
     backupTitle: 'Save & Backup',
-    backupDesc: 'Your progress is saved locally. Export a backup with photos to move to another device.',
+    backupDesc: 'Your progress is saved on this device. When signed in, plans, tasks, routines, cards, and XP sync to the cloud; question and card photos stay only on this device. Download a backup to move everything including photos.',
     retrySave: 'Retry save',
     exportBtn: 'Download backup',
     importLabel: 'Restore from backup',
@@ -1248,8 +1261,9 @@ window.GardenI18n = {
     acctUserPh: 'e.g. zeynep_study',
     acctContactLabel: 'Email or phone number',
     acctContactPh: 'name@example.com or +905xx...',
-    acctPassLabel: 'Password (min 4 chars)',
-    acctPassPh: '••••',
+    acctPassLabel: 'Password (min 6 chars)',
+    acctLoginPassLabel: 'Password',
+    acctPassPh: '••••••',
     acctMigrateLbl: 'Keep my current garden progress in this account',
     acctCreateBtn: 'Create account & continue',
     acctLoginIdLabel: 'Username, email, or phone',
@@ -1257,7 +1271,7 @@ window.GardenI18n = {
     acctLoginBtn: 'Sign in & resume',
     acctLogoutBtn: 'Sign out / Switch account',
     acctCloseBtn: 'Back to garden',
-    acctSavedNote: 'Accounts are saved locally on this device. Use Download backup to move your garden to another device.',
+    acctSavedNote: 'Your progress is also kept offline on this device; when signed in, plans, tasks, routines, cards, and XP sync to the cloud. Photos stay on this device — use a backup to move older guest records or photos.',
     acctSignedInAs: 'Signed in as ',
     acctUserOk: '✓ Username available',
     acctUserTaken: '✕ Username already taken',
@@ -1374,7 +1388,7 @@ window.GardenI18n = {
     saving: 'Kaydediliyor…',
     savePending: 'Kayıt bekliyor · Yeniden dene',
     backupTitle: 'Kayıt ve yedek',
-    backupDesc: 'İlerlemen bu cihaza kaydedilir. Başka cihaza taşımak için fotoğrafları içeren yedeği indir.',
+    backupDesc: 'İlerlemen bu cihaza kaydedilir. Hesabına giriş yaptığında plan, görev, rutin, kart ve XP verilerin bulutla eşitlenir; soru ve kart fotoğrafları yalnızca bu cihazda tutulur. Tümünü taşımak için fotoğraflı yedeği indir.',
     retrySave: 'Kaydı yeniden dene',
     exportBtn: 'Yedeği indir',
     importLabel: 'Yedekten yükle',
@@ -1580,8 +1594,9 @@ window.GardenI18n = {
     acctUserPh: 'örn. zeynep_calisiyor',
     acctContactLabel: 'E-posta veya telefon numarası',
     acctContactPh: 'ornek@mail.com veya 05xx...',
-    acctPassLabel: 'Şifre (en az 4 karakter)',
-    acctPassPh: '••••',
+    acctPassLabel: 'Şifre (en az 6 karakter)',
+    acctLoginPassLabel: 'Şifre',
+    acctPassPh: '••••••',
     acctMigrateLbl: 'Mevcut bahçe ilerlememi bu hesaba aktar',
     acctCreateBtn: 'Hesabı oluştur ve devam et',
     acctLoginIdLabel: 'Kullanıcı adı, e-posta veya telefon',
@@ -1589,7 +1604,7 @@ window.GardenI18n = {
     acctLoginBtn: 'Giriş yap ve devam et',
     acctLogoutBtn: 'Çıkış yap / Hesap değiştir',
     acctCloseBtn: 'Bahçeye dön',
-    acctSavedNote: 'Hesaplar bu cihazda güvenle saklanır. Başka cihaza geçerken Yedek indir ile bahçeni taşıyabilirsin.',
+    acctSavedNote: 'İlerlemen çevrimdışı olarak bu cihazda da saklanır; giriş yaptığında plan, görev, rutin, kart ve XP verilerin bulutla eşitlenir. Fotoğraflar bu cihazda kalır; eski veya hesapsız kayıtlarını ve fotoğraflarını taşımak için yedek kullanabilirsin.',
     acctSignedInAs: 'Aktif hesap: ',
     acctUserOk: '✓ Kullanıcı adı uygun',
     acctUserTaken: '✕ Bu kullanıcı adı alınmış',
@@ -1750,9 +1765,9 @@ window.GardenMissions = {
     { id: 'spark3', icon: '🌱', tr: 'İlk Kıvılcım (3 görev bitir)', en: 'First Spark (3 tasks)', target: 3, reward: 'capsule', rewardTr: '+1 Kapsül', rewardEn: '+1 Capsule', progress: s => s.totalDone },
     { id: 'days3', icon: '🔥', tr: 'Düzenli Adım (3 farklı gün)', en: 'Steady Rhythm (3 active days)', target: 3, reward: 'capsule', rewardTr: '+1 Kapsül', rewardEn: '+1 Capsule', progress: s => s.activeDays },
     { id: 'stylist', icon: '🎨', tr: 'Stil Sahibi (dekor veya kombin)', en: 'Stylist (decor or outfit)', target: 1, reward: 'snacks', rewardTr: '+2 İkram', rewardEn: '+2 Snacks', progress: s => s.styleCount },
-    { id: 'collector3', icon: '🎰', tr: 'Koleksiyoner (3 kapsül eşyası)', en: 'Collector (3 capsule items)', target: 3, reward: 'capsule', rewardTr: '+1 Kapsül', rewardEn: '+1 Capsule', progress: s => s.collectionCount },
+    { id: 'collector3', icon: '🎰', frozen: true, tr: 'Koleksiyoner (3 kapsül eşyası)', en: 'Collector (3 capsule items)', target: 3, reward: 'capsule', rewardTr: '+1 Kapsül', rewardEn: '+1 Capsule', progress: s => s.collectionCount },
     { id: 'happyPet', icon: '🍪', tr: 'Mutlu Yol Arkadaşı (%85+ mutluluk)', en: 'Happy Buddy (85%+ mood)', target: 85, reward: 'snacks', rewardTr: '+2 İkram', rewardEn: '+2 Snacks', progress: s => s.petMood },
-    { id: 'bloom1', icon: '🌷', tr: 'Sera Ustası (1 nadir çiçek açtır)', en: 'Greenhouse Master (1 bloom)', target: 1, reward: 'capsule', rewardTr: '+1 Kapsül', rewardEn: '+1 Capsule', progress: s => s.bloomCount }
+    { id: 'bloom1', icon: '🌷', frozen: true, tr: 'Sera Ustası (1 nadir çiçek açtır)', en: 'Greenhouse Master (1 bloom)', target: 1, reward: 'capsule', rewardTr: '+1 Kapsül', rewardEn: '+1 Capsule', progress: s => s.bloomCount }
   ]
 };
 
@@ -1885,21 +1900,21 @@ window.GardenGuide = {
     },
     {
       icon: '⏳',
-      trTag: 'Süre · Stüdyo',
-      enTag: 'Timer · Studio',
-      trTitle: 'Odak Sayacı & Ortam Sesleri',
-      enTitle: 'Focus Ring & Ambient Mixer',
-      trBody: 'Süre sekmesi senin kişisel çalışma masan: sakin bir odak halkası, canlı bitiş saati ve ortam sesleri hep yanında.',
-      enBody: 'Your personal focus desk with a breathing ring, live finish clock, and custom soundscapes.',
+      trTag: 'Süre · Odak',
+      enTag: 'Timer · Focus',
+      trTitle: 'Görsel Sayaç & Kronometre',
+      enTitle: 'Visual Timer & Stopwatch',
+      trBody: 'Süre ekranı ve Bugün kartındaki sayaç sayesinde kalan zamanı somut biçimde görürsün.',
+      enBody: 'See remaining time clearly with visual timers on both Today and Timer views.',
       trTips: [
-        '🕒 Sayaç dururken bile “~HH:MM bitiş” saati her dakika canlı güncellenir.',
-        '🌧️ Çevrimdışı ses mikseriyle yağmur, şömine, cırcır böceği ve rüzgârı karıştır.',
-        '🎧 YouTube, Spotify veya Apple Music çalışma listeni müzik köşesine ekleyebilirsin.'
+        '🥧 Pasta, ⏳ Kum Saati ve ⭕ Halka görünümleri arasında tek dokunuşla geçiş yap.',
+        '🕒 Sayaç dururken bile tahmini bitiş saati (~HH:MM) otomatik güncellenir.',
+        '📺 Tam ekran büyük sayaç ve tur kayıtlı kronometre her an hazır.'
       ],
       enTips: [
-        '🕒 Live estimated finish time updates automatically every minute.',
-        '🌧️ Mix offline rain, fireplace, crickets, and breeze to your taste.',
-        '🎧 Embed your favorite YouTube, Spotify, or Apple Music study playlist.'
+        '🥧 Switch between Pie, Hourglass, and Ring visuals in one tap.',
+        '🕒 Estimated finish time (~HH:MM) updates automatically even while paused.',
+        '📺 Full-screen big timer and lap-ready stopwatch are always one tap away.'
       ]
     },
     {
@@ -1912,12 +1927,12 @@ window.GardenGuide = {
       enBody: 'Never lose a tricky question and lock key concepts into long-term memory.',
       trTips: [
         '📷 Yanlış veya boş soruları fotoğraflayıp tekrar tarihiyle Arşiv’e kaydet.',
-        '🔍 Fotoğraftan metin alma özelliği tamamen cihazında (çevrimdışı) çalışır.',
+        '🔍 Fotoğraftan metin okuma ilk kullanımda internetten indirilir, sonrasında cihazında çevrimdışı çalışır.',
         '🃏 Kartlar sekmesinde kendi mini bilgi kartlarını oluşturup tekrar et.'
       ],
       enTips: [
         '📷 Snap missed questions with a review date in Archive.',
-        '🔍 Offline OCR extracts text right on your device.',
+        '🔍 OCR downloads once on first use, then runs offline right on your device.',
         '🃏 Build and drill bite-sized flashcards anytime.'
       ]
     },
@@ -1927,8 +1942,8 @@ window.GardenGuide = {
       enTag: 'Workshop · Style',
       trTitle: 'Dekorasyon, Gardırop & Tabela',
       enTitle: 'Decor, Wardrobe & Garden Sign',
-      trBody: 'Seviyeler sekmesinin üstündeki canlı önizleme ile bahçeni ve kedini zevkine göre süsle!',
-      enBody: 'Customize your garden and buddy with a live sticky preview at the top of Levels.',
+      trBody: 'Bahçem sekmesinin “Bahçe & Kedi” ve “Atölye & Koleksiyon” alt sekmelerinde bahçeni canlı önizlemeyle süsle!',
+      enBody: 'Customize your garden and buddy with a live preview inside the Garden & Workshop tabs.',
       trTips: [
         '🐾 Kedine özel isim ver, 8 hazır kombinden seç veya kendi kombinini kaydet.',
         '🪵 Bahçe Tabelası’na “Babam sağ olsun 🎀” gibi komik bir slogan ya da kendi sözünü as.',
@@ -1941,22 +1956,22 @@ window.GardenGuide = {
       ]
     },
     {
-      icon: '🎰',
-      trTag: 'Ödüller · Sera',
-      enTag: 'Rewards · Greenhouse',
-      trTitle: 'Sürpriz Kapsül, Sera & Rozetler',
-      enTitle: 'Capsules, Greenhouse & Badges',
-      trBody: 'Çalıştıkça bahçen küçük sürprizlerle ödüllendirilir — her görev bir koleksiyon parçasına yaklaşır.',
-      enBody: 'Every study session brings tiny surprises, rare blooms, and weekly badges.',
+      icon: '🏆',
+      trTag: 'Ödüller · Rozetler',
+      enTag: 'Rewards · Badges',
+      trTitle: 'Buketler, Rozetler & İkramlar',
+      enTitle: 'Bouquets, Badges & Treats',
+      trBody: 'Çalıştıkça bahçen çiçeklenir; ara versen bile topladığın fiyonklar ve rozetler sende kalır.',
+      enBody: 'Your garden blooms as you go — even if you take a break, your bows and badges stay yours.',
       trTips: [
-        '🎁 20 parçalık Sürpriz Kapsül’ü çevir, en sevdiğin 3 eşyayı bahçe vitrinine sabitle.',
-        '🌷 Tamamladığın her görev +1 💧 damla verir; Nadir Çiçek Serası’nda 6 özel çiçek yetiştir.',
-        '🏆 Haftalık mini görevleri bitirip profil rozetleri ve ekstra ödüller kazan.'
+        '💐 Tamamladığın görevler haftalık çiçek buketleri ve yeni fiyonk renkleri açar.',
+        '🏆 “İstatistik & Rozetler” alt sekmesinden haftalık hedeflerini ve rozetlerini takip et.',
+        '🍪 Görev ödülleriyle yol arkadaşını sevindirebileceğin kedi ikramları kazan.'
       ],
       enTips: [
-        '🎁 Spin the 20-item Mystery Capsule and pin up to 3 favorites to your garden.',
-        '🌷 Each finished task gives +1 💧 drop to grow 6 rare greenhouse flowers.',
-        '🏆 Complete weekly mini missions for collectible badges and bonus rewards.'
+        '💐 Completed tasks grow weekly bouquets and unlock new bow colors.',
+        '🏆 Track weekly goals and collectible badges in the Stats & Badges tab.',
+        '🍪 Earn treats to boost your study buddy’s mood as you complete tasks.'
       ]
     },
     {
@@ -1968,12 +1983,12 @@ window.GardenGuide = {
       trBody: 'Ücretsiz hesabınla telefon ve bilgisayar arasında kaldığın yerden devam et, arkadaşlarınla birlikte çalış.',
       enBody: 'Sync seamlessly between phone and PC, and cheer on study buddies.',
       trTips: [
-        '☁️ Hesabına giriş yaptığında XP, görevler ve kombinlerin bulutta güvenle eşitlenir.',
+        '☁️ Hesabına giriş yaptığında plan, görev, XP ve kombinlerin bulutta eşitlenir; fotoğraflar bu cihazda saklanır.',
         '🍵 Sosyal Bahçe’den @kullanıcıadı ile arkadaş ekle, çay/çiçek ikram et ve panosuna not bırak.',
         '🐾 Bir arkadaşını seçip “Birlikte çalış” diyerek aynı anda odaklanabilirsin.'
       ],
       enTips: [
-        '☁️ Sign in to keep your XP, tasks, and outfits synced across devices.',
+        '☁️ Sign in to sync plans, tasks, XP, and outfits across devices; photos stay on this device.',
         '🍵 Add friends by @username, send tea/flowers, and leave garden board notes.',
         '🐾 Tap “Study together” to co-focus side by side.'
       ]
@@ -1988,12 +2003,12 @@ window.GardenGuide = {
       enBody: 'Whenever focus feels fuzzy, these 3 gentle shortcuts have your back:',
       trTips: [
         '🔋 “Sadece 1 Şey” modu ekrandaki her şeyi gizleyip tek bir göreve odaklanmanı sağlar.',
-        '🎲 “Karar veremiyorum, seç!” tuşu senin yerine bugünün en kolay görevini seçer.',
+        '🎲 “Başlamakta zorlanıyorum” çekmecesindeki “Bana bir görev seç” senin yerine kolay bir görev seçer.',
         'ℹ️ Köşedeki “i” butonuna dokunarak bu rehberi istediğin zaman yeniden açabilirsin!'
       ],
       enTips: [
         '🔋 “Just 1 Thing” hides distractions and shows only one gentle task.',
-        '🎲 “Can’t decide, pick!” chooses an easy starter task for you.',
+        '🎲 “Pick a task for me” inside “Having trouble starting?” chooses an easy starter task.',
         'ℹ️ Tap the corner “i” button anytime to reopen this guide!'
       ]
     }

@@ -1,24 +1,21 @@
-const CACHE = 'fiyonk-v70';
+const CACHE = 'fiyonk-v76';
 const CORE = [
   './',
   './index.html',
   './version.json',
-  './idb-selftest.html',
-  './rc-test-center.html',
-  './garden-motion.css?v=70',
-  './garden-modules.js?v=70',
-  './garden-data-arch.js?v=70',
-  './garden-adhd-engine.js?v=70',
-  './garden-yks-engine.js?v=70',
-  './garden-app-bridge.js?v=70',
-  './device.js?v=70',
-  './manifest.webmanifest?v=70',
+  './garden-motion.css?v=76',
+  './garden-modules.js?v=76',
+  './garden-data-arch.js?v=76',
+  './garden-adhd-engine.js?v=76',
+  './garden-yks-engine.js?v=76',
+  './garden-app-bridge.js?v=76',
+  './device.js?v=76',
+  './manifest.webmanifest?v=76',
   './icon-180.png',
   './icon-512.png'
 ];
 
 self.addEventListener('install', (e) => {
-  self.skipWaiting();
   e.waitUntil(
     caches.open(CACHE).then((c) => c.addAll(CORE))
   );
@@ -30,7 +27,7 @@ self.addEventListener('message', (e) => {
   }
 });
 
-// Alpha SW NEVER deletes stable fiyonk-v* caches OR other alpha preview caches
+// Production SW cleans up older fiyonk-v* / fiyonk-rc-* caches
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys().then((keys) =>
@@ -60,7 +57,7 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
 
-  // 1) HTML / Document navigations: network-first, fallback ONLY within current alpha CACHE
+  // 1) HTML / Document navigations: network-first, fallback ONLY within current CACHE
   if (isNavigationRequest(e.request)) {
     e.respondWith(
       fetch(e.request).then((res) => {
@@ -74,7 +71,7 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // 2) Shell scripts/styles/manifests/json (non-navigation): network-first, current alpha CACHE only, NEVER HTML!
+  // 2) Shell scripts/styles/manifests/json (inc. lazy reader/*.js on first use): network-first, current CACHE only, NEVER HTML!
   const isShellAsset = /\.(js|css|webmanifest|json)$/.test(url.pathname);
   if (isShellAsset) {
     e.respondWith(
@@ -89,7 +86,7 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // 3) Static binary/media assets (images, fonts, icons): current alpha CACHE only, NEVER HTML!
+  // 3) Static binary/media assets (images, icons, reader/*.gz after first use): current CACHE only, NEVER HTML!
   e.respondWith(
     matchCurrentCache(e.request).then((cached) => {
       if (cached) return cached;

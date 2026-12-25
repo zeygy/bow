@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fiyonk Bahçesi — Paket A–D + Final RC Birleşik Doğrulama Merkezi (v0.39.0-rc.5-final-release-readiness)</title>
+<title>Fiyonk Bahçesi — Legacy RC 0.39.0-rc.5 Motor Doğrulama Paketi (İzole)</title>
 <style>
 :root{--bg:#fbf8f5;--card:#fff;--ink:#2b2320;--muted:#6e615b;--border:#e8ded8;--ok:#1f7a4c;--ok-bg:#eaf7f0;--err:#b42318;--err-bg:#fef3f2;--warn:#9a5b13;--warn-bg:#fef8ec;--accent:#8a4f62}
 *{box-sizing:border-box}
@@ -43,16 +43,16 @@ pre{background:#1f1a18;color:#f5eee9;padding:12px;border-radius:10px;overflow:au
 <body>
 <div class="wrap">
   <div class="card">
-    <h1>Fiyonk Bahçesi — Paket A–D + Final RC Birleşik Doğrulama Merkezi</h1>
+    <h1>Fiyonk Bahçesi — Motor Doğrulama Paketi (Legacy RC 0.39.0-rc.5 İzole)</h1>
     <div class="meta">
-      <span class="badge">v0.39.0-rc.5-final-release-readiness</span>
+      <span class="badge">Legacy Engine Suite · v0.39.0-rc.5-final-release-readiness</span>
       <span class="badge">rc-preview</span>
       <span class="badge warn">Üretim Yazımı Kapalı</span>
       <span class="badge warn">Tüm Flag'ler Varsayılan OFF</span>
     </div>
     <p class="note">
       Yalnızca rastgele geçici <code>fiyonk-rc-testcenter-*</code> IndexedDB veritabanları ve sentetik test verisi kullanır.
-      Kararlı kullanıcı verilerine, <code>localStorage</code> anahtarlarına veya üretim Supabase sunucusuna dokunmaz.
+      Kararlı kullanıcı verilerine, <code>localStorage</code> anahtarlarına veya üretim Supabase sunucusuna dokunmaz. Bu paket v2.5.3 üretim sürümünün motor sözleşmelerini izole olarak sınar; v2.5.3 arayüz regresyonları (replan sonrası yeni testin açık kalması, 960 px üst başlık yüksekliği, görev bazlı sayaç, erteleme/silme Geri al) ayrıca ana uygulama üzerinde doğrulanır.
     </p>
     <div class="controls">
       <button id="btnRunAll" class="primary">Tüm Testleri Çalıştır</button>
@@ -92,11 +92,11 @@ window.FIYONK_BUILD_META = Object.freeze({
   cloudWritesBlocked: true
 });
 </script>
-<script src="garden-modules.js?v=70"></script>
-<script src="garden-data-arch.js?v=70"></script>
-<script src="garden-adhd-engine.js?v=70"></script>
-<script src="garden-yks-engine.js?v=70"></script>
-<script src="garden-app-bridge.js?v=70"></script>
+<script src="garden-modules.js?v=76"></script>
+<script src="garden-data-arch.js?v=76"></script>
+<script src="garden-adhd-engine.js?v=76"></script>
+<script src="garden-yks-engine.js?v=76"></script>
+<script src="garden-app-bridge.js?v=76"></script>
 <script>
 (function(){
   const $ = (id) => document.getElementById(id);

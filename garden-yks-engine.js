@@ -1,5 +1,5 @@
 // ============================================================
-// FINAL RC (v2.0.0)
+// Production (v2.5.3)
 // GardenYKSEngine — Canonical YKS Resource Management, Realistic Minute-Capacity
 // Replanning (No Forced Overflow Placement), ADHD-Personalized Duration Planning,
 // Deduplicated Archive/Flashcard Review Engine, Mock-Exam Gap Analysis & TR 24h Format.
@@ -16,7 +16,7 @@
 (function(global){
  'use strict';
 
- const ENGINE_VERSION = '2.0.0';
+ const ENGINE_VERSION = '2.5.3';
 
  const RESOURCE_TYPES = Object.freeze(['kitap', 'fasikül', 'deneme', 'diğer']);
  const PROGRESS_UNITS = Object.freeze(['sayfa', 'test', 'soru', 'konu']);
@@ -115,8 +115,19 @@
  // ------------------------------------------------------------
  function normalizeResource(raw){
   const r = raw || {};
-  const startNo = Math.max(1, Number(r.startNo !== undefined ? r.startNo : (r.from !== undefined ? r.from : (r.fromNo || 1))));
-  const endNo = Math.max(startNo, Number(r.endNo !== undefined ? r.endNo : (r.to !== undefined ? r.to : (r.toNo || 120))));
+  const pickNum = (...vals) => {
+   for(const v of vals){
+    if(v !== undefined && v !== null && v !== ''){
+     const n = Number(v);
+     if(Number.isFinite(n)) return n;
+    }
+   }
+   return null;
+  };
+  const resolvedStart = pickNum(r.startNo, r.first, r.from, r.fromNo);
+  const resolvedEnd = pickNum(r.endNo, r.last, r.to, r.toNo);
+  const startNo = Math.max(1, resolvedStart !== null ? resolvedStart : 1);
+  const endNo = Math.max(startNo, resolvedEnd !== null ? resolvedEnd : 120);
   const totalUnits = Math.max(1, (endNo - startNo) + 1);
   const completedUnits = clamp(r.completedUnits !== undefined ? r.completedUnits : 0, 0, totalUnits);
   const rawType = String(r.resourceType || (r.book === false ? 'diğer' : 'kitap')).toLowerCase();
@@ -125,8 +136,16 @@
   const unit = PROGRESS_UNITS.includes(rawUnit) ? rawUnit : 'sayfa';
   const rawTrack = String(r.examTrack || 'TYT').toUpperCase();
   const examTrack = EXAM_TRACKS.includes(rawTrack) ? rawTrack : 'TYT';
-  const rawDays = Array.isArray(r.studyDays) ? r.studyDays : (Array.isArray(r.days) ? r.days : [1, 2, 3, 4, 5]);
-  const studyDays = rawDays.length ? rawDays.map(Number).filter(n => n >= 0 && n <= 6) : [1, 2, 3, 4, 5];
+  // planner.plans stores `week` as 0=Mon..6=Sun; convert to JS getUTCDay() (0=Sun..6=Sat)
+  const rawDays = Array.isArray(r.studyDays) && r.studyDays.length
+   ? r.studyDays
+   : (Array.isArray(r.days) && r.days.length
+      ? r.days
+      : (Array.isArray(r.week) && r.week.length
+         ? r.week.map(n => (Number(n) + 1) % 7)
+         : [1, 2, 3, 4, 5]));
+  const studyDays = rawDays.map(Number).filter(n => n >= 0 && n <= 6);
+  if(!studyDays.length) studyDays.push(1, 2, 3, 4, 5);
 
   const defaultMinPerUnit = unit === 'test' ? 18 : (unit === 'konu' ? 40 : (unit === 'soru' ? 1.5 : 4));
 
@@ -141,8 +160,8 @@
    endNo,
    totalUnits,
    completedUnits,
-   targetEndDate: String(r.targetEndDate || r.end || r.toDate || addDaysIso(new Date().toISOString().slice(0, 10), 30)).slice(0, 10),
-   startDate: String(r.startDate || r.begin || r.fromDate || new Date().toISOString().slice(0, 10)).slice(0, 10),
+   targetEndDate: String(r.end || r.targetEndDate || r.toDate || addDaysIso(new Date().toISOString().slice(0, 10), 30)).slice(0, 10),
+   startDate: String(r.begin || r.startDate || r.fromDate || new Date().toISOString().slice(0, 10)).slice(0, 10),
    studyDays,
    estimatedMinPerUnit: Number(r.estimatedMinPerUnit) > 0 ? Number(r.estimatedMinPerUnit) : defaultMinPerUnit,
    actualMinPerUnit: Number(r.actualMinPerUnit) > 0 ? Number(r.actualMinPerUnit) : null,
@@ -726,16 +745,24 @@
 
  // Generates deduplicated daily review tasks from Archive (planner.questions OR mistakes) + Flashcards.
  // Deduplicates against planner.tasks/items AND play.dailyTasks[today] so ZERO duplicate reviews occur.
- function buildDeduplicatedReviewTasks(rawState, todayIso){
+ function buildDeduplicatedReviewTasks(rawState, todayIso, opts){
+  const o = opts || {};
   const today = String(todayIso || new Date().toISOString().slice(0, 10)).slice(0, 10);
   const c = getContainer(rawState);
   const existingTasks = getTaskList(rawState).filter(t => t && t.date === today);
   const existingDaily = (c.play && c.play.dailyTasks && Array.isArray(c.play.dailyTasks[today])) ? c.play.dailyTasks[today] : [];
   const existingKeys = new Set();
+  const coveredQuestionIds = new Set();
+  const coveredCardIds = new Set();
+  const scheduledRowIds = new Set(Array.isArray(o.scheduledRowIds) ? o.scheduledRowIds.map(String) : []);
   for(const t of existingTasks.concat(existingDaily)){
    if(!t) continue;
    if(t.reviewKey) existingKeys.add(String(t.reviewKey));
    if(t.id) existingKeys.add(String(t.id));
+   if(Array.isArray(t.itemIds)){
+    if(t.sourceSystem === 'archive') t.itemIds.forEach(qid => coveredQuestionIds.add(String(qid)));
+    else if(t.sourceSystem === 'cards') t.itemIds.forEach(cid => coveredCardIds.add(String(cid)));
+   }
   }
 
   const mistakes = (c.planner && Array.isArray(c.planner.questions) && c.planner.questions.length)
@@ -750,7 +777,12 @@
   const generated = [];
   const seenKeys = new Set(existingKeys);
 
-  const dueMistakes = filterMistakes(mistakes, { reviewStatus: 'due', todayIso: today });
+  const dueMistakes = filterMistakes(mistakes, { reviewStatus: 'due', todayIso: today }).filter(m => {
+   if(!m) return false;
+   if(m.id && scheduledRowIds.has('q/' + m.id)) return false;
+   if(m.id && coveredQuestionIds.has(String(m.id))) return false;
+   return true;
+  });
   const bySubj = {};
   for(const m of dueMistakes){
    const subj = m.subject || 'Genel';
@@ -777,7 +809,12 @@
    });
   }
 
-  const dueCards = cards.filter(card => card && (card.missed || (card.due && String(card.due).slice(0, 10) <= today)));
+  const dueCards = cards.filter(card => {
+   if(!card) return false;
+   if(card.id && coveredCardIds.has(String(card.id))) return false;
+   const dueDate = card.nextDue || card.due;
+   return Boolean(card.hard || card.missed || (dueDate && String(dueDate).slice(0, 10) <= today));
+  });
   const cardsBySubj = {};
   for(const card of dueCards){
    const subj = (card.subject || 'Genel').trim();
