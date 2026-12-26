@@ -1,12 +1,12 @@
 {
-  "version": "2.6.5",
+  "version": "2.6.6",
   "stage": "production",
   "channel": "production",
   "productionDeployAllowed": true,
   "autoCutoverAllowed": false,
   "cloudWritesBlocked": false,
-  "cache": "fiyonk-v82",
+  "cache": "fiyonk-v83",
   "storageNamespace": "",
   "idbMediaName": "Disc",
-  "assetRev": 82
+  "assetRev": 83
 }

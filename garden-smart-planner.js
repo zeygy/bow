@@ -1,4 +1,4 @@
-// Fiyonk Bahçesi Smart Planner Engine (v2.6.5 — Release Candidate)
+// Fiyonk Bahçesi Smart Planner Engine (v2.6.6 — Release Candidate)
 (function (global) {
   'use strict';
 
@@ -358,7 +358,7 @@
   }
 
   global.GardenSmartPlanner = Object.freeze({
-    version: '2.6.5',
+    version: '2.6.6',
     CATALOG,
     ROUTINE_TEMPLATES,
     TEMPLATE_CATEGORIES,

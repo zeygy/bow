@@ -1,17 +1,17 @@
-const CACHE = 'fiyonk-v82';
+const CACHE = 'fiyonk-v83';
 const CORE = [
   './',
   './index.html',
   './version.json',
-  './garden-motion.css?v=82',
-  './garden-modules.js?v=82',
-  './garden-data-arch.js?v=82',
-  './garden-adhd-engine.js?v=82',
-  './garden-yks-engine.js?v=82',
-  './garden-app-bridge.js?v=82',
-  './device.js?v=82',
-  './garden-smart-planner.js?v=82',
-  './manifest.webmanifest?v=82',
+  './garden-motion.css?v=83',
+  './garden-modules.js?v=83',
+  './garden-data-arch.js?v=83',
+  './garden-adhd-engine.js?v=83',
+  './garden-yks-engine.js?v=83',
+  './garden-app-bridge.js?v=83',
+  './device.js?v=83',
+  './garden-smart-planner.js?v=83',
+  './manifest.webmanifest?v=83',
   './icon-180.png',
   './icon-512.png'
 ];

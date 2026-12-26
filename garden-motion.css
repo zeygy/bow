@@ -3444,3 +3444,22 @@ html {
   border: 1px solid var(--fb-border, #f1d4e0);
   font-size: 12.5px;
 }
+
+
+/* =========================================================================
+   v2.6.6 — Prevent #infoFab & #fabAddBtn Overlap on Desktop & Mobile
+   ========================================================================= */
+.infoFab {
+  right: 24px;
+  bottom: calc(154px + env(safe-area-inset-bottom, 0px));
+  z-index: 44;
+}
+@media (min-width: 960px) {
+  .infoFab {
+    right: 34px;
+    bottom: 96px;
+  }
+}
+.working .fabAddBtn {
+  display: none !important;
+}
